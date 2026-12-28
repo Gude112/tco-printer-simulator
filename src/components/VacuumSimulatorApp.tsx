@@ -9,6 +9,7 @@ import {
   type User,
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
@@ -384,6 +385,9 @@ export function VacuumSimulatorApp({
 
         {/* 選び方・ランニングコストガイド */}
         <CategoryGuideSection category="vacuums" />
+
+        {/* 30秒隠れコスト診断への導線 */}
+        <DiagnosisPromoBanner category="vacuums" />
 
         {/* 関連する条件別比較記事（内部リンク） */}
         <RelatedCompareLinks category="vacuums" />

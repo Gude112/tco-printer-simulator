@@ -80,6 +80,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const compareEntries: MetadataRoute.Sitemap = [
     {
+      url: `${siteUrl}/diagnosis`,
+      lastModified: compareLastUpdated,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    {
       url: `${siteUrl}/compare`,
       lastModified: compareLastUpdated,
       changeFrequency: "monthly",

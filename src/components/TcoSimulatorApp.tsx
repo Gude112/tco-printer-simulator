@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Share2 } from "lucide-react";
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { ProductCard } from "@/components/ProductCard";
@@ -367,6 +368,9 @@ export function TcoSimulatorApp({
 
         {/* 選び方・損益分岐点ガイド */}
         <CategoryGuideSection category="printers" />
+
+        {/* 30秒隠れコスト診断への導線 */}
+        <DiagnosisPromoBanner category="printers" />
 
         {/* 関連する条件別比較記事（内部リンク） */}
         <RelatedCompareLinks category="printers" />

@@ -9,6 +9,7 @@ import {
   type User,
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { Header } from "@/components/Header";
 import { HumidifierCard } from "@/components/HumidifierCard";
 import { HumidifierForm } from "@/components/HumidifierForm";
@@ -393,6 +394,9 @@ export function HumidifierSimulatorApp({
 
         {/* 選び方・損益分岐点ガイド */}
         <CategoryGuideSection category="humidifiers" />
+
+        {/* 30秒隠れコスト診断への導線 */}
+        <DiagnosisPromoBanner category="humidifiers" />
 
         {/* 関連する条件別比較記事（内部リンク） */}
         <RelatedCompareLinks category="humidifiers" />

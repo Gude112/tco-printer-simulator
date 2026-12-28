@@ -9,6 +9,7 @@ import {
   type User,
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { Header } from "@/components/Header";
 import { MicrowaveCard } from "@/components/MicrowaveCard";
 import { MicrowaveForm } from "@/components/MicrowaveForm";
@@ -382,6 +383,9 @@ export function MicrowaveSimulatorApp({
 
         {/* 選び方・比較ポイントガイド */}
         <CategoryGuideSection category="microwaves" />
+
+        {/* 30秒隠れコスト診断への導線 */}
+        <DiagnosisPromoBanner category="microwaves" />
 
         {/* 関連する条件別比較記事（内部リンク） */}
         <RelatedCompareLinks category="microwaves" />

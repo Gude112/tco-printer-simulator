@@ -9,6 +9,7 @@ import {
   type User,
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { EarbudsCard } from "@/components/EarbudsCard";
 import { EarbudsForm } from "@/components/EarbudsForm";
 import { Header } from "@/components/Header";
@@ -378,6 +379,9 @@ export function EarbudsSimulatorApp({
 
         {/* 選び方・買い替え周期ガイド */}
         <CategoryGuideSection category="earbuds" />
+
+        {/* 30秒隠れコスト診断への導線 */}
+        <DiagnosisPromoBanner category="earbuds" />
 
         {/* 関連する条件別比較記事（内部リンク） */}
         <RelatedCompareLinks category="earbuds" />

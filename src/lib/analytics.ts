@@ -88,3 +88,21 @@ export function trackCopyExport(
 export function trackDownloadResultCard(category: AnalyticsCategory): void {
   sendGtagEvent("download_result_card", { category });
 }
+
+export function trackDiagnosisStart(category: AnalyticsCategory): void {
+  sendGtagEvent("diagnosis_start", { category });
+}
+
+export function trackDiagnosisComplete(
+  category: AnalyticsCategory,
+  verdict: string
+): void {
+  sendGtagEvent("diagnosis_complete", { category, verdict });
+}
+
+export function trackDiagnosisCtaClick(
+  category: AnalyticsCategory,
+  target: string
+): void {
+  sendGtagEvent("diagnosis_cta_click", { category, target });
+}
