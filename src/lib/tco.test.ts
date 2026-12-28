@@ -86,19 +86,27 @@ describe("TCO計算ロジック (calculateProductTco)", () => {
 });
 
 describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", () => {
-  it("初期条件（月150枚・3年）では大容量タンク機のG3390が最安1位、標準カートリッジ機は下位になる", () => {
+  it("全10機種が昇順ソートされ、大量印刷（月400枚・3年）では大容量タンク機のG3390が最安1位になる", () => {
     const ranked = rankProductsByTco(catalog.products, defaultParams);
-    expect(ranked).toHaveLength(6);
-    expect(ranked[0].product.id).toBe("canon-g3390");
+    expect(ranked).toHaveLength(10);
     // 昇順ソート検証
     for (let i = 1; i < ranked.length; i++) {
       expect(ranked[i].totalCost).toBeGreaterThanOrEqual(
         ranked[i - 1].totalCost
       );
     }
-    // 大量印刷時は安価本体（TS3730）の総額がG3390を大きく上回る
+    // 初期条件でも安価本体（TS3730）の総額は1位を大きく上回る
     const ts3730 = ranked.find((r) => r.product.id === "canon-pixus-ts3730")!;
     expect(ts3730.totalCost).toBeGreaterThan(ranked[0].totalCost);
+
+    // 大量印刷条件（月400枚・3年）ではギガタンクG3390が1位になる
+    const heavyRanked = rankProductsByTco(catalog.products, {
+      years: 3,
+      monthlyMonoPages: 300,
+      monthlyColorPages: 100,
+      electricityRate: 31,
+    });
+    expect(heavyRanked[0].product.id).toBe("canon-g3390");
   });
 
   it("ライトユーザー条件（月5枚・1年）では本体価格の安い標準カートリッジ機が最安1位になる", () => {
@@ -111,7 +119,7 @@ describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", 
     expect(ranked[0].product.id).toBe("canon-pixus-ts3730");
   });
 
-  it("A3対応・ADF搭載・予算上限の絞り込みが正しく機能する", () => {
+  it("A3対応・ADF搭載・予算上限・タンク式の絞り込みが正しく機能する", () => {
     const a3Only = filterProducts(catalog.products, {
       ...DEFAULT_FILTERS,
       requiresA3: true,
@@ -119,6 +127,7 @@ describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", 
     expect(a3Only.map((p) => p.id)).toEqual([
       "brother-mfc-j7110cdw",
       "epson-px-m6010f",
+      "epson-ew-m5610ft",
     ]);
 
     const under10k = filterProducts(catalog.products, {
@@ -137,6 +146,7 @@ describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", 
     expect(tankOnly.map((p) => p.id)).toEqual([
       "canon-g3390",
       "epson-ew-m757t",
+      "epson-ew-m5610ft",
     ]);
   });
 

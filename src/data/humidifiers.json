@@ -1,0 +1,271 @@
+{
+  "category": "家庭用加湿器（スチーム・ハイブリッド・気化・超音波）",
+  "categorySlug": "humidifiers",
+  "lastUpdated": "2026-12-28",
+  "defaultElectricityRate": 31,
+  "defaultSimulation": {
+    "years": 3,
+    "dailyHours": 8,
+    "monthsPerYear": 5,
+    "runMode": "standard"
+  },
+  "disclaimer": "本ツールの金額はメーカー公表の消費電力（定格・エコ運転時）および純正交換部品の参考単価・公式交換目安に基づく試算です。実売価格や実消費電力は室温・湿度・水道水質により変動します。スチーム式の湯沸かし立ち上げ時の消費電力は別途発生します。各商品リンクにはアフィリエイトリンク（PR）が含まれます。",
+  "products": [
+    {
+      "id": "zojirushi-ee-df50",
+      "name": "スチーム式加湿器 EE-DF50",
+      "brand": "象印",
+      "searchKeyword": "象印 EE-DF50",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 480,
+      "tankCapacityL": 4.0,
+      "woodAreaTatami": 8,
+      "prefabAreaTatami": 13,
+      "upfrontPrice": 25800,
+      "standardPowerWatts": 410,
+      "ecoPowerWatts": 410,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 31,
+      "dimensionsMm": "240x275x365",
+      "weightKg": 2.9,
+      "maintenanceNote": "フィルター不要・フッ素加工広口容器・クエン酸洗浄モード搭載（立ち上げ時985W）",
+      "bestFor": [
+        "フィルター掃除や交換の手間をなくし、沸騰させた清潔な蒸気で衛生的に加湿したい人",
+        "4.0Lタンクでリビングや寝室を連続約8時間しっかり加湿したい家庭"
+      ],
+      "cons": [
+        "加湿時410W（立ち上げ時985W）のため、長時間・長期使用では電気代が大きく膨らみやすい",
+        "気化式に比べると沸騰音や蒸気温度への配慮が必要"
+      ],
+      "specSourceNote": "象印マホービン公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "zojirushi-ee-df35",
+      "name": "スチーム式加湿器 EE-DF35",
+      "brand": "象印",
+      "searchKeyword": "象印 EE-DF35",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 350,
+      "tankCapacityL": 3.0,
+      "woodAreaTatami": 6,
+      "prefabAreaTatami": 10,
+      "upfrontPrice": 21800,
+      "standardPowerWatts": 305,
+      "ecoPowerWatts": 305,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 31,
+      "dimensionsMm": "240x275x325",
+      "weightKg": 2.7,
+      "maintenanceNote": "フィルター不要・フッ素加工広口容器・クエン酸洗浄モード搭載（立ち上げ時985W）",
+      "bestFor": [
+        "6〜10畳の寝室や書斎で、お手入れの手軽さと衛生性を最優先したい人",
+        "EE-DF50より加湿時消費電力（305W）と本体価格を抑えてスチーム式を使いたい人"
+      ],
+      "cons": [
+        "スチーム式のため、気化式やエコ運転ハイブリッド式と比べると電気代は高い",
+        "広いリビング（13畳以上）では加湿能力が不足しやすい"
+      ],
+      "specSourceNote": "象印マホービン公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "dainichi-hd-rxt525",
+      "name": "ダイニチプラス HD-RXT525",
+      "brand": "ダイニチ",
+      "searchKeyword": "ダイニチ HD-RXT525",
+      "humidifierType": "hybrid",
+      "humidificationMlPerHour": 500,
+      "tankCapacityL": 5.0,
+      "woodAreaTatami": 8.5,
+      "prefabAreaTatami": 14,
+      "upfrontPrice": 24800,
+      "standardPowerWatts": 163,
+      "ecoPowerWatts": 12,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 2376,
+      "consumableNote": "抗菌気化フィルター(H060518・5季目安 約506円/年)＋トレイカバー(約550円/年)＋Ag+アタッチメント(1,320円/年)",
+      "filterFree": false,
+      "topFill": false,
+      "minNoiseDb": 13,
+      "dimensionsMm": "375x175x375",
+      "weightKg": 4.6,
+      "maintenanceNote": "使い捨てトレイカバー対応・最小13dBの静音設計・日本製（本体3年保証）",
+      "bestFor": [
+        "最小13dBの圧倒的な静音性と、使い捨てトレイカバーによるお手入れの楽さを両立したい人",
+        "普段はeco運転（12W）で電気代を抑えつつ、乾燥時だけ素早く加湿したい家庭"
+      ],
+      "cons": [
+        "フィルター・トレイカバー・抗菌アタッチメントなど年2,000円超の純正消耗品費がかかる",
+        "上から直接給水（上部給水）には非対応"
+      ],
+      "specSourceNote": "ダイニチ工業公式仕様・WebShop部品価格（2026年12月参照）"
+    },
+    {
+      "id": "dainichi-hd-rxt725",
+      "name": "ダイニチプラス HD-RXT725",
+      "brand": "ダイニチ",
+      "searchKeyword": "ダイニチ HD-RXT725",
+      "humidifierType": "hybrid",
+      "humidificationMlPerHour": 700,
+      "tankCapacityL": 6.3,
+      "woodAreaTatami": 12,
+      "prefabAreaTatami": 19,
+      "upfrontPrice": 29800,
+      "standardPowerWatts": 290,
+      "ecoPowerWatts": 19,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 2376,
+      "consumableNote": "抗菌気化フィルター(H060518・5季目安 約506円/年)＋トレイカバー(約550円/年)＋Ag+アタッチメント(1,320円/年)",
+      "filterFree": false,
+      "topFill": false,
+      "minNoiseDb": 13,
+      "dimensionsMm": "375x210x375",
+      "weightKg": 5.1,
+      "maintenanceNote": "6.3L大容量タンク・使い捨てトレイカバー対応・最小13dB・本体3年保証",
+      "bestFor": [
+        "14〜19畳の広いリビングを1台でパワフルかつ静かに加湿したいファミリー層",
+        "ecoモード（約19W）を活用して大部屋でも電気代を抑えたい人"
+      ],
+      "cons": [
+        "標準モード連続運転時は290Wと消費電力が高めになる",
+        "毎シーズンのトレイカバー・抗菌部品の交換コストが発生する"
+      ],
+      "specSourceNote": "ダイニチ工業公式仕様・WebShop部品価格（2026年12月参照）"
+    },
+    {
+      "id": "sharp-hv-t55",
+      "name": "プラズマクラスター加湿器 HV-T55",
+      "brand": "SHARP",
+      "searchKeyword": "シャープ HV-T55",
+      "humidifierType": "hybrid",
+      "humidificationMlPerHour": 550,
+      "tankCapacityL": 4.0,
+      "woodAreaTatami": 9,
+      "prefabAreaTatami": 15,
+      "upfrontPrice": 16800,
+      "standardPowerWatts": 190,
+      "ecoPowerWatts": 24,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 1609,
+      "consumableNote": "加湿フィルター(HV-FH7・8季目安 約399円/年)＋Ag+イオンカートリッジ(FZ-AG01K1・1,210円/年)",
+      "filterFree": false,
+      "topFill": true,
+      "minNoiseDb": 23,
+      "dimensionsMm": "272x220x455",
+      "weightKg": 5.2,
+      "maintenanceNote": "どっちも給水（上から注水＆トレー給水）・フィルター乾燥機能・プラズマクラスター7000搭載",
+      "bestFor": [
+        "2万円未満の初期費用で、上から給水できるハイブリッド式・15畳対応機を選びたい人",
+        "エコ（強）24W運転と8シーズン長寿命フィルターでトータルコストを抑えたい人"
+      ],
+      "cons": [
+        "強運転（190W）を長時間続けると気化式より電気代が上がりやすい",
+        "内部トレイやフィルターの定期的な水洗い・クエン酸手入れが必要"
+      ],
+      "specSourceNote": "シャープ公式仕様・別売オプション価格（2026年12月参照）"
+    },
+    {
+      "id": "panasonic-fe-kxy05",
+      "name": "ヒーターレス気化式加湿機 FE-KXY05",
+      "brand": "Panasonic",
+      "searchKeyword": "パナソニック FE-KXY05",
+      "humidifierType": "evaporative",
+      "humidificationMlPerHour": 500,
+      "tankCapacityL": 4.2,
+      "woodAreaTatami": 8.5,
+      "prefabAreaTatami": 14,
+      "upfrontPrice": 28800,
+      "standardPowerWatts": 8,
+      "ecoPowerWatts": 5.5,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 495,
+      "consumableNote": "フュージョン加湿フィルター(FE-ZKE07・10年交換目安 4,950円÷10年＝約495円/年)",
+      "filterFree": false,
+      "topFill": false,
+      "minNoiseDb": 15,
+      "dimensionsMm": "375x186x375",
+      "weightKg": 5.2,
+      "maintenanceNote": "10年交換不要の洗える長寿命フィルター・DCモーター＆ナノイー搭載",
+      "bestFor": [
+        "1日8〜16時間つけっぱなしでも電気代を極限まで抑えたい人（強運転でもわずか8W）",
+        "3〜5年以上の長期利用で本体価格の差をランニングコストで逆転させたい人"
+      ],
+      "cons": [
+        "本体価格が約2.9万円とやや高め",
+        "ヒーター非搭載のため、極端に寒い部屋では立ち上がりの加湿スピードが穏やか"
+      ],
+      "specSourceNote": "パナソニック公式仕様・消耗品希望小売価格（2026年12月参照）"
+    },
+    {
+      "id": "rhythm-mist-350",
+      "name": "MIST 350（9YYA29RH）",
+      "brand": "RHYTHM",
+      "searchKeyword": "リズム MIST 350",
+      "humidifierType": "ultrasonic",
+      "humidificationMlPerHour": 350,
+      "tankCapacityL": 2.2,
+      "woodAreaTatami": 6,
+      "prefabAreaTatami": 10,
+      "upfrontPrice": 25800,
+      "standardPowerWatts": 45,
+      "ecoPowerWatts": 34,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 0,
+      "consumableNote": "フィルター不要（日々の水替え・丸洗い前提で消耗品費0円）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 25,
+      "dimensionsMm": "256x256x333",
+      "weightKg": 3.0,
+      "maintenanceNote": "プールレス構造で水が溜まりにくく洗いやすい・タンク乾燥機能付き",
+      "bestFor": [
+        "フィルター交換コストゼロで、洗いやすさとインテリア性を重視したい人",
+        "6〜10畳の寝室やワークスペースで湿度自動運転つきの超音波式を使いたい人"
+      ],
+      "cons": [
+        "タンク容量2.2Lのため、Hi運転連続時は約5.5〜6時間で給水が必要",
+        "超音波式のため雑菌繁殖を防ぐ毎日の水替えと定期的な洗浄が必須"
+      ],
+      "specSourceNote": "リズム公式製品仕様（2026年12月参照）"
+    },
+    {
+      "id": "iris-ahm-uu28b",
+      "name": "上給水超音波加湿器 AHM-UU28B-W",
+      "brand": "アイリスオーヤマ",
+      "searchKeyword": "アイリスオーヤマ AHM-UU28B-W",
+      "humidifierType": "ultrasonic",
+      "humidificationMlPerHour": 280,
+      "tankCapacityL": 4.0,
+      "woodAreaTatami": 5,
+      "prefabAreaTatami": 8,
+      "upfrontPrice": 4800,
+      "standardPowerWatts": 22,
+      "ecoPowerWatts": 15,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 0,
+      "consumableNote": "フィルター不要（日々の水替え・清掃前提で消耗品費0円）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 35,
+      "dimensionsMm": "202x218x323",
+      "weightKg": 1.5,
+      "maintenanceNote": "上から給水対応・4.0Lタンク・シンプル構造（毎日の水替え推奨）",
+      "bestFor": [
+        "初期費用5,000円前後・低消費電力・消耗品費ゼロでトータルコストを最安に抑えたい人",
+        "個室やデスク周り（5〜8畳）で手軽に使える上部給水モデルを探している人"
+      ],
+      "cons": [
+        "湿度センサー自動運転がなく、加湿しすぎや結露に注意が必要",
+        "超音波式のため定期的なタンク清掃を怠ると雑菌や白い粉（ミネラル）が気になりやすい"
+      ],
+      "specSourceNote": "アイリスオーヤマ公式仕様（2026年12月参照）"
+    }
+  ]
+}

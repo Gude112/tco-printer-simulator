@@ -70,7 +70,7 @@ export function TcoSimulatorApp({
   useEffect(() => {
     const services = getFirebaseServices(firebaseConfig);
     if (!services) {
-      loadSavedComparisons(null, null).then(setSavedItems);
+      loadSavedComparisons(null, null, catalog.categorySlug).then(setSavedItems);
       return;
     }
 
@@ -78,13 +78,14 @@ export function TcoSimulatorApp({
       setUser(nextUser);
       const loaded = await loadSavedComparisons(
         nextUser?.uid ?? null,
-        firebaseConfig
+        firebaseConfig,
+        catalog.categorySlug
       );
       setSavedItems(loaded);
     });
 
     return () => unsubscribe();
-  }, [firebaseConfig]);
+  }, [firebaseConfig, catalog.categorySlug]);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -99,7 +100,11 @@ export function TcoSimulatorApp({
     try {
       const result = await signInWithPopup(services.auth, services.googleProvider);
       setUser(result.user);
-      const loaded = await loadSavedComparisons(result.user.uid, firebaseConfig);
+      const loaded = await loadSavedComparisons(
+        result.user.uid,
+        firebaseConfig,
+        catalog.categorySlug
+      );
       setSavedItems(loaded);
       showToast("Googleアカウントでログインしました");
       return result.user;
@@ -114,7 +119,11 @@ export function TcoSimulatorApp({
     if (!services) return;
     await signOut(services.auth);
     setUser(null);
-    const localItems = await loadSavedComparisons(null, firebaseConfig);
+    const localItems = await loadSavedComparisons(
+      null,
+      firebaseConfig,
+      catalog.categorySlug
+    );
     setSavedItems(localItems);
     showToast("ログアウトしました");
   };
@@ -190,7 +199,8 @@ export function TcoSimulatorApp({
       const nextList = await saveComparisonItem(
         newItem,
         targetUid,
-        firebaseConfig
+        firebaseConfig,
+        catalog.categorySlug
       );
       setSavedItems(nextList);
       showToast(`${breakdown.product.name} を比較一覧に保存しました`);
@@ -203,7 +213,8 @@ export function TcoSimulatorApp({
     const nextList = await deleteComparisonItem(
       id,
       user?.uid ?? null,
-      firebaseConfig
+      firebaseConfig,
+      catalog.categorySlug
     );
     setSavedItems(nextList);
     showToast("保存した候補を削除しました");

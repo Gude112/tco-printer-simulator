@@ -1,9 +1,20 @@
+import { HUMIDIFIER_RUN_MODE_LABELS } from "@/lib/humidifierTco";
 import { formatYen } from "@/lib/tco";
+import type {
+  HumidifierSimulationParams,
+  HumidifierTcoBreakdown,
+} from "@/types/humidifier";
 import type { SimulationParams, TcoBreakdown } from "@/types/product";
 
 export interface XShareInput {
   params: SimulationParams;
   topBreakdown: TcoBreakdown;
+  pageUrl: string;
+}
+
+export interface HumidifierXShareInput {
+  params: HumidifierSimulationParams;
+  topBreakdown: HumidifierTcoBreakdown;
   pageUrl: string;
 }
 
@@ -29,6 +40,32 @@ export function buildXShareUrl({
   pageUrl,
 }: XShareInput): string {
   const text = buildXShareText(params, topBreakdown);
+  const query = new URLSearchParams({
+    text,
+    url: pageUrl,
+  });
+  return `https://twitter.com/intent/tweet?${query.toString()}`;
+}
+
+export function buildHumidifierXShareText(
+  params: HumidifierSimulationParams,
+  topBreakdown: HumidifierTcoBreakdown
+): string {
+  const modeLabel = HUMIDIFIER_RUN_MODE_LABELS[params.runMode];
+  return [
+    "【加湿器 実質コスパ試算】",
+    `条件：${params.years}年間・1日${params.dailyHours}時間×年${params.monthsPerYear}ヶ月（${modeLabel}）`,
+    `最安は ${topBreakdown.product.brand} ${topBreakdown.product.name} で実質総額 ${formatYen(topBreakdown.totalCost)}（本体＋消耗品費＋電気代）でした！`,
+    "#加湿器選び #TCO試算",
+  ].join("\n");
+}
+
+export function buildHumidifierXShareUrl({
+  params,
+  topBreakdown,
+  pageUrl,
+}: HumidifierXShareInput): string {
+  const text = buildHumidifierXShareText(params, topBreakdown);
   const query = new URLSearchParams({
     text,
     url: pageUrl,

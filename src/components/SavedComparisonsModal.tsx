@@ -2,6 +2,7 @@
 
 import { ExternalLink, RotateCcw, Trash2, X } from "lucide-react";
 import { formatYen } from "@/lib/tco";
+import type { HumidifierSimulationParams } from "@/types/humidifier";
 import type { SavedComparison, SimulationParams } from "@/types/product";
 
 interface SavedComparisonsModalProps {
@@ -9,7 +10,8 @@ interface SavedComparisonsModalProps {
   onClose: () => void;
   items: SavedComparison[];
   onDelete: (id: string) => void;
-  onApplyParams: (params: SimulationParams) => void;
+  onApplyParams?: (params: SimulationParams) => void;
+  onApplyHumidifierParams?: (params: HumidifierSimulationParams) => void;
   storageMode: "firebase" | "local";
   userEmail: string | null;
 }
@@ -20,6 +22,7 @@ export function SavedComparisonsModal({
   items,
   onDelete,
   onApplyParams,
+  onApplyHumidifierParams,
   storageMode,
   userEmail,
 }: SavedComparisonsModalProps) {
@@ -77,6 +80,10 @@ export function SavedComparisonsModal({
               <div className="flex gap-3 sm:grid sm:grid-cols-2 lg:grid-cols-3">
                 {items.map((item) => {
                   const isLowest = item.totalCost === minTotal && items.length > 1;
+                  const canReapplyPrinter = Boolean(item.params && onApplyParams);
+                  const canReapplyHumidifier = Boolean(
+                    item.humidifierParams && onApplyHumidifierParams
+                  );
                   return (
                     <div
                       key={item.id}
@@ -113,12 +120,23 @@ export function SavedComparisonsModal({
 
                       {/* 試算条件 */}
                       <div className="mt-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600 tabular-nums">
-                        <p>
-                          条件: {item.params.years}年間 / モノクロ
-                          {item.params.monthlyMonoPages}枚・カラー
-                          {item.params.monthlyColorPages}枚/月
-                        </p>
-                        <p>電気代単価: {item.params.electricityRate}円/kWh</p>
+                        {item.paramsSummary ? (
+                          <p>{item.paramsSummary}</p>
+                        ) : item.params ? (
+                          <>
+                            <p>
+                              条件: {item.params.years}年間 / モノクロ
+                              {item.params.monthlyMonoPages}枚・カラー
+                              {item.params.monthlyColorPages}枚/月
+                            </p>
+                            <p>電気代単価: {item.params.electricityRate}円/kWh</p>
+                          </>
+                        ) : null}
+                        {item.humidifierParams && (
+                          <p>
+                            電気代単価: {item.humidifierParams.electricityRate}円/kWh
+                          </p>
+                        )}
                       </div>
 
                       {/* 金額比較 */}
@@ -138,7 +156,7 @@ export function SavedComparisonsModal({
                             </dd>
                           </div>
                           <div className="flex justify-between">
-                            <dt>インク代合計</dt>
+                            <dt>{item.consumableLabel || "インク代合計"}</dt>
                             <dd className="font-semibold text-slate-800">
                               {formatYen(item.totalInkCost)}
                             </dd>
@@ -154,17 +172,26 @@ export function SavedComparisonsModal({
 
                       {/* 条件を再現 & PRリンク */}
                       <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-2.5">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            onApplyParams(item.params);
-                            onClose();
-                          }}
-                          className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
-                        >
-                          <RotateCcw className="h-3 w-3" />
-                          この条件で再試算する
-                        </button>
+                        {(canReapplyPrinter || canReapplyHumidifier) && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              if (item.params && onApplyParams) {
+                                onApplyParams(item.params);
+                              } else if (
+                                item.humidifierParams &&
+                                onApplyHumidifierParams
+                              ) {
+                                onApplyHumidifierParams(item.humidifierParams);
+                              }
+                              onClose();
+                            }}
+                            className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+                          >
+                            <RotateCcw className="h-3 w-3" />
+                            この条件で再試算する
+                          </button>
+                        )}
 
                         <div
                           className={`grid gap-1 ${

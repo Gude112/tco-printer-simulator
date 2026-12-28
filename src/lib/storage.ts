@@ -34,54 +34,68 @@ function writeLocalComparisons(items: SavedComparison[]): void {
   }
 }
 
+function filterByCategory(
+  items: SavedComparison[],
+  categorySlug?: string
+): SavedComparison[] {
+  if (!categorySlug) return items;
+  return items.filter(
+    (item) => (item.categorySlug || "printers") === categorySlug
+  );
+}
+
 export async function loadSavedComparisons(
   uid: string | null,
-  firebaseConfig: FirebasePublicConfig | null = null
+  firebaseConfig: FirebasePublicConfig | null = null,
+  categorySlug?: string
 ): Promise<SavedComparison[]> {
   const services = getFirebaseServices(firebaseConfig);
   if (services && uid) {
     const colRef = collection(services.db, "users", uid, "comparisons");
     const q = query(colRef, orderBy("createdAt", "desc"));
     const snapshot = await getDocs(q);
-    return snapshot.docs.map((d) => d.data() as SavedComparison);
+    const items = snapshot.docs.map((d) => d.data() as SavedComparison);
+    return filterByCategory(items, categorySlug);
   }
-  return readLocalComparisons();
+  return filterByCategory(readLocalComparisons(), categorySlug);
 }
 
 export async function saveComparisonItem(
   item: SavedComparison,
   uid: string | null,
-  firebaseConfig: FirebasePublicConfig | null = null
+  firebaseConfig: FirebasePublicConfig | null = null,
+  categorySlug?: string
 ): Promise<SavedComparison[]> {
   const services = getFirebaseServices(firebaseConfig);
   if (services && uid) {
     const docRef = doc(services.db, "users", uid, "comparisons", item.id);
     await setDoc(docRef, item);
-    return loadSavedComparisons(uid, firebaseConfig);
+    return loadSavedComparisons(uid, firebaseConfig, categorySlug);
   }
 
   const current = readLocalComparisons();
   const next = [item, ...current.filter((c) => c.id !== item.id)];
   writeLocalComparisons(next);
-  return next;
+  return filterByCategory(next, categorySlug);
 }
 
 export async function deleteComparisonItem(
   id: string,
   uid: string | null,
-  firebaseConfig: FirebasePublicConfig | null = null
+  firebaseConfig: FirebasePublicConfig | null = null,
+  categorySlug?: string
 ): Promise<SavedComparison[]> {
   const services = getFirebaseServices(firebaseConfig);
   if (services && uid) {
     const docRef = doc(services.db, "users", uid, "comparisons", id);
     await deleteDoc(docRef);
-    return loadSavedComparisons(uid, firebaseConfig);
+    return loadSavedComparisons(uid, firebaseConfig, categorySlug);
   }
 
   const current = readLocalComparisons();
   const next = current.filter((c) => c.id !== id);
   writeLocalComparisons(next);
-  return next;
+  return filterByCategory(next, categorySlug);
 }
 
 export function buildComparisonId(
@@ -92,4 +106,15 @@ export function buildComparisonId(
   electricityRate: number
 ): string {
   return `${productId}_${years}y_${monthlyMonoPages}m_${monthlyColorPages}c_${electricityRate}r`;
+}
+
+export function buildHumidifierComparisonId(
+  productId: string,
+  years: number,
+  dailyHours: number,
+  monthsPerYear: number,
+  runMode: string,
+  electricityRate: number
+): string {
+  return `hum_${productId}_${years}y_${dailyHours}h_${monthsPerYear}mo_${runMode}_${electricityRate}r`;
 }

@@ -195,6 +195,130 @@
         "自動両面印刷なし・廃インクパッドを自分で交換できない"
       ],
       "specSourceNote": "エプソン公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "brother-dcp-j4143n",
+      "name": "DCP-J4143N（ファーストタンク）",
+      "brand": "Brother",
+      "searchKeyword": "Brother DCP-J4143N",
+      "inkSystem": "cartridge_high_capacity",
+      "inkModel": "LC416XL（4色・全色顔料）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": true,
+      "upfrontPrice": 22000,
+      "monoCostPerPage": 0.8,
+      "colorCostPerPage": 4.5,
+      "monoSpeedIpm": 20,
+      "colorSpeedIpm": 19,
+      "activePowerWatts": 21,
+      "standbyPowerWatts": 1.4,
+      "dimensionsMm": "435x343x180",
+      "weightKg": 8.8,
+      "maintenanceNote": "大容量カートリッジ交換式（補充の手間が少なく手が汚れにくい）",
+      "bestFor": [
+        "A4サイズで自動両面印刷・ADF・高速プリントを2万円台前半で揃えたい在宅ワーク層",
+        "ボトル補充より手軽な大容量カートリッジで全色顔料のくっきり文書を刷りたい人"
+      ],
+      "cons": [
+        "カラー単価（約4.5円）はボトル式タンク機（1円前後）より高め",
+        "A3印刷には非対応"
+      ],
+      "specSourceNote": "ブラザー公式仕様（LC416XL使用時・2026年12月参照）"
+    },
+    {
+      "id": "epson-ew-m5610ft",
+      "name": "EW-M5610FT（エコタンク）",
+      "brand": "EPSON",
+      "searchKeyword": "EPSON EW-M5610FT",
+      "inkSystem": "tank",
+      "inkModel": "ヤドカリ／ハリネズミ（4色・顔料黒＋染料カラー）",
+      "maxPaperSize": "A3ノビ",
+      "supportsA3": true,
+      "autoDuplex": true,
+      "hasAdf": true,
+      "upfrontPrice": 71000,
+      "monoCostPerPage": 0.5,
+      "colorCostPerPage": 1.0,
+      "monoSpeedIpm": 17,
+      "colorSpeedIpm": 9.0,
+      "activePowerWatts": 12,
+      "standbyPowerWatts": 1.0,
+      "dimensionsMm": "498x358x245",
+      "weightKg": 10.2,
+      "maintenanceNote": "エコタンク補充式・耐久10万ページまたは5年・消費電力12Wの省エネ設計",
+      "bestFor": [
+        "A3ノビ印刷と月数百枚以上の大量カラー印刷を1枚約1円の超低コストでこなしたいSOHO・学習用途",
+        "A3対応かつADF・自動両面付きで、本体重量を約10kgに抑えたい人"
+      ],
+      "cons": [
+        "本体価格が約7万円と高く、印刷枚数が少ないと初期費用の回収に時間がかかる",
+        "スキャナー原稿台はA4まで（A3スキャン・コピーには非対応）"
+      ],
+      "specSourceNote": "エプソン公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "canon-pixus-xk130",
+      "name": "PIXUS XK130",
+      "brand": "Canon",
+      "searchKeyword": "Canon PIXUS XK130",
+      "inkSystem": "cartridge_high_capacity",
+      "inkModel": "XKI-N20/N21（5色・顔料黒＋染料4色）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 32800,
+      "monoCostPerPage": 1.6,
+      "colorCostPerPage": 4.1,
+      "monoSpeedIpm": 15,
+      "colorSpeedIpm": 10,
+      "activePowerWatts": 27,
+      "standbyPowerWatts": 1.0,
+      "dimensionsMm": "372x345x142",
+      "weightKg": 6.6,
+      "maintenanceNote": "5色独立カートリッジ・2WAY給紙（前面カセット＋背面トレイ）",
+      "bestFor": [
+        "写真画質と低ランニングコスト（A4カラー約4.1円）をコンパクトな1台で両立したい家庭",
+        "タンク補充式ほどの大量印刷はしないが、標準カートリッジのインク代は抑えたい人"
+      ],
+      "cons": [
+        "ADF非対応・A3非対応のためビジネス大量スキャンには不向き",
+        "印刷枚数が月300枚を超えるとギガタンク／エコタンクに総額で逆転されやすい"
+      ],
+      "specSourceNote": "キヤノン公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "canon-pixus-ts8830",
+      "name": "PIXUS TS8830",
+      "brand": "Canon",
+      "searchKeyword": "Canon PIXUS TS8830",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "BCI-330/331XL（6色・顔料黒＋染料5色）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 25500,
+      "monoCostPerPage": 4.5,
+      "colorCostPerPage": 12.7,
+      "monoSpeedIpm": 15,
+      "colorSpeedIpm": 10,
+      "activePowerWatts": 27,
+      "standbyPowerWatts": 1.1,
+      "dimensionsMm": "372x345x142",
+      "weightKg": 6.6,
+      "maintenanceNote": "6色独立カートリッジ（グレーインク搭載）・2WAY給紙・SDカードスロット対応",
+      "bestFor": [
+        "グレーインク採用の6色ハイブリッドで、写真や年賀状の仕上がり画質を最優先したい人",
+        "前面カセット＋背面給紙や自動両面印刷など家庭用の上位機能が欲しいライト〜中頻度ユーザー"
+      ],
+      "cons": [
+        "A4カラー約12.7円とインク単価が高めで、文書印刷が多いと総額が膨らみやすい",
+        "ADF・A3印刷には非対応"
+      ],
+      "specSourceNote": "キヤノン公式仕様（大容量BCI-330/331XL使用時・2026年12月参照）"
     }
   ]
 }

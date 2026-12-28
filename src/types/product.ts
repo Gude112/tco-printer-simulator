@@ -99,6 +99,8 @@ export interface TcoBreakdown {
   electricityRatio: number;
 }
 
+import type { HumidifierSimulationParams } from "@/types/humidifier";
+
 export interface SavedComparison {
   id: string;
   createdAt: string;
@@ -106,7 +108,10 @@ export interface SavedComparison {
   productId: string;
   productName: string;
   brand: string;
-  params: SimulationParams;
+  params?: SimulationParams;
+  humidifierParams?: HumidifierSimulationParams;
+  paramsSummary?: string;
+  consumableLabel?: string;
   upfrontCost: number;
   totalInkCost: number;
   totalElectricityCost: number;

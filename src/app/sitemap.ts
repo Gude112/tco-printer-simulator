@@ -11,14 +11,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getRuntimeSiteUrl().replace(/\/+$/, "");
   const lastModified = new Date(catalog.lastUpdated);
 
+  const validLastModified = Number.isNaN(lastModified.getTime())
+    ? new Date()
+    : lastModified;
+
   return [
     {
       url: `${siteUrl}/`,
-      lastModified: Number.isNaN(lastModified.getTime())
-        ? new Date()
-        : lastModified,
+      lastModified: validLastModified,
       changeFrequency: "monthly",
       priority: 1,
+    },
+    {
+      url: `${siteUrl}/humidifiers`,
+      lastModified: validLastModified,
+      changeFrequency: "monthly",
+      priority: 0.9,
     },
   ];
 }

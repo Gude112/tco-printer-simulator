@@ -1,6 +1,9 @@
 "use client";
 
-import { Bookmark, Info, LogIn, LogOut, Printer } from "lucide-react";
+import Link from "next/link";
+import { Bookmark, Droplets, Info, LogIn, LogOut, Printer } from "lucide-react";
+
+export type SimulatorCategory = "printers" | "humidifiers";
 
 interface HeaderProps {
   categoryName: string;
@@ -11,7 +14,18 @@ interface HeaderProps {
   userEmail: string | null;
   onSignIn: () => void;
   onSignOut: () => void;
+  activeCategory?: SimulatorCategory;
+  subtitle?: string;
 }
+
+const CATEGORY_TABS: Array<{
+  id: SimulatorCategory;
+  href: string;
+  label: string;
+}> = [
+  { id: "printers", href: "/", label: "プリンター複合機" },
+  { id: "humidifiers", href: "/humidifiers", label: "加湿器" },
+];
 
 export function Header({
   categoryName,
@@ -22,15 +36,45 @@ export function Header({
   userEmail,
   onSignIn,
   onSignOut,
+  activeCategory = "printers",
+  subtitle = "本体＋インク代＋電気代を合算し、使い方に合う本当のコスパを比較",
 }: HeaderProps) {
+  const CategoryIcon = activeCategory === "humidifiers" ? Droplets : Printer;
+
   return (
     <header className="border-b border-slate-200 bg-white">
       <div className="mx-auto max-w-4xl px-3 py-3 sm:px-6 sm:py-4">
+        {/* カテゴリ切替タブ */}
+        <nav
+          aria-label="比較カテゴリ切替"
+          className="mb-3 flex items-center gap-1.5 rounded-xl bg-slate-100 p-1"
+        >
+          {CATEGORY_TABS.map((tab) => {
+            const isActive = tab.id === activeCategory;
+            const TabIcon = tab.id === "humidifiers" ? Droplets : Printer;
+            return (
+              <Link
+                key={tab.id}
+                href={tab.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-bold transition sm:text-sm ${
+                  isActive
+                    ? "bg-white text-blue-700 shadow-sm"
+                    : "text-slate-600 hover:text-slate-900"
+                }`}
+              >
+                <TabIcon className="h-3.5 w-3.5 shrink-0" />
+                <span>{tab.label}</span>
+              </Link>
+            );
+          })}
+        </nav>
+
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-blue-700">
-                <Printer className="h-3.5 w-3.5 shrink-0" />
+                <CategoryIcon className="h-3.5 w-3.5 shrink-0" />
                 {categoryName}
               </span>
               <span className="text-[11px] text-slate-500">
@@ -41,7 +85,7 @@ export function Header({
               実質トータルコスト（TCO）試算
             </h1>
             <p className="mt-0.5 text-xs text-slate-600 sm:text-sm">
-              本体＋インク代＋電気代を合算し、使い方に合う本当のコスパを比較
+              {subtitle}
             </p>
           </div>
 
