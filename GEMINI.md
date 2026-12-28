@@ -40,4 +40,6 @@
 
 11. \*\*Cloud Run（standalone）起動手順\*\*: `next.config.mjs` で `output: "standalone"` を有効にしているため、本番ビルド後の起動は `npm run start` ではなく `node .next/standalone/server.js` を使用すること（静的ファイル検証時は `.next/static` と `public` を `.next/standalone/` へ配置する）。
 
+12. **Starter Tier（`--no-build`）デプロイ時のパッケージング**: `output: "standalone"` 構成を Starter Tier へ `--no-build --run-upload` でデプロイする際は、`.gcloudignore` でルート `/node_modules/` と `.next/cache/` を除外しつつ `.next/standalone/node_modules/`・`.next/standalone/.next/static`・`.next/standalone/public`・`Procfile`（`web: node .next/standalone/server.js`）を保持して 250 MiB 上限を回避すること（実行時環境変数に `HOSTNAME=0.0.0.0` と `NEXT_PUBLIC_FIREBASE_DATABASE_ID=tco-printer-simulator-db` を含める）。
 
+13. **Firebase Auth 承認済みドメインの共有保護**: プロジェクト `secret-depot-b7cdj` 上の既存アプリ（`shadowflow-en` 等）と Firebase Auth 承認済みドメインを共有しているため、`gcloud alpha firebase auth providers enable` でドメインを追加・更新する際は既存ドメイン（`shadowflow-en` 系・`english-shadowflow.cloud.run`・`localhost` 等）を含めて指定し、反映後に `gcloud alpha firebase auth domains list` で既存ドメインの保持を確認すること。
