@@ -429,6 +429,426 @@
         "checkBeforeBuy": "「6色グレーインクの写真画質」が必須でなければ、同じサイズ感でランニングコストが約3分の1のPIXUS XK130と総額を比較しましょう。"
       },
       "specSourceNote": "キヤノン公式仕様（大容量BCI-330/331XL使用時・2026年12月参照）"
+    },
+    {
+      "id": "brother-dcp-j529n",
+      "name": "プリビオ DCP-J529N",
+      "brand": "Brother",
+      "searchKeyword": "Brother DCP-J529N",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "LC511（4色独立・顔料黒＋染料カラー）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 14500,
+      "monoCostPerPage": 3.0,
+      "colorCostPerPage": 12.0,
+      "monoSpeedIpm": 15.0,
+      "colorSpeedIpm": 9.0,
+      "activePowerWatts": 21,
+      "standbyPowerWatts": 0.6,
+      "dimensionsMm": "390x343x148.5",
+      "weightKg": 6.3,
+      "maintenanceNote": "前面給紙150枚＋手差し1枚・自動両面・2.7型タッチパネル・Wi-Fi 5GHz対応",
+      "bestFor": [
+        "1万円台半ばの予算で前面給紙・自動両面・4色独立インクのバランスが良い定番複合機を選びたい人",
+        "モノクロ文書を中心に月20〜80枚ほど印刷し、待機電力やモノクロ単価も抑えたい家庭"
+      ],
+      "cons": [
+        "ADF（自動原稿送り装置）とCD/DVDレーベル印刷には非対応",
+        "A4カラー約12.0円/枚のため、カラー大量印刷ではタンク式に総額で逆転される"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "1万円台半ばながら前面カセット150枚・自動両面印刷・2.7型タッチパネル・モノクロ約3.0円/枚が揃い、日常使いのコスパが非常に高い",
+          "スリープ時約0.6Wと待機電力が低く、Wi-Fi 5GHz帯対応でスマホやPCからの接続も安定しやすい"
+        ],
+        "regretPoints": [
+          "ADF（自動原稿送り装置）が付いていないため、複数枚の資料をまとめてコピー・スキャンしたいなら上位のDCP-J929Nが必要",
+          "4色インク（顔料黒＋染料カラー）構成のため、光沢写真のきめ細かさは6色写真モデル（TS8930／EP-887A）に一歩譲る"
+        ],
+        "checkBeforeBuy": "複数枚コピー用のADFが不要なら価格バランス抜群の定番機です。ADFが欲しい場合は約2,500円差のDCP-J929Nと比較しましょう。"
+      },
+      "specSourceNote": "ブラザー公式仕様（LC511使用時・2026年12月参照）"
+    },
+    {
+      "id": "canon-pixus-ts7630",
+      "name": "PIXUS TS7630",
+      "brand": "Canon",
+      "searchKeyword": "Canon PIXUS TS7630",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "BCI-330/331XL（5色独立・顔料黒＋染料4色）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 19800,
+      "monoCostPerPage": 4.4,
+      "colorCostPerPage": 12.7,
+      "monoSpeedIpm": 15.0,
+      "colorSpeedIpm": 10.0,
+      "activePowerWatts": 27,
+      "standbyPowerWatts": 1.0,
+      "dimensionsMm": "372x345x142",
+      "weightKg": 6.5,
+      "maintenanceNote": "5色独立カートリッジ・2WAY給紙（前面100枚＋背面100枚）・2.7型タッチパネル・Wi-Fi 5GHz対応",
+      "bestFor": [
+        "2万円前後で前面＋背面の2WAY給紙・自動両面・5色ハイブリッド画質をコンパクトに揃えたい人",
+        "文字のくっきり感とL判写真の発色の両方をバランスよく求める家庭"
+      ],
+      "cons": [
+        "A4カラー約12.7円/枚とインク代は標準的で、印刷量が多いとXK140やタンク機より総額が高くなりやすい",
+        "SDカードスロットやディスクレーベル印刷・ADFには非対応"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "幅37.2cmのスリム筐体に前面カセット100枚＋背面トレイ100枚の2WAY給紙を備え、普通紙とハガキ・写真紙を使い分けやすい",
+          "モノクロ15.0ipm／カラー10.0ipmと上位機TS8930同等の印刷スピードを2万円前後で得られる"
+        ],
+        "regretPoints": [
+          "BCI-330/331系インクは全色まとめ買い時の出費が大きめで、月50枚以上カラー印刷する家庭ではXK140の方が3年総額で安くなりやすい",
+          "液晶は2.7型で、4.3型液晶やSDカードスロットを備えた上位機TS8930より本体操作の画面は小さめ"
+        ],
+        "checkBeforeBuy": "月30枚以下の家庭用ならTS8930より初期費用を抑えられる好バランス機です。月50枚以上刷るならXK140と3年総額を比べましょう。"
+      },
+      "specSourceNote": "キヤノン公式仕様（大容量BCI-330/331XL使用時・2026年12月参照）"
+    },
+    {
+      "id": "epson-ep-887a",
+      "name": "カラリオ EP-887A",
+      "brand": "EPSON",
+      "searchKeyword": "EPSON EP-887A",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "カニ（KNI増量・6色染料独立）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 27600,
+      "monoCostPerPage": 5.1,
+      "colorCostPerPage": 14.8,
+      "monoSpeedIpm": 9.5,
+      "colorSpeedIpm": 9.0,
+      "activePowerWatts": 20,
+      "standbyPowerWatts": 1.0,
+      "dimensionsMm": "349x340x142",
+      "weightKg": 6.7,
+      "maintenanceNote": "交換式メンテナンスボックス（EPMB1）対応・前面2段給紙＋背面手差し1枚・4.3型タッチパネル",
+      "bestFor": [
+        "ライトシアン・ライトマゼンタを含む6色染料で、人物や風景の写真を鮮やかに印刷したい人",
+        "横幅34.9cmのコンパクト筐体と前面2段トレイ（A4＋ハガキ）をリビングにスッキリ置きたい家庭"
+      ],
+      "cons": [
+        "全色染料インクのため、普通紙テキストの水濡れ・蛍光ペン耐性は顔料黒モデルに劣る",
+        "A4カラー約14.8円/枚とインク代が高めで、文書大量印刷には不向き"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "横幅34.9cmの省スペース設計に前面2段トレイ・4.3型タッチパネル・交換式メンテナンスボックス（EPMB1）を備え、家庭用写真機として完成度が高い",
+          "L判写真約13秒の高速フォト出力と6色染料の滑らかなグラデーションで、年賀状やアルバム作りに向く"
+        ],
+        "regretPoints": [
+          "対応インクが「カニ（KNI）」へ世代交代しており、旧EP-886A以前の「カメ（KAM）」インクは流用できない",
+          "A4カラー約14.8円/枚・モノクロ約5.1円/枚のため、子どもの教材や在宅資料を多く刷るとインク代が急増しやすい"
+        ],
+        "checkBeforeBuy": "写真画質とコンパクトさ重視なら有力ですが、普通紙の学習・ビジネス文書がメインなら顔料黒採用の機種やエコタンク機と総額を比較しましょう。"
+      },
+      "specSourceNote": "エプソン公式仕様（増量カニKNI使用時・2026年12月参照）"
+    },
+    {
+      "id": "canon-pixus-ts8930",
+      "name": "PIXUS TS8930",
+      "brand": "Canon",
+      "searchKeyword": "Canon PIXUS TS8930",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "BCI-330/331XL（6色独立・顔料黒＋染料5色）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 27400,
+      "monoCostPerPage": 4.6,
+      "colorCostPerPage": 13.1,
+      "monoSpeedIpm": 15.0,
+      "colorSpeedIpm": 10.0,
+      "activePowerWatts": 27,
+      "standbyPowerWatts": 1.1,
+      "dimensionsMm": "372x345x142",
+      "weightKg": 6.6,
+      "maintenanceNote": "6色独立（グレーインク搭載）・2WAY給紙・4.3型タッチパネル・SDカードスロット・ディスクレーベル対応",
+      "bestFor": [
+        "グレーインク採用の6色ハイブリッドで、写真画質と顔料黒のくっきり文字を1台で両立したい人",
+        "4.3型タッチパネル・SDカード直接印刷・2WAY給紙など充実した操作性を求める家庭"
+      ],
+      "cons": [
+        "A4カラー約13.1円/枚とランニングコストは高めで、印刷頻度が高いと総額が伸びやすい",
+        "ADF・A3印刷には非対応、インク吸収体はユーザー交換不可"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "顔料ブラック＋染料5色（グレー含む）の6色ハイブリッド構成で、L判写真約10秒の高速フォト印刷と鮮明なテキスト印刷を両立できる",
+          "4.3型タッチパネル・前面カセット＋背面100枚の2WAY給紙・はがき自動両面・レーベル印刷まで家庭用機能がフル装備"
+        ],
+        "regretPoints": [
+          "先代TS8830と基本構造が近く、印刷コストはA4カラー約13.1円/枚のため大量印刷すると3年総額でXK140やタンク機に大きく差をつけられる",
+          "6色すべてを純正大容量で買い替えると1回あたり1万円超の出費になり、インク交換時の負担感が大きい"
+        ],
+        "checkBeforeBuy": "6色グレーインクの写真画質が最優先なら定番の上位機です。月50枚以上刷るなら本体差額約6,000円でインク代が約3分の1になるXK140と比べましょう。"
+      },
+      "specSourceNote": "キヤノン公式仕様（大容量BCI-330/331XL使用時・2026年12月参照）"
+    },
+    {
+      "id": "canon-pixus-ts203",
+      "name": "PIXUS TS203",
+      "brand": "Canon",
+      "searchKeyword": "Canon PIXUS TS203",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "BC-345XL/346XL（4色・一体型）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": false,
+      "hasAdf": false,
+      "upfrontPrice": 4900,
+      "monoCostPerPage": 8.0,
+      "colorCostPerPage": 17.9,
+      "monoSpeedIpm": 7.7,
+      "colorSpeedIpm": 4.0,
+      "activePowerWatts": 10,
+      "standbyPowerWatts": 1.2,
+      "dimensionsMm": "426x255x131",
+      "weightKg": 2.5,
+      "maintenanceNote": "プリント専用単機能（コピー・スキャン・Wi-Fi非対応、USB接続のみ）・ヘッド一体型カートリッジ",
+      "bestFor": [
+        "コピーやスキャン・Wi-Fiは不要で、PCから年数回だけ印刷できればよい超ライトユーザー",
+        "約4,900円・約2.5kgの最小コストと省奥行（25.5cm）でデスク脇に置きたい人"
+      ],
+      "cons": [
+        "Wi-Fi・スマホ印刷・コピー・スキャン・自動両面にすべて非対応（USBケーブルも別売）",
+        "一体型インクの単価が高く（A4カラー約17.9円）、印刷量が増えるとすぐ割高になる"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "本体実売5,000円前後・質量約2.5kg・奥行25.5cmと圧倒的に手軽で、年に数枚の書類印刷だけなら初期費用を最小限に抑えられる",
+          "プリントヘッド一体型カートリッジ（BC-345/346）のため、長期間使わず目詰まりしてもインク交換で復旧しやすい"
+        ],
+        "regretPoints": [
+          "Wi-Fi非搭載かつUSBケーブル別売のため、スマホから印刷できずPC接続用ケーブルを別途用意する必要がある",
+          "純正大容量インクを2色買い替えると本体価格を上回るため、月20〜30枚以上印刷する用途にはまったく向かない"
+        ],
+        "checkBeforeBuy": "「PCとUSB有線接続のみ・コピー／スキャンなし・スマホ印刷不可」を必ず確認しましょう。Wi-Fiやコピーが必要ならTS3730やEW-456Aが候補です。"
+      },
+      "specSourceNote": "キヤノン公式仕様（大容量BC-345XL/346XL使用時・A4モノクロは公式価格と公表印刷可能枚数より算出・2026年12月参照）"
+    },
+    {
+      "id": "canon-pixus-xk140",
+      "name": "PIXUS XK140",
+      "brand": "Canon",
+      "searchKeyword": "Canon PIXUS XK140",
+      "inkSystem": "cartridge_high_capacity",
+      "inkModel": "XKI-N20/N21（5色独立・顔料黒＋染料4色）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 33500,
+      "monoCostPerPage": 1.7,
+      "colorCostPerPage": 4.2,
+      "monoSpeedIpm": 15.0,
+      "colorSpeedIpm": 10.0,
+      "activePowerWatts": 27,
+      "standbyPowerWatts": 1.0,
+      "dimensionsMm": "372x345x142",
+      "weightKg": 6.6,
+      "maintenanceNote": "低ランニングコスト5色独立カートリッジ・2WAY給紙・4.3型タッチパネル・SDカードスロット対応",
+      "bestFor": [
+        "カートリッジ交換の手軽さ・コンパクト筐体・低インク代（A4カラー約4.2円）を1台で両立したい家庭",
+        "写真も学習プリントも月50〜200枚ほど印刷し、TS8930より総額を大きく下げたい人"
+      ],
+      "cons": [
+        "ADF・A3印刷には非対応、インク吸収体はユーザー交換不可",
+        "月250〜300枚以上の大量印刷ではギガタンク／エコタンクに総額で逆転されやすい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "TS8930と同じ幅37.2cmのコンパクト筐体と4.3型タッチパネル・2WAY給紙を備えつつ、A4モノクロ約1.7円／カラー約4.2円とインク代を約3分の1に抑えられる",
+          "ボトル補充ではなくカートリッジ差し替え式のため手が汚れにくく、L判写真も約10.7円と写真印刷のコスパも優秀"
+        ],
+        "regretPoints": [
+          "本体価格が3万円台前半と高めなので、年賀状や手続き書類など年数回しか使わないライト層では元を取りにくい",
+          "専用インク（XKI-N20/N21）は小規模家電量販店に在庫がないこともあり、ネット通販でのまとめ買いが前提になりやすい"
+        ],
+        "checkBeforeBuy": "月30〜200枚クラスで写真も文書も印刷する家庭の「最も後悔が少ない万能枠」です。先代XK130との実売価格差もあわせて確認しましょう。"
+      },
+      "specSourceNote": "キヤノン公式仕様（XKI-N20/N21使用時・2026年12月参照）"
+    },
+    {
+      "id": "brother-dcp-j929n",
+      "name": "プリビオ DCP-J929N",
+      "brand": "Brother",
+      "searchKeyword": "Brother DCP-J929N",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "LC511（4色独立・顔料黒＋染料カラー）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": true,
+      "upfrontPrice": 17000,
+      "monoCostPerPage": 3.0,
+      "colorCostPerPage": 12.0,
+      "monoSpeedIpm": 15.0,
+      "colorSpeedIpm": 14.5,
+      "activePowerWatts": 21,
+      "standbyPowerWatts": 0.6,
+      "dimensionsMm": "390x343x182.5",
+      "weightKg": 7.6,
+      "maintenanceNote": "前面給紙150枚＋手差し1枚・ADF20枚・自動両面・レーベル印刷／USBダイレクト対応",
+      "bestFor": [
+        "2万円未満でADF（最大20枚）・自動両面・前面150枚給紙まで全部入りのA4複合機が欲しい人",
+        "学校の配布物や在宅ワークの複数ページ書類をまとめてスキャン・コピーする機会が多い家庭"
+      ],
+      "cons": [
+        "A4カラー約12.0円/枚のため、カラーを月100枚以上刷る場合はファーストタンクやエコタンクの方が総額安",
+        "ADF搭載ぶん高さが18.25cm・質量約7.6kgあり、DCP-J529Nよりやや背が高い"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "1万円台後半でADF（20枚）・自動両面・前面150枚給紙・カラー14.5ipm高速出力・レーベル印刷まで揃う機能密度の高さが際立つ",
+          "モノクロ約3.0円/枚・スリープ時約0.6Wと運用コストも控えめで、在宅ワークと家庭用途を1台でこなせる"
+        ],
+        "regretPoints": [
+          "ADFは片面読み取り仕様であり、両面原稿の自動連続スキャンには対応しない",
+          "カラー印刷を大量にこなすと標準カートリッジ（LC511）の交換頻度が増え、DCP-J4143N（ファーストタンク）との差が縮まる"
+        ],
+        "checkBeforeBuy": "ADF付きで初期費用2万円未満を狙うなら最有力候補です。月150枚以上刷るならファーストタンク（DCP-J4143N）と3年総額を比較しましょう。"
+      },
+      "specSourceNote": "ブラザー公式仕様（LC511使用時・2026年12月参照）"
+    },
+    {
+      "id": "epson-ew-456a",
+      "name": "カラリオ EW-456A",
+      "brand": "EPSON",
+      "searchKeyword": "EPSON EW-456A",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "メダマヤキ（MED・4色独立・顔料黒＋染料3色）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 11800,
+      "monoCostPerPage": 7.9,
+      "colorCostPerPage": 16.2,
+      "monoSpeedIpm": 10.0,
+      "colorSpeedIpm": 5.0,
+      "activePowerWatts": 12,
+      "standbyPowerWatts": 1.0,
+      "dimensionsMm": "375x300x170",
+      "weightKg": 4.3,
+      "maintenanceNote": "交換式メンテナンスボックス（EWMB3）対応・自動両面印刷・1.44型液晶・背面給紙100枚",
+      "bestFor": [
+        "1万円台前半で自動両面印刷・4色独立インク・交換式メンテナンスボックスを備えた省スペース機が欲しい人",
+        "EW-056Aでは物足りない液晶パネルと自動両面を、予算を抑えて手に入れたいライトユーザー"
+      ],
+      "cons": [
+        "A4カラー約16.2円/枚とインク代は高めで、月50枚以上印刷すると数年で総額が大きく膨らむ",
+        "背面給紙のみ・Wi-Fiは2.4GHz帯（Wi-Fi 4）のみ対応"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "下位機EW-056Aとの価格差約3,000円で、自動両面印刷・1.44型カラー液晶・交換式メンテナンスボックス（EWMB3）が追加され長期運用の安心感が大きく上がる",
+          "幅37.5cm×奥行30.0cm・約4.3kgと扱いやすく、動作時約12Wの省電力設計"
+        ],
+        "regretPoints": [
+          "インク（メダマヤキ）はEW-056Aと同じ高単価タイプ（カラー約16.2円/枚）のため、学習プリントなどを増やすとインク代が負担になりやすい",
+          "背面トレイ給紙のみのため、用紙を差しっぱなしにするとホコリが入りやすく高さ方向のクリアランスも必要"
+        ],
+        "checkBeforeBuy": "月10〜25枚ほどのライト〜軽中頻度ならEW-056Aより満足度が高い1台です。月30枚以上や前面給紙希望ならDCP-J529Nと比較しましょう。"
+      },
+      "specSourceNote": "エプソン公式仕様（メダマヤキMED使用時・2026年12月参照）"
+    },
+    {
+      "id": "canon-pixus-ts5530",
+      "name": "PIXUS TS5530",
+      "brand": "Canon",
+      "searchKeyword": "Canon PIXUS TS5530",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "BC-386XL/395XL（4色・一体型）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 11400,
+      "monoCostPerPage": 10.5,
+      "colorCostPerPage": 22.3,
+      "monoSpeedIpm": 14.0,
+      "colorSpeedIpm": 9.0,
+      "activePowerWatts": 21,
+      "standbyPowerWatts": 0.9,
+      "dimensionsMm": "374x355x168",
+      "weightKg": 5.3,
+      "maintenanceNote": "前面カセット給紙100枚・自動両面印刷・1.42型有機ELモニター・ヘッド一体型カートリッジ",
+      "bestFor": [
+        "1万円台前半で前面カセット給紙・自動両面印刷・Wi-Fi 5GHz対応のコンパクト複合機が欲しい人",
+        "印刷枚数は月5〜15枚程度と少なく、目詰まりしにくいヘッド一体型インクを好むライトユーザー"
+      ],
+      "cons": [
+        "A4カラー約22.3円・モノクロ約10.5円とインク単価が非常に高く、少し刷るだけで総額が急騰する",
+        "背面トレイがなく前面カセット給紙のみ（厚紙やハガキ差し替え時はカセット操作が必要）"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "1万円台前半ながら前面カセット給紙100枚・自動両面・モノクロ14.0ipm／カラー9.0ipm・Wi-Fi 5GHz帯に対応し、本体性能はエントリー機離れしている",
+          "ヘッド一体型カートリッジ（BC-386/395）のため、たまにしか使わない環境でもノズル詰まり時の復旧ハードルが低い"
+        ],
+        "regretPoints": [
+          "大容量カートリッジでもA4カラー約22.3円・モノクロ約10.5円と全掲載機種中でも屈指の高インク単価で、月30枚以上印刷すると3年総額が一気に跳ね上がる",
+          "カラー3色一体型のため1色だけ切れてもカラーカートリッジ丸ごと交換（純正大容量約4,790円）になる"
+        ],
+        "checkBeforeBuy": "「月15枚以下のライト利用＋前面給紙と自動両面が欲しい」場合に絞って検討しましょう。月30枚以上刷るなら約3,000円差のDCP-J529Nの方が圧倒的に総額が安くなります。"
+      },
+      "specSourceNote": "キヤノン公式仕様（大容量BC-386XL/395XL使用時・2026年12月参照）"
+    },
+    {
+      "id": "epson-ew-m638t",
+      "name": "EW-M638T（エコタンク）",
+      "brand": "EPSON",
+      "searchKeyword": "EPSON EW-M638T",
+      "inkSystem": "tank",
+      "inkModel": "ヤドカリ／ハリネズミ（4色・顔料黒＋染料カラー）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 38100,
+      "monoCostPerPage": 0.4,
+      "colorCostPerPage": 1.0,
+      "monoSpeedIpm": 18.0,
+      "colorSpeedIpm": 9.0,
+      "activePowerWatts": 15,
+      "standbyPowerWatts": 0.6,
+      "dimensionsMm": "375x347x187",
+      "weightKg": 6.2,
+      "maintenanceNote": "エコタンク補充式・交換式メンテナンスボックス（EWMB2）対応・耐久10万ページまたは5年・前面カセット250枚・有線LAN対応",
+      "bestFor": [
+        "A4文書を月150枚以上高速に印刷しつつ、1枚あたりモノクロ約0.4円・カラー約1.0円に抑えたいSOHO・受験家庭",
+        "前面250枚カセット・有線LAN・10万ページ高耐久・交換式メンテナンスボックスを備えた長く使えるタンク機を探している人"
+      ],
+      "cons": [
+        "本体価格が約3.8万円とG3390（約3.05万円）より高く、純粋な最安TCOではG3390に一歩譲る",
+        "ADF（自動原稿送り装置）および背面給紙トレイには非対応"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "モノクロ18.0ipm／カラー9.0ipmの高速出力・前面250枚大容量カセット・10万ページ耐久・有線LAN＋Wi-Fi 5対応と、家庭用〜SOHO向けエコタンク機として実用装備が極めて充実している",
+          "動作時約15W・スリープ時約0.6Wの省電力に加え、交換式メンテナンスボックス（EWMB2）対応で長期運用の安心感が高い"
+        ],
+        "regretPoints": [
+          "ADFが付いていないため、複数ページの契約書や学習プリントを連続スキャンしたい場合は上位機EW-M678FT等が必要になる",
+          "前面1段給紙のみのため、A4普通紙を入れたままハガキや写真用紙をサッと差し替える用途にはやや手間がかかる"
+        ],
+        "checkBeforeBuy": "G3390と1枚単価は同じ（0.4円／1.0円）ですが、前面250枚給紙・印刷速度（18/9ipm）・10万ページ耐久に約7,600円の価値を感じるかで選び分けましょう。"
+      },
+      "specSourceNote": "エプソン公式仕様（ヤドカリ／ハリネズミ使用時・2026年12月参照）"
     }
   ]
 }

@@ -83,21 +83,43 @@ describe("TCO計算ロジック (calculateProductTco)", () => {
     expect(result.totalElectricityCost).toBe(0);
     expect(result.totalCost).toBe(8500);
   });
+
+  it("新規追加機種（Brother DCP-J529N / EPSON EW-M638T）のTCOを手計算値と照合する", () => {
+    const j529n = catalog.products.find((p) => p.id === "brother-dcp-j529n")!;
+    const j529nResult = calculateProductTco(j529n, defaultParams);
+    // 年間インク代: (120*12)*3.0 + (30*12)*12.0 = 4320 + 4320 = 8640円/年 -> 3年で 25,920円
+    expect(j529nResult.annualInkCost).toBeCloseTo(8640, 5);
+    expect(j529nResult.totalInkCost).toBe(25920);
+    expect(
+      j529nResult.upfrontCost +
+        j529nResult.totalInkCost +
+        j529nResult.totalElectricityCost
+    ).toBe(j529nResult.totalCost);
+
+    const m638t = catalog.products.find((p) => p.id === "epson-ew-m638t")!;
+    const m638tResult = calculateProductTco(m638t, defaultParams);
+    // 年間インク代: (120*12)*0.4 + (30*12)*1.0 = 576 + 360 = 936円/年 -> 3年で 2,808円
+    expect(m638tResult.annualInkCost).toBeCloseTo(936, 5);
+    expect(m638tResult.totalInkCost).toBe(2808);
+    expect(m638tResult.upfrontCost).toBe(38100);
+  });
 });
 
 describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", () => {
-  it("全10機種が昇順ソートされ、大量印刷（月400枚・3年）では大容量タンク機のG3390が最安1位になる", () => {
+  it("全20機種が昇順ソートされ、大量印刷（月400枚・3年）では大容量タンク機のG3390が最安1位になる", () => {
     const ranked = rankProductsByTco(catalog.products, defaultParams);
-    expect(ranked).toHaveLength(10);
+    expect(ranked).toHaveLength(20);
     // 昇順ソート検証
     for (let i = 1; i < ranked.length; i++) {
       expect(ranked[i].totalCost).toBeGreaterThanOrEqual(
         ranked[i - 1].totalCost
       );
     }
-    // 初期条件でも安価本体（TS3730）の総額は1位を大きく上回る
+    // 初期条件でも安価本体（TS3730 / TS203）の総額は1位を大きく上回る
     const ts3730 = ranked.find((r) => r.product.id === "canon-pixus-ts3730")!;
     expect(ts3730.totalCost).toBeGreaterThan(ranked[0].totalCost);
+    const ts203 = ranked.find((r) => r.product.id === "canon-pixus-ts203")!;
+    expect(ts203.totalCost).toBeGreaterThan(ranked[0].totalCost);
 
     // 大量印刷条件（月400枚・3年）ではギガタンクG3390が1位になる
     const heavyRanked = rankProductsByTco(catalog.products, {
@@ -109,14 +131,14 @@ describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", 
     expect(heavyRanked[0].product.id).toBe("canon-g3390");
   });
 
-  it("ライトユーザー条件（月5枚・1年）では本体価格の安い標準カートリッジ機が最安1位になる", () => {
+  it("ライトユーザー条件（月5枚・1年）では本体価格の安い標準カートリッジ機（TS203）が最安1位になる", () => {
     const ranked = rankProductsByTco(catalog.products, {
       years: 1,
       monthlyMonoPages: 4,
       monthlyColorPages: 1,
       electricityRate: 31,
     });
-    expect(ranked[0].product.id).toBe("canon-pixus-ts3730");
+    expect(ranked[0].product.id).toBe("canon-pixus-ts203");
   });
 
   it("A3対応・ADF搭載・予算上限・タンク式の絞り込みが正しく機能する", () => {
@@ -130,6 +152,18 @@ describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", 
       "epson-ew-m5610ft",
     ]);
 
+    const adfOnly = filterProducts(catalog.products, {
+      ...DEFAULT_FILTERS,
+      requiresAdf: true,
+    });
+    expect(adfOnly.map((p) => p.id)).toEqual([
+      "brother-mfc-j7110cdw",
+      "epson-px-m6010f",
+      "brother-dcp-j4143n",
+      "epson-ew-m5610ft",
+      "brother-dcp-j929n",
+    ]);
+
     const under10k = filterProducts(catalog.products, {
       ...DEFAULT_FILTERS,
       maxUpfrontPrice: 10000,
@@ -137,6 +171,7 @@ describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", 
     expect(under10k.map((p) => p.id)).toEqual([
       "canon-pixus-ts3730",
       "epson-ew-056a",
+      "canon-pixus-ts203",
     ]);
 
     const tankOnly = filterProducts(catalog.products, {
@@ -147,6 +182,7 @@ describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", 
       "canon-g3390",
       "epson-ew-m757t",
       "epson-ew-m5610ft",
+      "epson-ew-m638t",
     ]);
   });
 
