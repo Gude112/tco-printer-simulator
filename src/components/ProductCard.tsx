@@ -1,0 +1,385 @@
+"use client";
+
+import { useState } from "react";
+import {
+  AlertTriangle,
+  Bookmark,
+  BookmarkCheck,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  ExternalLink,
+} from "lucide-react";
+import type { AffiliateConfig } from "@/config/affiliate";
+import { buildProductAffiliateLinks } from "@/lib/affiliate";
+import { formatYen, INK_SYSTEM_LABELS } from "@/lib/tco";
+import type { SimulationParams, TcoBreakdown } from "@/types/product";
+
+interface ProductCardProps {
+  rank: number;
+  breakdown: TcoBreakdown;
+  bestTotalCost: number;
+  maxTotalCost: number;
+  params: SimulationParams;
+  affiliateConfig: AffiliateConfig;
+  lastUpdated: string;
+  isSaved: boolean;
+  isSaving: boolean;
+  onSave: (breakdown: TcoBreakdown) => void;
+}
+
+export function ProductCard({
+  rank,
+  breakdown,
+  bestTotalCost,
+  maxTotalCost,
+  params,
+  affiliateConfig,
+  lastUpdated,
+  isSaved,
+  isSaving,
+  onSave,
+}: ProductCardProps) {
+  const [showBasis, setShowBasis] = useState(false);
+
+  const { product } = breakdown;
+  const affiliateLinks = buildProductAffiliateLinks(product, affiliateConfig);
+  const diffFromBest = breakdown.totalCost - bestTotalCost;
+  const relativeBarWidth =
+    maxTotalCost > 0
+      ? Math.max(12, Math.round((breakdown.totalCost / maxTotalCost) * 100))
+      : 100;
+
+  const upfrontSegmentPct = breakdown.upfrontRatio * 100;
+  const inkSegmentPct = breakdown.inkRatio * 100;
+  const electricitySegmentPct = breakdown.electricityRatio * 100;
+
+  const isTopRank = rank === 1;
+
+  return (
+    <article
+      className={`rounded-2xl border bg-white p-3.5 shadow-sm transition sm:p-5 ${
+        isTopRank
+          ? "border-blue-500 ring-1 ring-blue-100"
+          : "border-slate-200"
+      }`}
+    >
+      {/* 上部：順位・製品名・実質総額 */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span
+              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
+                isTopRank
+                  ? "bg-blue-600 text-white"
+                  : "bg-slate-100 text-slate-700"
+              }`}
+            >
+              {rank}位{isTopRank ? "・条件内で最安" : ""}
+            </span>
+            <span className="rounded-md bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-700">
+              {INK_SYSTEM_LABELS[product.inkSystem]}
+            </span>
+            <span className="text-xs font-semibold text-slate-500">
+              {product.brand}
+            </span>
+          </div>
+
+          <h3 className="mt-1.5 text-base font-bold text-slate-900 sm:text-lg">
+            {product.name}
+          </h3>
+
+          {/* スペックバッジ */}
+          <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] text-slate-600">
+            <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5">
+              最大 {product.maxPaperSize}
+            </span>
+            {product.autoDuplex && (
+              <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5">
+                自動両面
+              </span>
+            )}
+            {product.hasAdf && (
+              <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5">
+                ADF搭載
+              </span>
+            )}
+            <span className="rounded border border-slate-200 bg-slate-50 px-1.5 py-0.5 tabular-nums">
+              モノクロ{product.monoCostPerPage}円 / カラー
+              {product.colorCostPerPage}円
+            </span>
+          </div>
+        </div>
+
+        {/* 総額ハイライト */}
+        <div className="flex items-baseline justify-between rounded-xl bg-slate-50 px-3 py-2 sm:flex-col sm:items-end sm:bg-transparent sm:p-0">
+          <div>
+            <p className="text-[11px] font-medium text-slate-500">
+              {params.years}年間の実質総額（目安）
+            </p>
+            <p className="text-2xl font-extrabold tracking-tight text-slate-900 tabular-nums sm:text-3xl">
+              {formatYen(breakdown.totalCost)}
+            </p>
+          </div>
+          <div className="text-right">
+            <p className="text-xs font-semibold text-slate-600 tabular-nums">
+              月あたり {formatYen(breakdown.monthlyAverageCost)}
+            </p>
+            {diffFromBest > 0 && (
+              <p className="text-[11px] font-semibold text-rose-600 tabular-nums">
+                1位との差 +{formatYen(diffFromBest)}
+              </p>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* 積み上げ横棒グラフ（本体 / インク代 / 電気代） */}
+      <div className="mt-4">
+        <div className="flex items-center justify-between text-[11px] text-slate-500">
+          <span className="font-semibold text-slate-700">
+            コスト内訳（バーの長さ＝総額比）
+          </span>
+          <span className="tabular-nums">{params.years}年間合計</span>
+        </div>
+
+        <div
+          className="mt-1.5 h-5 w-full overflow-hidden rounded-full bg-slate-100"
+          role="img"
+          aria-label={`本体${formatYen(breakdown.upfrontCost)}、インク代${formatYen(breakdown.totalInkCost)}、電気代${formatYen(breakdown.totalElectricityCost)}`}
+        >
+          <div
+            className="flex h-full overflow-hidden rounded-full transition-all duration-300"
+            style={{ width: `${relativeBarWidth}%` }}
+          >
+            <div
+              className="h-full bg-blue-600"
+              style={{ width: `${upfrontSegmentPct}%` }}
+              title={`本体価格: ${formatYen(breakdown.upfrontCost)}`}
+            />
+            <div
+              className="h-full bg-amber-500"
+              style={{ width: `${inkSegmentPct}%` }}
+              title={`インク代: ${formatYen(breakdown.totalInkCost)}`}
+            />
+            <div
+              className="h-full bg-emerald-500"
+              style={{ width: `${electricitySegmentPct}%` }}
+              title={`電気代: ${formatYen(breakdown.totalElectricityCost)}`}
+            />
+          </div>
+        </div>
+
+        {/* 内訳数値 */}
+        <dl className="mt-2 grid grid-cols-3 gap-1.5 text-center sm:gap-2">
+          <div className="rounded-lg bg-blue-50/70 px-1.5 py-1.5">
+            <dt className="flex items-center justify-center gap-1 text-[10px] font-semibold text-blue-900 sm:text-xs">
+              <span className="inline-block h-2 w-2 rounded-full bg-blue-600" />
+              本体参考
+            </dt>
+            <dd className="mt-0.5 text-xs font-bold text-slate-900 tabular-nums sm:text-sm">
+              {formatYen(breakdown.upfrontCost)}
+            </dd>
+          </div>
+
+          <div className="rounded-lg bg-amber-50/80 px-1.5 py-1.5">
+            <dt className="flex items-center justify-center gap-1 text-[10px] font-semibold text-amber-900 sm:text-xs">
+              <span className="inline-block h-2 w-2 rounded-full bg-amber-500" />
+              インク代
+            </dt>
+            <dd className="mt-0.5 text-xs font-bold text-slate-900 tabular-nums sm:text-sm">
+              {formatYen(breakdown.totalInkCost)}
+            </dd>
+          </div>
+
+          <div className="rounded-lg bg-emerald-50/80 px-1.5 py-1.5">
+            <dt className="flex items-center justify-center gap-1 text-[10px] font-semibold text-emerald-900 sm:text-xs">
+              <span className="inline-block h-2 w-2 rounded-full bg-emerald-500" />
+              電気代
+            </dt>
+            <dd className="mt-0.5 text-xs font-bold text-slate-900 tabular-nums sm:text-sm">
+              {formatYen(breakdown.totalElectricityCost)}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      {/* 向いている人・注意点 */}
+      <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="rounded-xl border border-emerald-100 bg-emerald-50/40 p-2.5">
+          <p className="flex items-center gap-1 text-xs font-bold text-emerald-900">
+            <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+            この機種が向いている人
+          </p>
+          <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-slate-700">
+            {product.bestFor.map((item) => (
+              <li key={item} className="flex items-start gap-1.5">
+                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-emerald-600" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="rounded-xl border border-rose-100 bg-rose-50/40 p-2.5">
+          <p className="flex items-center gap-1 text-xs font-bold text-rose-900">
+            <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-rose-600" />
+            注意点（デメリット）
+          </p>
+          <ul className="mt-1.5 space-y-1 text-xs leading-relaxed text-slate-700">
+            {product.cons.map((item) => (
+              <li key={item} className="flex items-start gap-1.5">
+                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-rose-500" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      {/* 計算根拠アコーディオン */}
+      <div className="mt-3 border-t border-slate-100 pt-2.5">
+        <button
+          type="button"
+          onClick={() => setShowBasis((v) => !v)}
+          aria-expanded={showBasis}
+          className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
+        >
+          <span>計算根拠・前提条件を見る</span>
+          {showBasis ? (
+            <ChevronUp className="h-4 w-4 text-slate-500" />
+          ) : (
+            <ChevronDown className="h-4 w-4 text-slate-500" />
+          )}
+        </button>
+
+        {showBasis && (
+          <div className="mt-2 space-y-2 rounded-xl bg-slate-50 p-3 text-xs leading-relaxed text-slate-700">
+            <div>
+              <p className="font-bold text-slate-900">1. 実質総額の計算式</p>
+              <p className="mt-0.5 font-mono text-[11px] text-slate-800">
+                本体 {formatYen(breakdown.upfrontCost)} ＋ インク代{" "}
+                {formatYen(breakdown.totalInkCost)} ＋ 電気代{" "}
+                {formatYen(breakdown.totalElectricityCost)} ＝{" "}
+                {formatYen(breakdown.totalCost)}
+              </p>
+            </div>
+
+            <div>
+              <p className="font-bold text-slate-900">2. インク代の前提</p>
+              <p className="mt-0.5 tabular-nums">
+                ({params.monthlyMonoPages}枚/月 × 12 ×{" "}
+                {product.monoCostPerPage}円 ＋ {params.monthlyColorPages}枚/月 ×
+                12 × {product.colorCostPerPage}円) × {params.years}年 ＝{" "}
+                {formatYen(breakdown.totalInkCost)}
+              </p>
+              <p className="text-[11px] text-slate-500">
+                対象インク: {product.inkModel}
+              </p>
+            </div>
+
+            <div>
+              <p className="font-bold text-slate-900">
+                3. 電気代の前提（常時待機モデル）
+              </p>
+              <p className="mt-0.5 tabular-nums">
+                年間印刷稼働 {breakdown.annualActiveHours.toFixed(1)}時間 ×{" "}
+                {product.activePowerWatts}W ＋ 年間待機{" "}
+                {breakdown.annualStandbyHours.toFixed(1)}時間 ×{" "}
+                {product.standbyPowerWatts}W ＝ 年間{" "}
+                {(
+                  breakdown.annualActiveKwh + breakdown.annualStandbyKwh
+                ).toFixed(2)}{" "}
+                kWh × {params.electricityRate}円/kWh × {params.years}年 ＝{" "}
+                {formatYen(breakdown.totalElectricityCost)}
+              </p>
+              <p className="text-[11px] text-slate-500">
+                印刷速度（モノクロ{product.monoSpeedIpm}ipm / カラー
+                {product.colorSpeedIpm}ipm）から稼働時間を算出し、残りを待機時間（年8,760時間）として計上。
+              </p>
+            </div>
+
+            <div className="border-t border-slate-200 pt-2 text-[11px] text-slate-600">
+              <p>サイズ / 重量: {product.dimensionsMm} mm / 約{product.weightKg} kg</p>
+              <p>メンテナンス: {product.maintenanceNote}</p>
+              <p>
+                参照元: {product.specSourceNote}（データ基準日: {lastUpdated}）
+              </p>
+              <p className="mt-1 text-slate-500">
+                ※金額は参考目安です。実売価格や実インク消費量は印刷内容・設定により変動するため、最終価格はリンク先でご確認ください。
+              </p>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* アクションエリア：PRアフィリエイトリンク ＋ お気に入り比較に保存 */}
+      <div className="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5">
+        <div className="flex items-center gap-1.5 text-[11px] text-slate-500">
+          <span className="rounded bg-slate-200 px-1.5 py-0.5 text-[10px] font-bold text-slate-700">
+            PR
+          </span>
+          <span>最新の実売価格を確認（外部サイト）</span>
+        </div>
+
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+          <a
+            href={affiliateLinks.amazon}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="inline-flex items-center justify-center gap-1 rounded-xl bg-slate-900 px-2 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800 sm:gap-1.5 sm:px-3 sm:text-sm"
+          >
+            <span className="sm:hidden">Amazon</span>
+            <span className="hidden sm:inline">Amazonで確認</span>
+            <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+          </a>
+
+          <a
+            href={affiliateLinks.rakuten}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="inline-flex items-center justify-center gap-1 rounded-xl bg-rose-600 px-2 py-2.5 text-xs font-bold text-white transition hover:bg-rose-700 sm:gap-1.5 sm:px-3 sm:text-sm"
+          >
+            <span className="sm:hidden">楽天</span>
+            <span className="hidden sm:inline">楽天で確認</span>
+            <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+          </a>
+
+          <a
+            href={affiliateLinks.yahoo}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            className="inline-flex items-center justify-center gap-1 rounded-xl bg-sky-600 px-2 py-2.5 text-xs font-bold text-white transition hover:bg-sky-700 sm:gap-1.5 sm:px-3 sm:text-sm"
+          >
+            <span className="sm:hidden">Yahoo!</span>
+            <span className="hidden sm:inline">Yahoo!で確認</span>
+            <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
+          </a>
+        </div>
+
+        <button
+          type="button"
+          disabled={isSaving}
+          onClick={() => onSave(breakdown)}
+          className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
+            isSaved
+              ? "border-blue-600 bg-blue-50 text-blue-700"
+              : "border-slate-300 bg-white text-slate-800 hover:bg-slate-50"
+          }`}
+        >
+          {isSaved ? (
+            <>
+              <BookmarkCheck className="h-4 w-4 shrink-0 text-blue-600" />
+              <span>比較に保存済み</span>
+            </>
+          ) : (
+            <>
+              <Bookmark className="h-4 w-4 shrink-0 text-slate-600" />
+              <span>お気に入り比較に保存</span>
+            </>
+          )}
+        </button>
+      </div>
+    </article>
+  );
+}

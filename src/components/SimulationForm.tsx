@@ -1,0 +1,442 @@
+"use client";
+
+import { useState } from "react";
+import { Filter, RotateCcw, SlidersHorizontal, Zap } from "lucide-react";
+import { DEFAULT_FILTERS, INK_SYSTEM_LABELS } from "@/lib/tco";
+import type {
+  InkSystem,
+  ProductFilters,
+  SimulationParams,
+} from "@/types/product";
+
+interface SimulationFormProps {
+  params: SimulationParams;
+  defaultParams: SimulationParams;
+  filters: ProductFilters;
+  onParamsChange: (next: SimulationParams) => void;
+  onFiltersChange: (next: ProductFilters) => void;
+  matchedCount: number;
+  totalCount: number;
+}
+
+const USAGE_PRESETS: Array<{
+  label: string;
+  desc: string;
+  mono: number;
+  color: number;
+}> = [
+  { label: "ライト", desc: "月10枚", mono: 8, color: 2 },
+  { label: "標準家庭", desc: "月150枚", mono: 120, color: 30 },
+  { label: "学習・SOHO", desc: "月400枚", mono: 300, color: 100 },
+];
+
+export function SimulationForm({
+  params,
+  defaultParams,
+  filters,
+  onParamsChange,
+  onFiltersChange,
+  matchedCount,
+  totalCount,
+}: SimulationFormProps) {
+  const [showFilters, setShowFilters] = useState(false);
+
+  const activeFilterCount =
+    (filters.maxUpfrontPrice !== null ? 1 : 0) +
+    (filters.requiresA3 ? 1 : 0) +
+    (filters.requiresAutoDuplex ? 1 : 0) +
+    (filters.requiresAdf ? 1 : 0) +
+    (filters.inkSystem !== "all" ? 1 : 0);
+
+  const totalMonthlyPages = params.monthlyMonoPages + params.monthlyColorPages;
+
+  const handleReset = () => {
+    onParamsChange(defaultParams);
+    onFiltersChange(DEFAULT_FILTERS);
+  };
+
+  return (
+    <section
+      aria-label="試算条件の入力"
+      className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <SlidersHorizontal className="h-4 w-4 text-blue-600" />
+          <h2 className="text-sm font-bold text-slate-900 sm:text-base">
+            あなたの使い方で試算（ログイン不要）
+          </h2>
+        </div>
+        <button
+          type="button"
+          onClick={handleReset}
+          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+        >
+          <RotateCcw className="h-3.5 w-3.5" />
+          初期値に戻す
+        </button>
+      </div>
+
+      {/* かんたんプリセット */}
+      <div className="mt-3">
+        <p className="mb-1.5 text-[11px] font-medium text-slate-500">
+          印刷枚数の目安プリセット
+        </p>
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+          {USAGE_PRESETS.map((preset) => {
+            const isSelected =
+              params.monthlyMonoPages === preset.mono &&
+              params.monthlyColorPages === preset.color;
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() =>
+                  onParamsChange({
+                    ...params,
+                    monthlyMonoPages: preset.mono,
+                    monthlyColorPages: preset.color,
+                  })
+                }
+                className={`rounded-lg border px-2 py-1.5 text-center transition ${
+                  isSelected
+                    ? "border-blue-600 bg-blue-50 text-blue-800"
+                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                <div className="text-xs font-bold leading-tight">
+                  {preset.label}
+                </div>
+                <div className="text-[11px] opacity-80">{preset.desc}</div>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* メイン入力スライダー */}
+      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        {/* 使用予定年数 */}
+        <div>
+          <div className="flex items-center justify-between text-xs sm:text-sm">
+            <label htmlFor="years-slider" className="font-semibold text-slate-700">
+              使用予定年数
+            </label>
+            <span className="font-bold text-blue-700 tabular-nums">
+              {params.years}年間
+            </span>
+          </div>
+          <input
+            id="years-slider"
+            type="range"
+            min={1}
+            max={5}
+            step={1}
+            value={params.years}
+            onChange={(e) =>
+              onParamsChange({ ...params, years: Number(e.target.value) })
+            }
+            className="tco-slider mt-2"
+          />
+          <div className="mt-1 flex justify-between text-[10px] text-slate-400 tabular-nums">
+            <span>1年</span>
+            <span>2年</span>
+            <span>3年</span>
+            <span>4年</span>
+            <span>5年</span>
+          </div>
+        </div>
+
+        {/* 電気代単価 */}
+        <div>
+          <div className="flex items-center justify-between text-xs sm:text-sm">
+            <label
+              htmlFor="electricity-rate"
+              className="inline-flex items-center gap-1 font-semibold text-slate-700"
+            >
+              <Zap className="h-3.5 w-3.5 text-emerald-600" />
+              電気代単価
+            </label>
+            <span className="text-[11px] text-slate-500">目安: 31円/kWh</span>
+          </div>
+          <div className="mt-2 flex items-center gap-2">
+            <input
+              id="electricity-rate"
+              type="number"
+              min={0}
+              max={200}
+              step={1}
+              value={params.electricityRate}
+              onChange={(e) =>
+                onParamsChange({
+                  ...params,
+                  electricityRate: Math.max(0, Number(e.target.value) || 0),
+                })
+              }
+              className="w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+            />
+            <span className="text-xs font-medium text-slate-600">円 / kWh</span>
+          </div>
+        </div>
+
+        {/* 月間モノクロ印刷枚数 */}
+        <div>
+          <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <label htmlFor="mono-slider" className="font-semibold text-slate-700">
+              月間モノクロ印刷
+            </label>
+            <div className="flex items-center gap-1">
+              <input
+                aria-label="月間モノクロ印刷枚数"
+                type="number"
+                min={0}
+                max={3000}
+                step={5}
+                value={params.monthlyMonoPages}
+                onChange={(e) =>
+                  onParamsChange({
+                    ...params,
+                    monthlyMonoPages: Math.max(0, Number(e.target.value) || 0),
+                  })
+                }
+                className="w-16 rounded border border-slate-300 px-1.5 py-0.5 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none"
+              />
+              <span className="text-xs text-slate-600">枚/月</span>
+            </div>
+          </div>
+          <input
+            id="mono-slider"
+            type="range"
+            min={0}
+            max={600}
+            step={5}
+            value={Math.min(600, params.monthlyMonoPages)}
+            onChange={(e) =>
+              onParamsChange({
+                ...params,
+                monthlyMonoPages: Number(e.target.value),
+              })
+            }
+            className="tco-slider mt-2"
+          />
+          <div className="mt-1 flex justify-between text-[10px] text-slate-400 tabular-nums">
+            <span>0枚</span>
+            <span>300枚</span>
+            <span>600枚+</span>
+          </div>
+        </div>
+
+        {/* 月間カラー印刷枚数 */}
+        <div>
+          <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
+            <label htmlFor="color-slider" className="font-semibold text-slate-700">
+              月間カラー印刷
+            </label>
+            <div className="flex items-center gap-1">
+              <input
+                aria-label="月間カラー印刷枚数"
+                type="number"
+                min={0}
+                max={2000}
+                step={5}
+                value={params.monthlyColorPages}
+                onChange={(e) =>
+                  onParamsChange({
+                    ...params,
+                    monthlyColorPages: Math.max(0, Number(e.target.value) || 0),
+                  })
+                }
+                className="w-16 rounded border border-slate-300 px-1.5 py-0.5 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none"
+              />
+              <span className="text-xs text-slate-600">枚/月</span>
+            </div>
+          </div>
+          <input
+            id="color-slider"
+            type="range"
+            min={0}
+            max={300}
+            step={5}
+            value={Math.min(300, params.monthlyColorPages)}
+            onChange={(e) =>
+              onParamsChange({
+                ...params,
+                monthlyColorPages: Number(e.target.value),
+              })
+            }
+            className="tco-slider mt-2"
+          />
+          <div className="mt-1 flex justify-between text-[10px] text-slate-400 tabular-nums">
+            <span>0枚</span>
+            <span>150枚</span>
+            <span>300枚+</span>
+          </div>
+        </div>
+      </div>
+
+      {/* 合計印刷枚数サマリー ＋ 絞り込み開閉 */}
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+        <p className="text-xs text-slate-600 tabular-nums">
+          合計{" "}
+          <span className="font-bold text-slate-900">
+            月{totalMonthlyPages.toLocaleString("ja-JP")}枚
+          </span>
+          （{params.years}年間で{" "}
+          {(totalMonthlyPages * 12 * params.years).toLocaleString("ja-JP")}枚）
+        </p>
+
+        <button
+          type="button"
+          onClick={() => setShowFilters((v) => !v)}
+          aria-expanded={showFilters}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+        >
+          <Filter className="h-3.5 w-3.5 text-slate-500" />
+          <span>機能・予算で絞り込み</span>
+          {activeFilterCount > 0 && (
+            <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+              {activeFilterCount}
+            </span>
+          )}
+        </button>
+      </div>
+
+      {/* 絞り込みパネル */}
+      {showFilters && (
+        <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <div>
+            <p className="mb-1.5 text-[11px] font-semibold text-slate-600">
+              必須機能トグル
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <ToggleChip
+                label="A3印刷・コピー対応"
+                active={filters.requiresA3}
+                onClick={() =>
+                  onFiltersChange({ ...filters, requiresA3: !filters.requiresA3 })
+                }
+              />
+              <ToggleChip
+                label="自動両面印刷"
+                active={filters.requiresAutoDuplex}
+                onClick={() =>
+                  onFiltersChange({
+                    ...filters,
+                    requiresAutoDuplex: !filters.requiresAutoDuplex,
+                  })
+                }
+              />
+              <ToggleChip
+                label="ADF（自動原稿送り）"
+                active={filters.requiresAdf}
+                onClick={() =>
+                  onFiltersChange({
+                    ...filters,
+                    requiresAdf: !filters.requiresAdf,
+                  })
+                }
+              />
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="budget-filter"
+                className="mb-1 block text-[11px] font-semibold text-slate-600"
+              >
+                本体価格の上限
+              </label>
+              <select
+                id="budget-filter"
+                value={filters.maxUpfrontPrice ?? ""}
+                onChange={(e) =>
+                  onFiltersChange({
+                    ...filters,
+                    maxUpfrontPrice:
+                      e.target.value === "" ? null : Number(e.target.value),
+                  })
+                }
+                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
+              >
+                <option value="">上限なし</option>
+                <option value="10000">10,000円以下</option>
+                <option value="32000">32,000円以下</option>
+                <option value="36000">36,000円以下</option>
+                <option value="40000">40,000円以下</option>
+              </select>
+            </div>
+
+            <div>
+              <label
+                htmlFor="ink-system-filter"
+                className="mb-1 block text-[11px] font-semibold text-slate-600"
+              >
+                インク方式
+              </label>
+              <select
+                id="ink-system-filter"
+                value={filters.inkSystem}
+                onChange={(e) =>
+                  onFiltersChange({
+                    ...filters,
+                    inkSystem: e.target.value as "all" | InkSystem,
+                  })
+                }
+                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
+              >
+                <option value="all">すべて</option>
+                {(Object.keys(INK_SYSTEM_LABELS) as InkSystem[]).map((key) => (
+                  <option key={key} value={key}>
+                    {INK_SYSTEM_LABELS[key]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[11px] text-slate-500">
+            <span>
+              該当機種: {matchedCount} / {totalCount} 機種
+            </span>
+            {activeFilterCount > 0 && (
+              <button
+                type="button"
+                onClick={() => onFiltersChange(DEFAULT_FILTERS)}
+                className="font-semibold text-blue-600 hover:underline"
+              >
+                絞り込みを解除
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ToggleChip({
+  label,
+  active,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+        active
+          ? "border-blue-600 bg-blue-600 text-white"
+          : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+      }`}
+    >
+      {active ? "✓ " : "+ "}
+      {label}
+    </button>
+  );
+}

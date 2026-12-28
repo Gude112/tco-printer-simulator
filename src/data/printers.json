@@ -1,0 +1,200 @@
+{
+  "category": "家庭用・SOHO向けプリンター複合機",
+  "categorySlug": "printers",
+  "lastUpdated": "2026-12-28",
+  "defaultElectricityRate": 31,
+  "defaultSimulation": {
+    "years": 3,
+    "monthlyMonoPages": 120,
+    "monthlyColorPages": 30
+  },
+  "disclaimer": "本ツールの金額はメーカー公表のA4文書1枚あたり税込インクコストと調査時点の参考実売価格に基づく試算です。実売価格やインク実消費量は印刷内容・設定により変動します。各商品リンクにはアフィリエイトリンク（PR）が含まれます。",
+  "products": [
+    {
+      "id": "brother-mfc-j7110cdw",
+      "name": "MFC-J7110CDW",
+      "brand": "Brother",
+      "searchKeyword": "Brother MFC-J7110CDW",
+      "inkSystem": "cartridge_high_capacity",
+      "inkModel": "LC512XL（4色・全色顔料）",
+      "maxPaperSize": "A3",
+      "supportsA3": true,
+      "autoDuplex": true,
+      "hasAdf": true,
+      "upfrontPrice": 35000,
+      "monoCostPerPage": 1.9,
+      "colorCostPerPage": 8.7,
+      "monoSpeedIpm": 31,
+      "colorSpeedIpm": 30,
+      "activePowerWatts": 30,
+      "standbyPowerWatts": 0.9,
+      "dimensionsMm": "576x477x305",
+      "weightKg": 20.0,
+      "maintenanceNote": "約30万ページまたは7年の高耐久設計（条件内での廃インクパッド交換不要）",
+      "bestFor": [
+        "A3プリントやA3コピー（学習教材・図面・資料）を高速で大量にこなしたい人",
+        "にじみにくい全色顔料インクで文字やグラフをくっきり印刷したい人"
+      ],
+      "cons": [
+        "本体サイズが大きく約20kgと重いため、設置スペースと耐荷重の確保が必須",
+        "写真画質重視の染料モデルに比べると光沢写真の表現力はビジネス寄り"
+      ],
+      "specSourceNote": "ブラザー公式仕様（LC512XL使用時・2026年12月参照）"
+    },
+    {
+      "id": "epson-px-m6010f",
+      "name": "PX-M6010F",
+      "brand": "EPSON",
+      "searchKeyword": "EPSON PX-M6010F",
+      "inkSystem": "cartridge_high_capacity",
+      "inkModel": "IB07大容量（4色・全色顔料）",
+      "maxPaperSize": "A3ノビ",
+      "supportsA3": true,
+      "autoDuplex": true,
+      "hasAdf": true,
+      "upfrontPrice": 34000,
+      "monoCostPerPage": 3.2,
+      "colorCostPerPage": 10.4,
+      "monoSpeedIpm": 25,
+      "colorSpeedIpm": 12,
+      "activePowerWatts": 20,
+      "standbyPowerWatts": 0.8,
+      "dimensionsMm": "515x450x285",
+      "weightKg": 17.8,
+      "maintenanceNote": "交換式メンテナンスボックス（PXMB9）対応・耐久15万ページ",
+      "bestFor": [
+        "A3ノビサイズまで対応する全色顔料ビジネス複合機を探している人",
+        "MFC-J7110CDWより横幅を少し抑えてA3複合機を置きたい人"
+      ],
+      "cons": [
+        "カラー印刷速度（約12ipm）とインクコストはMFC-J7110CDWより不利",
+        "定期的なメンテナンスボックス交換コストが発生する"
+      ],
+      "specSourceNote": "エプソン公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "canon-g3390",
+      "name": "G3390（ギガタンク）",
+      "brand": "Canon",
+      "searchKeyword": "Canon G3390",
+      "inkSystem": "tank",
+      "inkModel": "GI-31（4色・顔料黒＋染料カラー）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 30500,
+      "monoCostPerPage": 0.4,
+      "colorCostPerPage": 1.0,
+      "monoSpeedIpm": 11,
+      "colorSpeedIpm": 6,
+      "activePowerWatts": 18,
+      "standbyPowerWatts": 0.9,
+      "dimensionsMm": "416x363x177",
+      "weightKg": 6.0,
+      "maintenanceNote": "大容量ボトル補充式・交換式メンテナンスカートリッジ対応",
+      "bestFor": [
+        "A4サイズ限定で、カラー・モノクロ問わずとにかく1枚単価を極限まで下げたい人",
+        "自動両面印刷と低ランニングコストをコンパクトな本体で両立したい人"
+      ],
+      "cons": [
+        "A3印刷・A3コピーに非対応、ADF（自動原稿送り装置）なし",
+        "高速ビジネス機と比べると大量印刷時のスピードは遅め"
+      ],
+      "specSourceNote": "キヤノン公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "epson-ew-m757t",
+      "name": "EW-M757T（エコタンク）",
+      "brand": "EPSON",
+      "searchKeyword": "EPSON EW-M757T",
+      "inkSystem": "tank",
+      "inkModel": "ケンダマ・タケトンボ増量（5色・顔料黒＋染料4色）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": true,
+      "hasAdf": false,
+      "upfrontPrice": 40000,
+      "monoCostPerPage": 1.6,
+      "colorCostPerPage": 3.7,
+      "monoSpeedIpm": 11,
+      "colorSpeedIpm": 5.5,
+      "activePowerWatts": 15,
+      "standbyPowerWatts": 0.9,
+      "dimensionsMm": "390x339x166",
+      "weightKg": 6.3,
+      "maintenanceNote": "交換式メンテナンスボックス対応・前面給紙100枚",
+      "bestFor": [
+        "A4文書だけでなく、L判などの写真プリントも低コストかつ綺麗に仕上げたい人",
+        "前面給紙と4.3型タッチパネルの操作性を重視する家庭"
+      ],
+      "cons": [
+        "本体価格が4万円前後と高めで、印刷枚数が少ないと元を取りにくい",
+        "A3印刷には非対応"
+      ],
+      "specSourceNote": "エプソン公式仕様（増量ボトル使用時・2026年12月参照）"
+    },
+    {
+      "id": "canon-pixus-ts3730",
+      "name": "PIXUS TS3730",
+      "brand": "Canon",
+      "searchKeyword": "Canon PIXUS TS3730",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "BC-365/366（4色・一体型）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": false,
+      "hasAdf": false,
+      "upfrontPrice": 7800,
+      "monoCostPerPage": 8.4,
+      "colorCostPerPage": 18.5,
+      "monoSpeedIpm": 7.7,
+      "colorSpeedIpm": 4.0,
+      "activePowerWatts": 9,
+      "standbyPowerWatts": 1.0,
+      "dimensionsMm": "435x327x145",
+      "weightKg": 4.0,
+      "maintenanceNote": "ヘッド一体型カートリッジ（目詰まり時はカートリッジ交換で復旧しやすい）",
+      "bestFor": [
+        "月10枚以下（年賀状や手続き書類など年数回だけ）で初期費用を最小限にしたい人",
+        "普段あまり使わずヘッド詰まりが心配なライトユーザー"
+      ],
+      "cons": [
+        "インク単価が非常に高く、月50〜100枚以上刷ると2〜3年で上位機より総額が高くなる",
+        "自動両面印刷に非対応、背面給紙のみ"
+      ],
+      "specSourceNote": "キヤノン公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "epson-ew-056a",
+      "name": "カラリオ EW-056A",
+      "brand": "EPSON",
+      "searchKeyword": "EPSON EW-056A",
+      "inkSystem": "cartridge_standard",
+      "inkModel": "メダマヤキ（4色・独立カートリッジ）",
+      "maxPaperSize": "A4",
+      "supportsA3": false,
+      "autoDuplex": false,
+      "hasAdf": false,
+      "upfrontPrice": 8500,
+      "monoCostPerPage": 7.9,
+      "colorCostPerPage": 16.2,
+      "monoSpeedIpm": 8.0,
+      "colorSpeedIpm": 4.0,
+      "activePowerWatts": 12,
+      "standbyPowerWatts": 1.0,
+      "dimensionsMm": "390x300x146",
+      "weightKg": 4.0,
+      "maintenanceNote": "交換式メンテナンスボックス非対応（廃インクパッド満杯時は修理対応）",
+      "bestFor": [
+        "1万円未満かつ省スペースで、4色独立カートリッジの定番機を買いたい人",
+        "印刷頻度が月10〜20枚程度にとどまる人"
+      ],
+      "cons": [
+        "インク代が高く、印刷量が増えると総額が急上昇する",
+        "自動両面印刷なし・廃インクパッドを自分で交換できない"
+      ],
+      "specSourceNote": "エプソン公式仕様（2026年12月参照）"
+    }
+  ]
+}

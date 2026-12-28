@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+/* モバイルでも操作しやすいレンジスライダー */
+input[type="range"].tco-slider {
+  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-blue-600;
+}

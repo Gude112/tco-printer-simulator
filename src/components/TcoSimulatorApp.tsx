@@ -1,0 +1,354 @@
+"use client";
+
+import { useEffect, useMemo, useState } from "react";
+import { Share2 } from "lucide-react";
+import { onAuthStateChanged, signInWithPopup, signOut, type User } from "firebase/auth";
+import { Header } from "@/components/Header";
+import { ProductCard } from "@/components/ProductCard";
+import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
+import { SimulationForm } from "@/components/SimulationForm";
+import type { AffiliateConfig } from "@/config/affiliate";
+import type { FirebasePublicConfig } from "@/config/runtime";
+import { buildProductAffiliateLinks } from "@/lib/affiliate";
+import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
+import { buildXShareUrl } from "@/lib/share";
+import {
+  buildComparisonId,
+  deleteComparisonItem,
+  loadSavedComparisons,
+  saveComparisonItem,
+} from "@/lib/storage";
+import { DEFAULT_FILTERS, rankProductsByTco } from "@/lib/tco";
+import type {
+  PrinterCatalog,
+  ProductFilters,
+  SavedComparison,
+  SimulationParams,
+  TcoBreakdown,
+} from "@/types/product";
+
+interface TcoSimulatorAppProps {
+  catalog: PrinterCatalog;
+  siteUrl: string;
+  affiliateConfig: AffiliateConfig;
+  firebaseConfig: FirebasePublicConfig | null;
+}
+
+export function TcoSimulatorApp({
+  catalog,
+  siteUrl,
+  affiliateConfig,
+  firebaseConfig,
+}: TcoSimulatorAppProps) {
+  const firebaseEnabled = isFirebaseConfigValid(firebaseConfig);
+  const defaultParams = useMemo<SimulationParams>(
+    () => ({
+      years: catalog.defaultSimulation.years,
+      monthlyMonoPages: catalog.defaultSimulation.monthlyMonoPages,
+      monthlyColorPages: catalog.defaultSimulation.monthlyColorPages,
+      electricityRate: catalog.defaultElectricityRate,
+    }),
+    [catalog]
+  );
+
+  const [params, setParams] = useState<SimulationParams>(defaultParams);
+  const [filters, setFilters] = useState<ProductFilters>(DEFAULT_FILTERS);
+  const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const [savingId, setSavingId] = useState<string | null>(null);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [sharePageUrl, setSharePageUrl] = useState<string>(siteUrl);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setSharePageUrl(window.location.origin + window.location.pathname);
+    }
+  }, []);
+
+  // Firebase Auth監視（未設定時は自動でlocalStorageのみ使用）
+  useEffect(() => {
+    const services = getFirebaseServices(firebaseConfig);
+    if (!services) {
+      loadSavedComparisons(null, null).then(setSavedItems);
+      return;
+    }
+
+    const unsubscribe = onAuthStateChanged(services.auth, async (nextUser) => {
+      setUser(nextUser);
+      const loaded = await loadSavedComparisons(
+        nextUser?.uid ?? null,
+        firebaseConfig
+      );
+      setSavedItems(loaded);
+    });
+
+    return () => unsubscribe();
+  }, [firebaseConfig]);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    window.setTimeout(() => {
+      setToastMessage((curr) => (curr === msg ? null : curr));
+    }, 2800);
+  };
+
+  const handleSignIn = async (): Promise<User | null> => {
+    const services = getFirebaseServices(firebaseConfig);
+    if (!services) return null;
+    try {
+      const result = await signInWithPopup(services.auth, services.googleProvider);
+      setUser(result.user);
+      const loaded = await loadSavedComparisons(result.user.uid, firebaseConfig);
+      setSavedItems(loaded);
+      showToast("Googleアカウントでログインしました");
+      return result.user;
+    } catch {
+      showToast("ログインがキャンセルされました");
+      return null;
+    }
+  };
+
+  const handleSignOut = async () => {
+    const services = getFirebaseServices(firebaseConfig);
+    if (!services) return;
+    await signOut(services.auth);
+    setUser(null);
+    const localItems = await loadSavedComparisons(null, firebaseConfig);
+    setSavedItems(localItems);
+    showToast("ログアウトしました");
+  };
+
+  const ranked = useMemo(
+    () => rankProductsByTco(catalog.products, params, filters),
+    [catalog.products, params, filters]
+  );
+
+  const bestTotalCost = ranked.length > 0 ? ranked[0].totalCost : 0;
+  const maxTotalCost =
+    ranked.length > 0 ? Math.max(...ranked.map((r) => r.totalCost)) : 0;
+
+  const xShareUrl = useMemo(() => {
+    if (ranked.length === 0) return null;
+    return buildXShareUrl({
+      params,
+      topBreakdown: ranked[0],
+      pageUrl: sharePageUrl,
+    });
+  }, [params, ranked, sharePageUrl]);
+
+  const savedIdSet = useMemo(
+    () => new Set(savedItems.map((item) => item.id)),
+    [savedItems]
+  );
+
+  const handleSave = async (breakdown: TcoBreakdown) => {
+    const id = buildComparisonId(
+      breakdown.product.id,
+      params.years,
+      params.monthlyMonoPages,
+      params.monthlyColorPages,
+      params.electricityRate
+    );
+
+    if (savedIdSet.has(id)) {
+      setIsModalOpen(true);
+      return;
+    }
+
+    setSavingId(breakdown.product.id);
+    try {
+      let targetUid = user?.uid ?? null;
+      if (firebaseEnabled && !targetUid) {
+        const loggedInUser = await handleSignIn();
+        if (!loggedInUser) {
+          return;
+        }
+        targetUid = loggedInUser.uid;
+      }
+
+      const newItem: SavedComparison = {
+        id,
+        createdAt: new Date().toISOString(),
+        categorySlug: catalog.categorySlug,
+        productId: breakdown.product.id,
+        productName: breakdown.product.name,
+        brand: breakdown.product.brand,
+        params: { ...params },
+        upfrontCost: breakdown.upfrontCost,
+        totalInkCost: breakdown.totalInkCost,
+        totalElectricityCost: breakdown.totalElectricityCost,
+        totalCost: breakdown.totalCost,
+        monthlyAverageCost: breakdown.monthlyAverageCost,
+        affiliateLinks: buildProductAffiliateLinks(
+          breakdown.product,
+          affiliateConfig
+        ),
+        specSourceNote: breakdown.product.specSourceNote,
+      };
+
+      const nextList = await saveComparisonItem(
+        newItem,
+        targetUid,
+        firebaseConfig
+      );
+      setSavedItems(nextList);
+      showToast(`${breakdown.product.name} を比較一覧に保存しました`);
+    } finally {
+      setSavingId(null);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    const nextList = await deleteComparisonItem(
+      id,
+      user?.uid ?? null,
+      firebaseConfig
+    );
+    setSavedItems(nextList);
+    showToast("保存した候補を削除しました");
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-50 pb-12">
+      <Header
+        categoryName={catalog.category}
+        lastUpdated={catalog.lastUpdated}
+        savedCount={savedItems.length}
+        onOpenSaved={() => setIsModalOpen(true)}
+        firebaseEnabled={firebaseEnabled}
+        userEmail={user?.email ?? null}
+        onSignIn={handleSignIn}
+        onSignOut={handleSignOut}
+      />
+
+      <main className="mx-auto max-w-4xl space-y-5 px-3 pt-4 sm:px-6 sm:pt-6">
+        <SimulationForm
+          params={params}
+          defaultParams={defaultParams}
+          filters={filters}
+          onParamsChange={setParams}
+          onFiltersChange={setFilters}
+          matchedCount={ranked.length}
+          totalCount={catalog.products.length}
+        />
+
+        {/* ランキング結果ヘッダー */}
+        <section aria-label="実質総額ランキング結果" className="space-y-3.5">
+          <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
+            <div>
+              <h2 className="text-base font-bold text-slate-900 sm:text-lg">
+                実質総額が安い順ランキング（{ranked.length}機種）
+              </h2>
+              <p className="text-xs text-slate-500">
+                本体価格・{params.years}年分のインク代・電気代を合算して自動並べ替え
+              </p>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex items-center gap-3 text-[11px] text-slate-600">
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-blue-600" />
+                  本体
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
+                  インク代
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
+                  電気代
+                </span>
+              </div>
+
+              {xShareUrl && (
+                <a
+                  href={xShareUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800"
+                >
+                  <Share2 className="h-3.5 w-3.5 shrink-0" />
+                  <span>試算結果をXでシェア</span>
+                </a>
+              )}
+            </div>
+          </div>
+
+          {ranked.length === 0 ? (
+            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
+              <p className="text-sm font-bold text-slate-800">
+                現在の絞り込み条件に一致する機種がありません
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                条件を緩めるか、絞り込みを解除してください。
+              </p>
+              <button
+                type="button"
+                onClick={() => setFilters(DEFAULT_FILTERS)}
+                className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
+              >
+                絞り込みをすべて解除
+              </button>
+            </div>
+          ) : (
+            <div className="space-y-3.5">
+              {ranked.map((item, idx) => {
+                const comparisonId = buildComparisonId(
+                  item.product.id,
+                  params.years,
+                  params.monthlyMonoPages,
+                  params.monthlyColorPages,
+                  params.electricityRate
+                );
+                return (
+                  <ProductCard
+                    key={item.product.id}
+                    rank={idx + 1}
+                    breakdown={item}
+                    bestTotalCost={bestTotalCost}
+                    maxTotalCost={maxTotalCost}
+                    params={params}
+                    affiliateConfig={affiliateConfig}
+                    lastUpdated={catalog.lastUpdated}
+                    isSaved={savedIdSet.has(comparisonId)}
+                    isSaving={savingId === item.product.id}
+                    onSave={handleSave}
+                  />
+                );
+              })}
+            </div>
+          )}
+        </section>
+
+        {/* フッター免責事項 */}
+        <footer className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-[11px] leading-relaxed text-slate-600">
+          <p className="font-semibold text-slate-800">計算条件・免責事項</p>
+          <p className="mt-1">{catalog.disclaimer}</p>
+        </footer>
+      </main>
+
+      <SavedComparisonsModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        items={savedItems}
+        onDelete={handleDelete}
+        onApplyParams={(next) => {
+          setParams(next);
+          showToast("保存時の条件をシミュレーターに反映しました");
+        }}
+        storageMode={firebaseEnabled && user ? "firebase" : "local"}
+        userEmail={user?.email ?? null}
+      />
+
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-lg"
+        >
+          {toastMessage}
+        </div>
+      )}
+    </div>
+  );
+}
