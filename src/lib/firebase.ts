@@ -31,14 +31,18 @@ export function getFirebaseServices(
     return null;
   }
 
+  const { databaseId, ...firebaseOptions } = config;
+
   if (!cachedApp) {
-    cachedApp = getApps().length > 0 ? getApp() : initializeApp(config);
+    cachedApp = getApps().length > 0 ? getApp() : initializeApp(firebaseOptions);
   }
   if (!cachedAuth) {
     cachedAuth = getAuth(cachedApp);
   }
   if (!cachedDb) {
-    cachedDb = getFirestore(cachedApp);
+    cachedDb = databaseId
+      ? getFirestore(cachedApp, databaseId)
+      : getFirestore(cachedApp);
   }
 
   return {

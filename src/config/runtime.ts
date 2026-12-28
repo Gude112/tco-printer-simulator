@@ -7,6 +7,7 @@ export interface FirebasePublicConfig {
   storageBucket: string;
   messagingSenderId: string;
   appId: string;
+  databaseId?: string;
 }
 
 /**
@@ -37,6 +38,8 @@ export function getRuntimeFirebaseConfig(): FirebasePublicConfig | null {
     return null;
   }
 
+  const databaseId = readRuntimeEnv("NEXT_PUBLIC_FIREBASE_DATABASE_ID");
+
   return {
     apiKey,
     authDomain,
@@ -46,6 +49,7 @@ export function getRuntimeFirebaseConfig(): FirebasePublicConfig | null {
       "NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID"
     ),
     appId,
+    ...(databaseId ? { databaseId } : {}),
   };
 }
 
