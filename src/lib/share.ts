@@ -72,3 +72,34 @@ export function buildHumidifierXShareUrl({
   });
   return `https://twitter.com/intent/tweet?${query.toString()}`;
 }
+
+export interface MicrowaveXShareInput {
+  params: import("@/types/microwave").MicrowaveSimulationParams;
+  topBreakdown: import("@/types/microwave").MicrowaveTcoBreakdown;
+  pageUrl: string;
+}
+
+export function buildMicrowaveXShareText(
+  params: MicrowaveXShareInput["params"],
+  topBreakdown: MicrowaveXShareInput["topBreakdown"]
+): string {
+  return [
+    "【電子レンジ 実質コスパ試算】",
+    `条件：${params.years}年間・使用頻度係数 ${params.usageFactor.toFixed(1)}倍`,
+    `最安は ${topBreakdown.product.brand} ${topBreakdown.product.name} で実質総額 ${formatYen(topBreakdown.totalCost)}（本体＋電気代）でした！`,
+    "#電子レンジ選び #TCO試算",
+  ].join("\n");
+}
+
+export function buildMicrowaveXShareUrl({
+  params,
+  topBreakdown,
+  pageUrl,
+}: MicrowaveXShareInput): string {
+  const text = buildMicrowaveXShareText(params, topBreakdown);
+  const query = new URLSearchParams({
+    text,
+    url: pageUrl,
+  });
+  return `https://twitter.com/intent/tweet?${query.toString()}`;
+}

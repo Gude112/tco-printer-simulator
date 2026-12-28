@@ -118,3 +118,12 @@ export function buildHumidifierComparisonId(
 ): string {
   return `hum_${productId}_${years}y_${dailyHours}h_${monthsPerYear}mo_${runMode}_${electricityRate}r`;
 }
+
+export function buildMicrowaveComparisonId(
+  productId: string,
+  years: number,
+  usageFactor: number,
+  electricityRate: number
+): string {
+  return `mw_${productId}_${years}y_${usageFactor.toFixed(1)}x_${electricityRate}r`;
+}

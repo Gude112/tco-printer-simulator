@@ -107,6 +107,7 @@ export interface TcoBreakdown {
 }
 
 import type { HumidifierSimulationParams } from "@/types/humidifier";
+import type { MicrowaveSimulationParams } from "@/types/microwave";
 
 export interface SavedComparison {
   id: string;
@@ -117,6 +118,7 @@ export interface SavedComparison {
   brand: string;
   params?: SimulationParams;
   humidifierParams?: HumidifierSimulationParams;
+  microwaveParams?: MicrowaveSimulationParams;
   paramsSummary?: string;
   consumableLabel?: string;
   upfrontCost: number;

@@ -4,7 +4,14 @@ import { ExternalLink, RotateCcw, Trash2, X } from "lucide-react";
 import { trackAffiliateClick, type AnalyticsCategory } from "@/lib/analytics";
 import { formatYen } from "@/lib/tco";
 import type { HumidifierSimulationParams } from "@/types/humidifier";
+import type { MicrowaveSimulationParams } from "@/types/microwave";
 import type { SavedComparison, SimulationParams } from "@/types/product";
+
+function resolveAnalyticsCategory(categorySlug: string): AnalyticsCategory {
+  if (categorySlug === "humidifiers") return "humidifiers";
+  if (categorySlug === "microwaves") return "microwaves";
+  return "printers";
+}
 
 interface SavedComparisonsModalProps {
   isOpen: boolean;
@@ -13,6 +20,7 @@ interface SavedComparisonsModalProps {
   onDelete: (id: string) => void;
   onApplyParams?: (params: SimulationParams) => void;
   onApplyHumidifierParams?: (params: HumidifierSimulationParams) => void;
+  onApplyMicrowaveParams?: (params: MicrowaveSimulationParams) => void;
   storageMode: "firebase" | "local";
   userEmail: string | null;
 }
@@ -24,6 +32,7 @@ export function SavedComparisonsModal({
   onDelete,
   onApplyParams,
   onApplyHumidifierParams,
+  onApplyMicrowaveParams,
   storageMode,
   userEmail,
 }: SavedComparisonsModalProps) {
@@ -85,6 +94,9 @@ export function SavedComparisonsModal({
                   const canReapplyHumidifier = Boolean(
                     item.humidifierParams && onApplyHumidifierParams
                   );
+                  const canReapplyMicrowave = Boolean(
+                    item.microwaveParams && onApplyMicrowaveParams
+                  );
                   return (
                     <div
                       key={item.id}
@@ -138,6 +150,11 @@ export function SavedComparisonsModal({
                             電気代単価: {item.humidifierParams.electricityRate}円/kWh
                           </p>
                         )}
+                        {item.microwaveParams && (
+                          <p>
+                            電気代単価: {item.microwaveParams.electricityRate}円/kWh
+                          </p>
+                        )}
                       </div>
 
                       {/* 金額比較 */}
@@ -173,7 +190,9 @@ export function SavedComparisonsModal({
 
                       {/* 条件を再現 & PRリンク */}
                       <div className="mt-3 space-y-1.5 border-t border-line-divider pt-2.5">
-                        {(canReapplyPrinter || canReapplyHumidifier) && (
+                        {(canReapplyPrinter ||
+                          canReapplyHumidifier ||
+                          canReapplyMicrowave) && (
                           <button
                             type="button"
                             onClick={() => {
@@ -184,6 +203,11 @@ export function SavedComparisonsModal({
                                 onApplyHumidifierParams
                               ) {
                                 onApplyHumidifierParams(item.humidifierParams);
+                              } else if (
+                                item.microwaveParams &&
+                                onApplyMicrowaveParams
+                              ) {
+                                onApplyMicrowaveParams(item.microwaveParams);
                               }
                               onClose();
                             }}
@@ -207,9 +231,9 @@ export function SavedComparisonsModal({
                             rel="noopener noreferrer sponsored"
                             onClick={() =>
                               trackAffiliateClick({
-                                category: (item.categorySlug === "humidifiers"
-                                  ? "humidifiers"
-                                  : "printers") as AnalyticsCategory,
+                                category: resolveAnalyticsCategory(
+                                  item.categorySlug
+                                ),
                                 productId: item.productId,
                                 mall: "amazon",
                               })
@@ -225,9 +249,9 @@ export function SavedComparisonsModal({
                             rel="noopener noreferrer sponsored"
                             onClick={() =>
                               trackAffiliateClick({
-                                category: (item.categorySlug === "humidifiers"
-                                  ? "humidifiers"
-                                  : "printers") as AnalyticsCategory,
+                                category: resolveAnalyticsCategory(
+                                  item.categorySlug
+                                ),
                                 productId: item.productId,
                                 mall: "rakuten",
                               })
@@ -244,9 +268,9 @@ export function SavedComparisonsModal({
                               rel="noopener noreferrer sponsored"
                               onClick={() =>
                                 trackAffiliateClick({
-                                  category: (item.categorySlug === "humidifiers"
-                                    ? "humidifiers"
-                                    : "printers") as AnalyticsCategory,
+                                  category: resolveAnalyticsCategory(
+                                    item.categorySlug
+                                  ),
                                   productId: item.productId,
                                   mall: "yahoo",
                                 })

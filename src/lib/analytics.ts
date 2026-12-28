@@ -1,4 +1,4 @@
-export type AnalyticsCategory = "printers" | "humidifiers";
+export type AnalyticsCategory = "printers" | "humidifiers" | "microwaves";
 export type AnalyticsMall = "amazon" | "rakuten" | "yahoo";
 
 export interface AffiliateClickEventParams {

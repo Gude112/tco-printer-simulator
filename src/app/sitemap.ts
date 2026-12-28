@@ -1,14 +1,17 @@
 import type { MetadataRoute } from "next";
 import humidifierCatalogJson from "@/data/humidifiers.json";
+import microwaveCatalogJson from "@/data/microwaves.json";
 import printerCatalogJson from "@/data/printers.json";
 import { getRuntimeSiteUrl } from "@/config/runtime";
 import type { HumidifierCatalog } from "@/types/humidifier";
+import type { MicrowaveCatalog } from "@/types/microwave";
 import type { PrinterCatalog } from "@/types/product";
 
 export const dynamic = "force-dynamic";
 
 const printerCatalog = printerCatalogJson as PrinterCatalog;
 const humidifierCatalog = humidifierCatalogJson as HumidifierCatalog;
+const microwaveCatalog = microwaveCatalogJson as MicrowaveCatalog;
 
 interface SitemapCategoryEntry {
   path: string;
@@ -27,6 +30,12 @@ const SITEMAP_CATEGORIES: SitemapCategoryEntry[] = [
   {
     path: "/humidifiers",
     lastUpdated: humidifierCatalog.lastUpdated,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    path: "/microwaves",
+    lastUpdated: microwaveCatalog.lastUpdated,
     changeFrequency: "monthly",
     priority: 0.9,
   },

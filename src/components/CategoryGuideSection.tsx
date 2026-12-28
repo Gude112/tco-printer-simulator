@@ -6,6 +6,55 @@ interface CategoryGuideSectionProps {
 }
 
 export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
+  if (category === "microwaves") {
+    return (
+      <section
+        id="guide"
+        aria-labelledby="guide-heading"
+        className="rounded-2xl border border-line-subtle bg-surface p-4 shadow-card sm:p-6"
+      >
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-4 w-4 shrink-0 text-accent-text" />
+          <h2
+            id="guide-heading"
+            className="text-base font-bold text-ink-primary sm:text-lg"
+          >
+            電子レンジ・オーブンレンジの選び方・コスト比較ガイド
+          </h2>
+        </div>
+
+        <div className="mt-4 space-y-4 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              1. 電子レンジ選びで押さえるべき3つのポイント
+            </h3>
+            <p className="mt-1.5">
+              電子レンジ・オーブンレンジは定期消耗品がほぼないため、実質総額（TCO）の大部分を「本体価格」が占めます。失敗しないためには、①オーブンやスチームを実際に使う頻度に合わせて「単機能・オーブン・スチーム」のタイプを割り切ること、②世帯人数と置ける棚のサイズ（奥行・放熱スペース）から庫内容量（〜20L / 21〜27L / 30L〜）を選ぶこと、③毎日の温めムラを左右するセンサー性能（温度／赤外線／64眼スピード・Wスキャン等）を確認することの3点が重要です。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              2. 単機能・オーブン・スチームの電気代と価格差
+            </h3>
+            <p className="mt-1.5">
+              省エネ法に基づく年間消費電力量は、単機能レンジが約57〜60kWh/年、オーブンレンジ・スチームオーブンが約70〜74kWh/年と、実は電気代の差は年間300〜500円程度（7年間でも2,000〜3,500円前後）にとどまります。そのため長期の総コストは「本体価格の差」が支配的になりやすく、温め専用と割り切れる場合は単機能機（例：RE-TD186）や高コスパ27Lオーブン機（例：MRO-F6C）が総額で有利になります。一方、パン焼き・2段調理・過熱水蒸気を使う家庭では、型落ち価格帯で30L・2段機能を備えるモデル（MRO-W1C等）が満足度とコストのバランスに優れます。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              3. 当シミュレーターの計算前提条件
+            </h3>
+            <p className="mt-1.5">
+              各メーカー公式仕様の年間消費電力量（省エネ法基準）に、使い方に応じた使用頻度係数（温め中心0.7倍／標準1.0倍／調理多め1.5倍など）と電気代単価・使用年数を掛けて電気代総額を算出し、本体参考価格と合算しています。無線LAN連携機能使用時の待機電力や、オーブン予熱・室温条件による変動は使用環境によって異なるため、目安値としてご活用ください。
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (category === "humidifiers") {
     return (
       <section
