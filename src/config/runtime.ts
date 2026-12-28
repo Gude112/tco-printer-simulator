@@ -53,6 +53,26 @@ export function getRuntimeFirebaseConfig(): FirebasePublicConfig | null {
   };
 }
 
+export interface AnalyticsPublicConfig {
+  gaMeasurementId: string;
+  googleSiteVerification: string;
+}
+
+const DEFAULT_GA_MEASUREMENT_ID = "G-CH5N1CFV0X";
+const DEFAULT_GOOGLE_SITE_VERIFICATION =
+  "T6Anqv6_0YX1rcKOvBP5QTv5POopkrI_kTklvxCRx94";
+
+export function getRuntimeAnalyticsConfig(): AnalyticsPublicConfig {
+  return {
+    gaMeasurementId:
+      readRuntimeEnv("NEXT_PUBLIC_GA_MEASUREMENT_ID") ||
+      DEFAULT_GA_MEASUREMENT_ID,
+    googleSiteVerification:
+      readRuntimeEnv("NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION") ||
+      DEFAULT_GOOGLE_SITE_VERIFICATION,
+  };
+}
+
 export function getServerRuntimeConfig(): {
   siteUrl: string;
   affiliateConfig: AffiliateConfig;

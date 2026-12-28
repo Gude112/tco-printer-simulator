@@ -1,6 +1,7 @@
 "use client";
 
 import { ExternalLink, RotateCcw, Trash2, X } from "lucide-react";
+import { trackAffiliateClick, type AnalyticsCategory } from "@/lib/analytics";
 import { formatYen } from "@/lib/tco";
 import type { HumidifierSimulationParams } from "@/types/humidifier";
 import type { SavedComparison, SimulationParams } from "@/types/product";
@@ -204,6 +205,15 @@ export function SavedComparisonsModal({
                             href={item.affiliateLinks.amazon}
                             target="_blank"
                             rel="noopener noreferrer sponsored"
+                            onClick={() =>
+                              trackAffiliateClick({
+                                category: (item.categorySlug === "humidifiers"
+                                  ? "humidifiers"
+                                  : "printers") as AnalyticsCategory,
+                                productId: item.productId,
+                                mall: "amazon",
+                              })
+                            }
                             className="inline-flex items-center justify-center gap-0.5 rounded-lg border border-line-strong bg-cta-amazon px-1.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-cta-amazon-hover"
                           >
                             <span>Amazon</span>
@@ -213,6 +223,15 @@ export function SavedComparisonsModal({
                             href={item.affiliateLinks.rakuten}
                             target="_blank"
                             rel="noopener noreferrer sponsored"
+                            onClick={() =>
+                              trackAffiliateClick({
+                                category: (item.categorySlug === "humidifiers"
+                                  ? "humidifiers"
+                                  : "printers") as AnalyticsCategory,
+                                productId: item.productId,
+                                mall: "rakuten",
+                              })
+                            }
                             className="inline-flex items-center justify-center gap-0.5 rounded-lg border border-cta-rakuten-hover/60 bg-cta-rakuten px-1.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-cta-rakuten-hover"
                           >
                             <span>楽天</span>
@@ -223,6 +242,15 @@ export function SavedComparisonsModal({
                               href={item.affiliateLinks.yahoo}
                               target="_blank"
                               rel="noopener noreferrer sponsored"
+                              onClick={() =>
+                                trackAffiliateClick({
+                                  category: (item.categorySlug === "humidifiers"
+                                    ? "humidifiers"
+                                    : "printers") as AnalyticsCategory,
+                                  productId: item.productId,
+                                  mall: "yahoo",
+                                })
+                              }
                               className="inline-flex items-center justify-center gap-0.5 rounded-lg border border-cta-yahoo-hover/60 bg-cta-yahoo px-1.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-cta-yahoo-hover"
                             >
                               <span>Yahoo!</span>

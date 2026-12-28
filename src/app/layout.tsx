@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { getRuntimeSiteUrl } from "@/config/runtime";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
+import { getRuntimeAnalyticsConfig, getRuntimeSiteUrl } from "@/config/runtime";
 import "./globals.css";
 
 export const dynamic = "force-dynamic";
@@ -11,6 +12,7 @@ const siteDescription =
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();
+  const { googleSiteVerification } = getRuntimeAnalyticsConfig();
   let metadataBase: URL;
   try {
     metadataBase = new URL(siteUrl);
@@ -25,6 +27,13 @@ export function generateMetadata(): Metadata {
     alternates: {
       canonical: "/",
     },
+    ...(googleSiteVerification
+      ? {
+          verification: {
+            google: googleSiteVerification,
+          },
+        }
+      : {}),
     robots: {
       index: true,
       follow: true,
@@ -64,9 +73,14 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const { gaMeasurementId } = getRuntimeAnalyticsConfig();
+
   return (
     <html lang="ja">
-      <body className="min-h-screen overflow-x-clip">{children}</body>
+      <body className="min-h-screen overflow-x-clip">
+        {children}
+        <GoogleAnalytics measurementId={gaMeasurementId} />
+      </body>
     </html>
   );
 }

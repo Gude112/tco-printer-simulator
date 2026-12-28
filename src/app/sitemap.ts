@@ -1,32 +1,49 @@
 import type { MetadataRoute } from "next";
-import catalogJson from "@/data/printers.json";
+import humidifierCatalogJson from "@/data/humidifiers.json";
+import printerCatalogJson from "@/data/printers.json";
 import { getRuntimeSiteUrl } from "@/config/runtime";
+import type { HumidifierCatalog } from "@/types/humidifier";
 import type { PrinterCatalog } from "@/types/product";
 
 export const dynamic = "force-dynamic";
 
-const catalog = catalogJson as PrinterCatalog;
+const printerCatalog = printerCatalogJson as PrinterCatalog;
+const humidifierCatalog = humidifierCatalogJson as HumidifierCatalog;
+
+interface SitemapCategoryEntry {
+  path: string;
+  lastUpdated: string;
+  changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
+  priority: number;
+}
+
+const SITEMAP_CATEGORIES: SitemapCategoryEntry[] = [
+  {
+    path: "/",
+    lastUpdated: printerCatalog.lastUpdated,
+    changeFrequency: "monthly",
+    priority: 1,
+  },
+  {
+    path: "/humidifiers",
+    lastUpdated: humidifierCatalog.lastUpdated,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+];
+
+function parseLastModified(value: string): Date {
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? new Date() : parsed;
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getRuntimeSiteUrl().replace(/\/+$/, "");
-  const lastModified = new Date(catalog.lastUpdated);
 
-  const validLastModified = Number.isNaN(lastModified.getTime())
-    ? new Date()
-    : lastModified;
-
-  return [
-    {
-      url: `${siteUrl}/`,
-      lastModified: validLastModified,
-      changeFrequency: "monthly",
-      priority: 1,
-    },
-    {
-      url: `${siteUrl}/humidifiers`,
-      lastModified: validLastModified,
-      changeFrequency: "monthly",
-      priority: 0.9,
-    },
-  ];
+  return SITEMAP_CATEGORIES.map((entry) => ({
+    url: `${siteUrl}${entry.path}`,
+    lastModified: parseLastModified(entry.lastUpdated),
+    changeFrequency: entry.changeFrequency,
+    priority: entry.priority,
+  }));
 }

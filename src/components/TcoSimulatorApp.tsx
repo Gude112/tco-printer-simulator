@@ -12,6 +12,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import type { AffiliateConfig } from "@/config/affiliate";
 import type { FirebasePublicConfig } from "@/config/runtime";
 import { buildProductAffiliateLinks } from "@/lib/affiliate";
+import { trackShareXClick } from "@/lib/analytics";
 import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
 import { buildXShareUrl } from "@/lib/share";
 import {
@@ -282,6 +283,7 @@ export function TcoSimulatorApp({
                   href={xShareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackShareXClick("printers")}
                   className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface-elevated px-3 py-1.5 text-xs font-bold text-ink-primary shadow-sm transition hover:bg-surface-hover"
                 >
                   <Share2 className="h-3.5 w-3.5 shrink-0 text-accent-text" />

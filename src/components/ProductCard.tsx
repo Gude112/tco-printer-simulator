@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import type { AffiliateConfig } from "@/config/affiliate";
 import { buildProductAffiliateLinks } from "@/lib/affiliate";
+import { trackAffiliateClick } from "@/lib/analytics";
 import { formatYen, INK_SYSTEM_LABELS } from "@/lib/tco";
 import type { SimulationParams, TcoBreakdown } from "@/types/product";
 
@@ -390,6 +391,13 @@ export function ProductCard({
             href={affiliateLinks.amazon}
             target="_blank"
             rel="noopener noreferrer sponsored"
+            onClick={() =>
+              trackAffiliateClick({
+                category: "printers",
+                productId: product.id,
+                mall: "amazon",
+              })
+            }
             className="inline-flex items-center justify-center gap-1 rounded-xl border border-line-strong bg-cta-amazon px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-amazon-hover sm:gap-1.5 sm:px-3 sm:text-sm"
           >
             <span className="sm:hidden">Amazon</span>
@@ -401,6 +409,13 @@ export function ProductCard({
             href={affiliateLinks.rakuten}
             target="_blank"
             rel="noopener noreferrer sponsored"
+            onClick={() =>
+              trackAffiliateClick({
+                category: "printers",
+                productId: product.id,
+                mall: "rakuten",
+              })
+            }
             className="inline-flex items-center justify-center gap-1 rounded-xl border border-cta-rakuten-hover/60 bg-cta-rakuten px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-rakuten-hover sm:gap-1.5 sm:px-3 sm:text-sm"
           >
             <span className="sm:hidden">楽天</span>
@@ -412,6 +427,13 @@ export function ProductCard({
             href={affiliateLinks.yahoo}
             target="_blank"
             rel="noopener noreferrer sponsored"
+            onClick={() =>
+              trackAffiliateClick({
+                category: "printers",
+                productId: product.id,
+                mall: "yahoo",
+              })
+            }
             className="inline-flex items-center justify-center gap-1 rounded-xl border border-cta-yahoo-hover/60 bg-cta-yahoo px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-yahoo-hover sm:gap-1.5 sm:px-3 sm:text-sm"
           >
             <span className="sm:hidden">Yahoo!</span>

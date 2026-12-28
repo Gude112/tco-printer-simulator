@@ -138,6 +138,16 @@ export function SiteFooter({ disclaimer, lastUpdated }: SiteFooterProps) {
               当サイト内の商品リンク先（Amazon・楽天市場・Yahoo!ショッピング等）での閲覧・購入に伴うCookieや個人情報の取扱いは、各事業者のプライバシーポリシーに準拠します。本ポリシーに関するお問い合わせも上記
               X アカウントにて受け付けています。
             </p>
+            <p>
+              <span className="font-semibold text-ink-primary">
+                4. アクセス解析ツール（Google Analytics）について：
+              </span>
+              当サイトでは、サイト利用状況の把握とサービス改善のために Google
+              が提供するアクセス解析ツール「Google Analytics（GA4）」を利用しています。Google
+              Analytics はトラフィックデータの収集のために Cookie
+              を使用しますが、収集されるデータは匿名であり、個人を特定するものではありません。この機能はブラウザの設定で
+              Cookie を無効にすることで収集を拒否できます。
+            </p>
           </div>
         </section>
       </div>
