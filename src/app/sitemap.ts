@@ -1,8 +1,10 @@
 import type { MetadataRoute } from "next";
+import earbudsCatalogJson from "@/data/earbuds.json";
 import humidifierCatalogJson from "@/data/humidifiers.json";
 import microwaveCatalogJson from "@/data/microwaves.json";
 import printerCatalogJson from "@/data/printers.json";
 import { getRuntimeSiteUrl } from "@/config/runtime";
+import type { EarbudsCatalog } from "@/types/earbuds";
 import type { HumidifierCatalog } from "@/types/humidifier";
 import type { MicrowaveCatalog } from "@/types/microwave";
 import type { PrinterCatalog } from "@/types/product";
@@ -12,6 +14,7 @@ export const dynamic = "force-dynamic";
 const printerCatalog = printerCatalogJson as PrinterCatalog;
 const humidifierCatalog = humidifierCatalogJson as HumidifierCatalog;
 const microwaveCatalog = microwaveCatalogJson as MicrowaveCatalog;
+const earbudsCatalog = earbudsCatalogJson as EarbudsCatalog;
 
 interface SitemapCategoryEntry {
   path: string;
@@ -36,6 +39,12 @@ const SITEMAP_CATEGORIES: SitemapCategoryEntry[] = [
   {
     path: "/microwaves",
     lastUpdated: microwaveCatalog.lastUpdated,
+    changeFrequency: "monthly",
+    priority: 0.9,
+  },
+  {
+    path: "/earbuds",
+    lastUpdated: earbudsCatalog.lastUpdated,
     changeFrequency: "monthly",
     priority: 0.9,
   },

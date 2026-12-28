@@ -127,3 +127,12 @@ export function buildMicrowaveComparisonId(
 ): string {
   return `mw_${productId}_${years}y_${usageFactor.toFixed(1)}x_${electricityRate}r`;
 }
+
+export function buildEarbudsComparisonId(
+  productId: string,
+  years: number,
+  dailyHours: number,
+  cycleLife: number
+): string {
+  return `eb_${productId}_${years}y_${dailyHours.toFixed(1)}h_${cycleLife}c`;
+}

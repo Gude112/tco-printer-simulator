@@ -1,0 +1,853 @@
+{
+  "category": "ワイヤレスイヤホン",
+  "categorySlug": "earbuds",
+  "lastUpdated": "2026-12-28",
+  "defaultSimulation": {
+    "years": 4,
+    "dailyHours": 3.0,
+    "cycleLife": 500
+  },
+  "disclaimer": "掲載している本体価格・連続再生時間・仕様は、2026年12月時点のメーカー公開情報および価格.com売れ筋ランキング（1万円以上／1万円未満）を参考にした目安値です。バッテリー劣化による買い替え台数は「リチウムイオン電池の想定充放電サイクル回数÷年間サイクル数」から算出した参考値であり、実際の寿命は温度・音量・ANCオン/オフ・急速充電頻度・片耳利用等で大きく変動します。",
+  "products": [
+    {
+      "id": "technics-eah-az100",
+      "name": "Technics EAH-AZ100",
+      "brand": "パナソニック",
+      "searchKeyword": "Technics EAH-AZ100",
+      "priceTier": "over10k",
+      "rankInTier": 1,
+      "formFactor": "canal",
+      "upfrontPrice": 23900,
+      "singleBatteryHours": 10.0,
+      "caseBatteryHours": 28,
+      "hasAnc": true,
+      "supportsLdac": true,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC / LDAC / LC3",
+      "earbudWeightG": 5.9,
+      "bestFor": [
+        "磁性流体ドライバーの高解像度サウンドと業界初の3台マルチポイントを両立したい人",
+        "NCオン・AACで単体10時間再生の電池持ちを重視するビジネス＆音楽層",
+        "Web会議で相手の声のノイズも除去するVoice Focus AIを活用したい人"
+      ],
+      "cons": [
+        "LDAC併用時は再生時間が約7時間に短くなり、接続安定性の設定にも注意が必要",
+        "防滴IPX4のため激しい運動時の丸洗いや豪雨での利用は避けたい",
+        "本体価格2万円台前半でエントリー機との価格差が大きい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "フラッグシップ完全ワイヤレスでトップクラスの音質・通話品質・3台マルチポイントの完成度",
+          "NCオン単体10時間再生のおかげで、充電サイクルが少なく長期使用でもバッテリー持ちに有利"
+        ],
+        "regretPoints": [
+          "LDAC＋マルチポイント等の高機能設定を同時に使うとバッテリー消費が早くなる",
+          "iPhoneユーザーはAAC接続のみになるためLDACの恩恵を受けにくい"
+        ],
+        "checkBeforeBuy": "利用端末がLDAC対応か、また耳に収まるカナル型形状が合うかを意識して選んでください。"
+      },
+      "specSourceNote": "Technics公式仕様（NCオンAAC単体約10h・ケース込約28h・IPX4）"
+    },
+    {
+      "id": "apple-airpods-pro-3",
+      "name": "AirPods Pro 3 MFHP4J/A",
+      "brand": "Apple",
+      "searchKeyword": "AirPods Pro 3 MFHP4J/A",
+      "priceTier": "over10k",
+      "rankInTier": 2,
+      "formFactor": "canal",
+      "upfrontPrice": 33000,
+      "singleBatteryHours": 8.0,
+      "caseBatteryHours": 24,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IP57",
+      "ipLevel": 57,
+      "supportsMultipoint": false,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 5.5,
+      "bestFor": [
+        "iPhone・Mac・iPad間の自動切替と強力なANC・IP57防塵防水を妥協したくない人",
+        "フィットネス心拍数測定やライブ翻訳などApple独自機能を活用したいユーザー",
+        "前世代（Pro 2）より単体8時間に伸びたバッテリー持ちを重視する人"
+      ],
+      "cons": [
+        "本体価格3万円台前半と高価で、Android端末では機能制限が多い",
+        "他社ハイレゾコーデック（LDAC / aptX）には非対応",
+        "空間オーディオ有効時は単体再生時間がやや短くなる"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "前世代比で大幅に強化されたANC性能とIP57耐久性が日常〜運動まで幅広いシーンに対応",
+          "Appleエコシステム内での接続の安定感と外音取り込みの自然さは依然として頭一つ抜けている"
+        ],
+        "regretPoints": [
+          "バッテリー単体交換が実質有償修理になりやすく、数年後の買い替えコストが重くなりやすい",
+          "Androidスマホとの組み合わせではマルチポイントや心拍計測等の魅力が薄れる"
+        ],
+        "checkBeforeBuy": "iPhone/Mac中心の環境かどうかと、3万円超の初期投資を3〜5年スパンで見合うか確認しましょう。"
+      },
+      "specSourceNote": "Apple公式仕様（ANCオン単体最大8h・ケース込最大24h・IP57）"
+    },
+    {
+      "id": "sony-wf-1000xm6",
+      "name": "WF-1000XM6",
+      "brand": "SONY",
+      "searchKeyword": "SONY WF-1000XM6",
+      "priceTier": "over10k",
+      "rankInTier": 3,
+      "formFactor": "canal",
+      "upfrontPrice": 33500,
+      "singleBatteryHours": 8.0,
+      "caseBatteryHours": 24,
+      "hasAnc": true,
+      "supportsLdac": true,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC / LDAC / LC3",
+      "earbudWeightG": 6.5,
+      "bestFor": [
+        "ソニー最新フラッグシップの静寂性とLDAC・LE Audio高音質を両方求めたい人",
+        "マルチポイント接続とアプリ細部カスタマイズにこだわるAndroid / PCユーザー",
+        "通勤・長距離移動でノイキャン性能を最優先したい人"
+      ],
+      "cons": [
+        "今回比較20機種の中で最高価格帯（3.3万円台）",
+        "片耳約6.5gと前モデルXM5（5.9g）よりわずかに重め",
+        "防水はIPX4のためスポーツ時の大量の汗や水洗いにはやや慎重な扱いが必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "強力なNC性能・音質・通話品質を高い水準でまとめたソニーの決定版",
+          "5分充電で60分再生のクイック充電に対応し、朝の充電忘れにも強い"
+        ],
+        "regretPoints": [
+          "LDAC利用時は電池消費が早くなりやすく、買い替えサイクル短縮の要因になりやすい",
+          "XM5との価格差（約1.3万円）があるため、最新進化点に納得できるかが分かれ目"
+        ],
+        "checkBeforeBuy": "前世代WF-1000XM5（2万円前後）との価格差と、片耳6.5gの装着感を確認しておくのがおすすめです。"
+      },
+      "specSourceNote": "SONY公式仕様（NCオン単体最大8h・ケース込最大24h・IPX4・片耳約6.5g）"
+    },
+    {
+      "id": "anker-soundcore-liberty-5",
+      "name": "Soundcore Liberty 5",
+      "brand": "Anker",
+      "searchKeyword": "Anker Soundcore Liberty 5",
+      "priceTier": "over10k",
+      "rankInTier": 4,
+      "formFactor": "canal",
+      "upfrontPrice": 11300,
+      "singleBatteryHours": 12.0,
+      "caseBatteryHours": 48,
+      "hasAnc": true,
+      "supportsLdac": true,
+      "ipRating": "IP55",
+      "ipLevel": 55,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC / LDAC",
+      "earbudWeightG": 4.9,
+      "bestFor": [
+        "1万円台前半でLDAC・IP55防塵防水・ワイヤレス充電・マルチポイントを全部揃えたい人",
+        "通常単体12時間（NCオン8時間）の長寿命で買い替え頻度を下げたいTCO重視派",
+        "Dolby AudioやアプリEQで低音〜ボーカルを自分好みに調整したい人"
+      ],
+      "cons": [
+        "フラッグシップ機（AZ100 / XM6 / Pro 3）ほどの繊細な解像感・静寂性ではない",
+        "ケース込み48時間と大容量な分、ケースサイズはやや存在感がある",
+        "デフォルトではやや低音寄りの音作りのためEQ調整を前提としたい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "1万円台前半で単体12h・IP55・LDAC・ワイヤレス充電を網羅し、1万円以上カテゴリで圧倒的なTCO優位",
+          "電池持ちが長いため、毎日3時間利用でも4年間買い替え1台で乗り切りやすい"
+        ],
+        "regretPoints": [
+          "高価格帯のハイエンド機と直接聴き比べると中〜高域の分離感には価格なりの差がある",
+          "下位機P42i（7,490円前後）ともスペックが近いため、差額約3,800円の価値判断がポイント"
+        ],
+        "checkBeforeBuy": "1万円未満のP42iと音質・デザイン・ノイキャン強度の違いを比べて選ぶと後悔がありません。"
+      },
+      "specSourceNote": "Anker公式仕様（通常単体最大12h/ケース48h・NCオン8h/32h・IP55）"
+    },
+    {
+      "id": "sony-wf-1000xm5",
+      "name": "WF-1000XM5",
+      "brand": "SONY",
+      "searchKeyword": "SONY WF-1000XM5",
+      "priceTier": "over10k",
+      "rankInTier": 5,
+      "formFactor": "canal",
+      "upfrontPrice": 20800,
+      "singleBatteryHours": 8.0,
+      "caseBatteryHours": 24,
+      "hasAnc": true,
+      "supportsLdac": true,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC / LDAC / LC3",
+      "earbudWeightG": 5.9,
+      "bestFor": [
+        "発売から時間が経ち2万円前後に値下がりしたハイエンド級のNC性能・音質を狙う人",
+        "XM6より軽量・小型（片耳5.9g）で耳に収まりやすいソニー上位機が欲しい人",
+        "LDAC＋マルチポイント＋ワイヤレス充電をコスパ良く揃えたい人"
+      ],
+      "cons": [
+        "光沢のある背面ハウジングは取り出し時に滑りやすいという声がある",
+        "付属のノイズアイソレーションイヤーピースは劣化しやすいため交換コストに注意",
+        "最新XM6に比べると一部の処理性能・通話面は1世代前"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "2万円前後の型落ち価格で、NC性能・音質・小型軽量5.9gのバランスが非常に優秀",
+          "単体8時間・ケース込24時間の扱いやすいスタミナで実用性が高い"
+        ],
+        "regretPoints": [
+          "発売から年数が経っているため、購入時期によっては長期在庫のバッテリー劣化に留意したい",
+          "フォーム系イヤーピースが耳に合わない場合、シリコン製への別途交換が必要になることがある"
+        ],
+        "checkBeforeBuy": "正規販売店の新品在庫であることと、光沢仕上げ・フォームチップの好みをチェックしてください。"
+      },
+      "specSourceNote": "SONY公式仕様（NCオン単体最大8h/オフ12h・ケース込24h・IPX4・片耳5.9g）"
+    },
+    {
+      "id": "jvc-victor-ha-np1t",
+      "name": "Victor nearphones HA-NP1T",
+      "brand": "JVC",
+      "searchKeyword": "Victor nearphones HA-NP1T",
+      "priceTier": "over10k",
+      "rankInTier": 6,
+      "formFactor": "open_ear",
+      "upfrontPrice": 12100,
+      "singleBatteryHours": 8.0,
+      "caseBatteryHours": 24,
+      "hasAnc": false,
+      "supportsLdac": false,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 4.9,
+      "bestFor": [
+        "耳を塞がないイヤーカフ型で、在宅ワークや家事中の「ながら聴き」を快適にしたい人",
+        "片耳約4.9gの軽い着け心地とアクセサリー感覚のデザインを好む人",
+        "1万円台前半でマルチポイント対応のオープンイヤー機を探している人"
+      ],
+      "cons": [
+        "開放型のためノイズキャンセリング非搭載で、電車内などの騒音下では聞き取りにくい",
+        "ワイヤレス充電およびLDACハイレゾコーデックには非対応",
+        "音量を上げすぎると周囲への音漏れが起こりやすい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "耳穴を圧迫しないため長時間装着しても痛くなりにくく、会話やインターホンも聞き逃しにくい",
+          "イヤーカフ型として手頃な1.2万円前後＋単体8時間の十分な再生時間で扱いやすい"
+        ],
+        "regretPoints": [
+          "通勤電車やカフェなど騒がしい場所では低音が消え、結局カナル型と使い分けが必要になりやすい",
+          "耳たぶの厚みや形状によってはクリップ感・落下不安が出ることがある"
+        ],
+        "checkBeforeBuy": "静かな室内・散歩メインなら好相性ですが、電車通勤メインならノイキャン搭載機と比較しましょう。"
+      },
+      "specSourceNote": "JVC Victor公式仕様（単体最大8h・ケース込最大24h・IPX4・片耳約4.9g）"
+    },
+    {
+      "id": "apple-airpods-5",
+      "name": "AirPods 5 MKFW4J/A",
+      "brand": "Apple",
+      "searchKeyword": "AirPods 5 MKFW4J/A",
+      "priceTier": "over10k",
+      "rankInTier": 7,
+      "formFactor": "inner_ear",
+      "upfrontPrice": 21800,
+      "singleBatteryHours": 4.0,
+      "caseBatteryHours": 20,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IP57",
+      "ipLevel": 57,
+      "supportsMultipoint": false,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 4.3,
+      "bestFor": [
+        "耳栓型（カナル型）が苦手で、Apple純正インナーイヤー＋ANC・IP57を求める人",
+        "iPhoneの空間オーディオや通話時の「声を分離」を軽快に使いたい人",
+        "ワイヤレス充電不要でUSB-C充電のみの価格を抑えたモデルが良い人"
+      ],
+      "cons": [
+        "ANCオン時の単体連続再生時間が最大4時間と短く、充電サイクルが回りやすい",
+        "買い替えシミュレーション上では電池劣化による交換台数が増え、長期TCOが割高になりやすい",
+        "MKFW4J/Aはワイヤレス充電ケース非対応（必要なら上位MKFT4J/A）"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "インナーイヤー型の圧迫感のない着け心地とIP57耐久・ANCを両立したiPhone定番機",
+          "2万円台前半とAirPods Pro 3より初期価格が約1.1万円安い"
+        ],
+        "regretPoints": [
+          "ANCオン単体4時間という短さは、毎日3時間以上使うと充電回数が増えバッテリー劣化を早めやすい",
+          "音量を軸スワイプで変えたい場合やQi充電したい場合はケース上位版が必要になる"
+        ],
+        "checkBeforeBuy": "毎日長時間使う場合は、単体8〜12時間モデルと4年TCOを必ず見比べてください。"
+      },
+      "specSourceNote": "Apple公式仕様（ANCオン単体最大4h・ケース込最大20h・IP57）"
+    },
+    {
+      "id": "bose-qc-ultra-earbuds-2",
+      "name": "QuietComfort Ultra Earbuds 第2世代",
+      "brand": "Bose",
+      "searchKeyword": "Bose QuietComfort Ultra Earbuds 第2世代",
+      "priceTier": "over10k",
+      "rankInTier": 8,
+      "formFactor": "canal",
+      "upfrontPrice": 28700,
+      "singleBatteryHours": 6.0,
+      "caseBatteryHours": 24,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC / aptX Adaptive",
+      "earbudWeightG": 6.2,
+      "bestFor": [
+        "Boseならではの圧巻のノイズキャンセリング性能と量感ある低音を求める人",
+        "マルチポイント接続とCustomTuneによる耳形状に合わせた最適化を重視する人",
+        "飛行機・新幹線など強い騒音下での静けさを最優先するユーザー"
+      ],
+      "cons": [
+        "単体再生時間が最長6時間（イマーシブオン時は4時間）とやや短め",
+        "バッテリー劣化を織り込むと4年以上の長期TCOが高くなりやすい",
+        "ワイヤレス充電は別売ケースカバー等が必要になり、標準ケースはUSB-C充電のみ"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "低周波の騒音キャンセル力と包み込むような音場表現は依然としてトップクラス",
+          "第2世代でマルチポイント対応が改善され、PCとスマホの切替が実用的になった"
+        ],
+        "regretPoints": [
+          "単体6時間（イマーシブ4時間）のため、長時間のWeb会議や移動ではこまめなケース戻しが必要",
+          "初期価格約2.9万円のため、買い替え周期が重なるとTCOが最も膨らみやすいクラス"
+        ],
+        "checkBeforeBuy": "イマーシブオーディオを常用するか、単体6時間で1日の利用をカバーできるか確認しましょう。"
+      },
+      "specSourceNote": "Bose公式仕様（単体最長6h/イマーシブ4h・ケース込最大24h・IPX4）"
+    },
+    {
+      "id": "shokz-opendots-2",
+      "name": "OpenDots 2",
+      "brand": "Shokz",
+      "searchKeyword": "Shokz OpenDots 2",
+      "priceTier": "over10k",
+      "rankInTier": 9,
+      "formFactor": "open_ear",
+      "upfrontPrice": 22000,
+      "singleBatteryHours": 10.0,
+      "caseBatteryHours": 40,
+      "hasAnc": false,
+      "supportsLdac": false,
+      "ipRating": "IP57",
+      "ipLevel": 57,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 6.4,
+      "bestFor": [
+        "イヤーカフ型の最高峰として、IP57防塵防水と単体10h・ケース込40hの電池持ちが欲しい人",
+        "ランニングやワークアウト中でも耳を塞がずに周囲の安全と音質を両立したい人",
+        "左右自動検出・ワイヤレス充電・マルチポイントなど使い勝手までこだわりたい人"
+      ],
+      "cons": [
+        "オープンイヤー型のためノイズキャンセリング非搭載",
+        "Victor HA-NP1Tと比べると初期価格が約1万円高い",
+        "LDACやaptX等の高音質コーデックには非対応"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "イヤーカフ型ながら単体10時間・ケース40時間・IP57を実現し、長期使用のバッテリー劣化にも強い",
+          "装着したまま会話でき、運動時の汗や雨にも安心して使える耐久設計"
+        ],
+        "regretPoints": [
+          "2万円台前半と高価なため、室内で軽くながら聴きするだけならHA-NP1T等で十分な場合がある",
+          "騒音の大きい屋外や電車内では遮音性のあるカナル型に劣る"
+        ],
+        "checkBeforeBuy": "屋外運動や毎日長時間のながら聴き用途なら、IP57と10h再生が長期コスパで活きてきます。"
+      },
+      "specSourceNote": "Shokz公式仕様（単体最大10h・ケース込最大40h・イヤホンIP57/ケースIP54）"
+    },
+    {
+      "id": "sony-wf-c710n",
+      "name": "WF-C710N",
+      "brand": "SONY",
+      "searchKeyword": "SONY WF-C710N",
+      "priceTier": "over10k",
+      "rankInTier": 10,
+      "formFactor": "canal",
+      "upfrontPrice": 11800,
+      "singleBatteryHours": 8.5,
+      "caseBatteryHours": 30,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 5.2,
+      "bestFor": [
+        "1万円台前半でソニー製の安定したノイキャン・外音取り込み・小型軽量5.2gを選びたい人",
+        "NCオン単体8.5時間（オフ12時間）のバランスの良い電池持ちを重視する人",
+        "クリアデザインなど普段使いしやすいカラー展開を好む人"
+      ],
+      "cons": [
+        "LDACハイレゾコーデック・ワイヤレス充電には非対応",
+        "同じ1万円台前半のAnker Liberty 5と比べると機能点数では控えめ",
+        "IPX4防滴のみで防塵仕様ではない"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "ソニーらしい聞き疲れしにくい音作りと、小型5.2gの快適な装着感が高評価",
+          "先代WF-C700Nから電池持ちとNC性能が着実に進化し、長く使いやすいバランス機"
+        ],
+        "regretPoints": [
+          "機能面（LDAC・Qi充電・IP55）を重視するとSoundcore Liberty 5に魅力を感じやすい",
+          "防水等級がIPX4のため激しい運動や屋外の雨天利用ではやや気を使う"
+        ],
+        "checkBeforeBuy": "音質の自然さ・国内ブランド安心感ならWF-C710N、機能フル装備ならLiberty 5が比較軸です。"
+      },
+      "specSourceNote": "SONY公式仕様（NCオン単体8.5h/オフ12h・ケース込30h/40h・IPX4・5.2g）"
+    },
+    {
+      "id": "anker-soundcore-p42i",
+      "name": "Soundcore P42i",
+      "brand": "Anker",
+      "searchKeyword": "Anker Soundcore P42i",
+      "priceTier": "under10k",
+      "rankInTier": 1,
+      "formFactor": "canal",
+      "upfrontPrice": 7490,
+      "singleBatteryHours": 12.0,
+      "caseBatteryHours": 56,
+      "hasAnc": true,
+      "supportsLdac": true,
+      "ipRating": "IP55",
+      "ipLevel": 55,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC / LDAC",
+      "earbudWeightG": 4.4,
+      "bestFor": [
+        "1万円未満でLDAC・IP55・ワイヤレス充電・マルチポイント・NCを全部揃えたい人",
+        "単体12時間・ケース込56時間の長寿命でバッテリー劣化による買い替えを減らしたい人",
+        "片耳約4.4gの軽さと1万円未満トップクラスの機能密度を重視する人"
+      ],
+      "cons": [
+        "LDAC＋NC併用時は単体最大6時間まで短くなる",
+        "高価格帯フラッグシップ機と比べると外音取り込みの自然さには差がある",
+        "人気モデルのためカラーによっては在庫・価格が変動しやすい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "7,000円台でLDAC＋IP55＋単体12時間＋Qi充電を備えた2026年U-1万円の決定版",
+          "電池持ちが非常に長いため、4年間のTCO比較でも最安クラスに食い込む圧倒的コスパ"
+        ],
+        "regretPoints": [
+          "LDAC常時オンで使うと電池持ちが一気に縮み、想定より充電回数が増える点に注意",
+          "音質の方向性は元気なドンシャリ寄りで、モニター系フラット音質を好む人には不向き"
+        ],
+        "checkBeforeBuy": "P40iより価格差が小さいタイミングなら、LDACとIP55を備えたP42iが長期的に得になりやすいです。"
+      },
+      "specSourceNote": "Anker公式仕様（通常単体最大12h/ケース56h・NCオン8.5h/40h・IP55・4.4g）"
+    },
+    {
+      "id": "anker-soundcore-p30i",
+      "name": "Soundcore P30i",
+      "brand": "Anker",
+      "searchKeyword": "Anker Soundcore P30i",
+      "priceTier": "under10k",
+      "rankInTier": 2,
+      "formFactor": "canal",
+      "upfrontPrice": 4520,
+      "singleBatteryHours": 10.0,
+      "caseBatteryHours": 45,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IP54",
+      "ipLevel": 54,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 4.9,
+      "bestFor": [
+        "4,500円前後でANC・マルチポイント・単体10時間再生を備えた高コスパ機が欲しい人",
+        "充電ケースがスマホスタンドになるギミックを動画視聴に活かしたい人",
+        "紛失・故障リスクを考えて買い替えやすい低価格の定番機を探している人"
+      ],
+      "cons": [
+        "LDACハイレゾおよびワイヤレス充電には非対応",
+        "ANCの強度は上位P40i / P42iのウルトラノイキャンより穏やか",
+        "ケースにスマホスタンド機能がある分、構造がやや凝っている"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "4,500円前後で単体10時間・ケース45時間・マルチポイント対応と価格破壊級のコスパ",
+          "万が一の片耳紛失や数年後の買い替え時でも出費ダメージが小さい"
+        ],
+        "regretPoints": [
+          "Qiワイヤレス充電が使えないため、机に置くだけで充電したい人には物足りない",
+          "P40iやP42iと2,000〜3,000円差なので、防水・音質・ANC性能の差が気になりやすい"
+        ],
+        "checkBeforeBuy": "ワイヤレス充電やLDACが不要なら、実質総額トップクラスの有力候補です。"
+      },
+      "specSourceNote": "Anker公式仕様（通常単体最大10h/ケース45h・IP54）"
+    },
+    {
+      "id": "anker-soundcore-p40i",
+      "name": "Soundcore P40i",
+      "brand": "Anker",
+      "searchKeyword": "Anker Soundcore P40i",
+      "priceTier": "under10k",
+      "rankInTier": 3,
+      "formFactor": "canal",
+      "upfrontPrice": 6580,
+      "singleBatteryHours": 12.0,
+      "caseBatteryHours": 60,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IPX5",
+      "ipLevel": 5,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 5.0,
+      "bestFor": [
+        "ケース込み最大60時間・単体12時間の超ロングバッテリーを6,000円台で手に入れたい人",
+        "10分充電で約5時間再生できる急速充電とワイヤレス充電を重視する人",
+        "後継P42iより少しでも安く実績豊富な定番機を選びたい人"
+      ],
+      "cons": [
+        "LDACハイレゾコーデックには非対応（SBC / AACのみ）",
+        "P42i（7,490円前後）との価格差が約900円と小さく、比較検討が必須",
+        "防塵等級はなし（IPX5防水のみ）"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "単体12時間・ケース60時間のスタミナは今回比較20機種の中でもトップクラス",
+          "ワイヤレス充電・マルチポイント・スマホスタンド付きケースなど実用性が極めて高い"
+        ],
+        "regretPoints": [
+          "セール時期以外は後継P42iとの価格差が縮まり、LDAC・IP55付きのP42iにお得感で負けることがある",
+          "音質は低音重視でボーカルの繊細さを求める用途では上位機に譲る"
+        ],
+        "checkBeforeBuy": "購入時点のP40iとP42iの実売価格差をチェックし、1,000円未満ならP42iもぜひ比べてください。"
+      },
+      "specSourceNote": "Anker公式仕様（通常単体最大12h/ケース60h・NCオン10h/50h・IPX5）"
+    },
+    {
+      "id": "jvc-victor-ha-a30t2",
+      "name": "Victor HA-A30T2",
+      "brand": "JVC",
+      "searchKeyword": "Victor HA-A30T2",
+      "priceTier": "under10k",
+      "rankInTier": 4,
+      "formFactor": "canal",
+      "upfrontPrice": 6450,
+      "singleBatteryHours": 11.0,
+      "caseBatteryHours": 27,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 4.5,
+      "bestFor": [
+        "片耳約4.5gのコンパクト設計と最大11時間再生を国内ブランドで手頃に使いたい人",
+        "通話時に自分の声がこもらず聞こえるサイドトーン機能を活用したい人",
+        "後継HA-A30T3より3,000円ほど安い価格でコスパを重視する人"
+      ],
+      "cons": [
+        "LDACおよびワイヤレス充電には非対応",
+        "ケース込み最大27時間はAnker系（45〜60時間）と比べると控えめ",
+        "ANC性能は強すぎず、激しい低音騒音の遮断には限界がある"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "小型軽量4.5gながら本体11時間再生を実現しており、バッテリーサイクル面で意外と優秀",
+          "ビクターのロゴ・コンパクトなケースと豊富なカラー展開で普段使いしやすい"
+        ],
+        "regretPoints": [
+          "ケースの充電回数は少なめなため、出張・旅行時はケーブル持参が安心",
+          "重低音や強力なANCを求めるとSoundcore P40i/P42iと比較になりやすい"
+        ],
+        "checkBeforeBuy": "軽さと国内メーカーの安心感を取るならHA-A30T2、ケース容量と機能重視ならAnker系が有力です。"
+      },
+      "specSourceNote": "JVC Victor公式仕様（NCオフ単体最大11h/オン8.5h・ケース込27h・IPX4・4.5g）"
+    },
+    {
+      "id": "xiaomi-redmi-buds-8-lite",
+      "name": "Redmi Buds 8 Lite",
+      "brand": "Xiaomi",
+      "searchKeyword": "Xiaomi Redmi Buds 8 Lite",
+      "priceTier": "under10k",
+      "rankInTier": 5,
+      "formFactor": "canal",
+      "upfrontPrice": 3680,
+      "singleBatteryHours": 8.0,
+      "caseBatteryHours": 36,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IP54",
+      "ipLevel": 54,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 4.5,
+      "bestFor": [
+        "今回比較20機種で最安の初期価格（3,680円前後）でノイキャン付きを導入したい人",
+        "サブ機・Web会議用・紛失リスクがある通勤通学用として気兼ねなく使いたい人",
+        "単体8時間・ケース込36時間・IP54防塵防水の基本性能を手頃に揃えたい人"
+      ],
+      "cons": [
+        "LDACハイレゾ・ワイヤレス充電は非搭載",
+        "音質の緻密さやマイク集音・NCの自然さは1万円以上の上位機に及ばない",
+        "ケースの質感は価格相応にプラスチック感が強め"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "3,680円前後でANC・IP54・単体8時間・ケース36時間を満たし、4年TCOでも圧倒的1位クラス",
+          "買い替え前提で気楽に使えるため、電池劣化や紛失の心理的ストレスが最小限"
+        ],
+        "regretPoints": [
+          "高解像度な音楽鑑賞や静寂性を期待して買うと満足度が下がりやすい",
+          "Androidスマホ以外の細かいアプリ機能はメーカー上位機ほど充実していない"
+        ],
+        "checkBeforeBuy": "「必要十分なANCと低価格」で割り切れるなら、長期コスト最強クラスの1台です。"
+      },
+      "specSourceNote": "Xiaomi公式仕様（単体最大8h・ケース込最大36h・IP54）"
+    },
+    {
+      "id": "sony-wf-c700n",
+      "name": "WF-C700N",
+      "brand": "SONY",
+      "searchKeyword": "SONY WF-C700N",
+      "priceTier": "under10k",
+      "rankInTier": 6,
+      "formFactor": "canal",
+      "upfrontPrice": 7950,
+      "singleBatteryHours": 7.5,
+      "caseBatteryHours": 15,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 4.6,
+      "bestFor": [
+        "8,000円以下でソニー製のDSEE高音域補完と軽量4.6gのフィット感を味わいたい人",
+        "後継WF-C710Nより約4,000円安くソニーのNCイヤホンを手に入れたい人",
+        "圧縮音源のボーカルを自然で聴きやすく楽しみたい人"
+      ],
+      "cons": [
+        "ケース込み合計再生時間が最大15時間（本体7.5h＋ケース7.5h）と短め",
+        "LDACやワイヤレス充電には非対応",
+        "2023年発売モデルのため、後継WF-C710Nと機能・電池持ちに差がある"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "7,950円前後でソニーの音質（DSEE）・軽量4.6g・マルチポイントが揃う定番ロングセラー",
+          "耳の小さな人でも収まりやすいコンパクト筐体で装着感の満足度が高い"
+        ],
+        "regretPoints": [
+          "ケースで1回分しか充電できないため、ケース自体の充電頻度が多くなりやすい",
+          "発売から年数が経っているため、電池持ち重視ならWF-C710NやAnker P42iが有利"
+        ],
+        "checkBeforeBuy": "ケース込15時間で日常の充電ペースに合うか、後継WF-C710Nとの差額を確認しましょう。"
+      },
+      "specSourceNote": "SONY公式仕様（NCオン単体最大7.5h・ケース込15h・IPX4・4.6g）"
+    },
+    {
+      "id": "jvc-victor-ha-a30t3",
+      "name": "Victor HA-A30T3",
+      "brand": "JVC",
+      "searchKeyword": "Victor HA-A30T3",
+      "priceTier": "under10k",
+      "rankInTier": 7,
+      "formFactor": "canal",
+      "upfrontPrice": 9600,
+      "singleBatteryHours": 9.0,
+      "caseBatteryHours": 19,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 3.9,
+      "bestFor": [
+        "片耳わずか約3.9gの超軽量ボディで耳への負担を極限まで減らしたい人",
+        "10mmドライバー＋強化NCの最新Victorコンパクトモデルを使いたい人",
+        "ミニバッグやポケットにすっきり収まる小型ケースを好む人"
+      ],
+      "cons": [
+        "前作HA-A30T2と比べてケース込再生時間（NCオン19時間）が短縮された",
+        "1万円ギリギリの9,600円前後のため、LDAC非対応がやや惜しい",
+        "ワイヤレス充電には非対応"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "片耳3.9gは今回比較20機種でも最軽量クラスで、長時間の装着疲れが非常に少ない",
+          "HA-A30T2から騒音低減性能が強化され、小型ながら10mmドライバーで力強い音を楽しめる"
+        ],
+        "regretPoints": [
+          "再生時間は前モデルより短くなっているため、電池持ち重視派にはHA-A30T2の方が向く場合もある",
+          "あと1,700円足せばLDAC・IP55・単体12hのLiberty 5に届く価格帯"
+        ],
+        "checkBeforeBuy": "「片耳3.9gの超軽量・装着感」を最優先するかどうかがHA-A30T2 / Anker系との分かれ目です。"
+      },
+      "specSourceNote": "JVC Victor公式仕様（NCオフ単体最大9h/オン7h・ケース込19h・IPX4・3.9g）"
+    },
+    {
+      "id": "audiotechnica-ath-cks30tw-plus",
+      "name": "SOLID BASS ATH-CKS30TW+",
+      "brand": "オーディオテクニカ",
+      "searchKeyword": "オーディオテクニカ ATH-CKS30TW+",
+      "priceTier": "under10k",
+      "rankInTier": 8,
+      "formFactor": "canal",
+      "upfrontPrice": 9900,
+      "singleBatteryHours": 7.5,
+      "caseBatteryHours": 20,
+      "hasAnc": true,
+      "supportsLdac": false,
+      "ipRating": "IP55",
+      "ipLevel": 55,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC",
+      "earbudWeightG": 4.5,
+      "bestFor": [
+        "オーディオテクニカならではのキレのある重低音と水洗い可能なIP55防塵防水が欲しい人",
+        "ジムやランニング後に汚れをサッと洗い流して清潔に使いたい人",
+        "1万円未満でスリムなケースとシンプルな国内ブランド品質を重視する人"
+      ],
+      "cons": [
+        "本体価格が9,900円と1万円上限ギリギリで、LDACやワイヤレス充電には非対応",
+        "ケース込み最大20時間（NCオン17.5h）とやや控えめ",
+        "水洗い可能なのはイヤホン本体のみで、充電ケースは非防水"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "SOLID BASSシリーズらしい迫力ある重低音と、水で洗えるIP55のタフさが魅力",
+          "スケルトンカラーなどデザイン性が高く、4.5gの軽量設計で運動時も安定しやすい"
+        ],
+        "regretPoints": [
+          "バッテリー持ちが単体6.5〜7.5時間と短めで、ヘビー利用では充電回数が増えやすい",
+          "充電ケースは防水ではないため、洗った後は完全に乾かしてから戻す必要がある"
+        ],
+        "checkBeforeBuy": "重低音＋IP55水洗い対応に価値を感じるなら最適。電池持ち重視ならAnker P42iと比較しましょう。"
+      },
+      "specSourceNote": "オーディオテクニカ公式仕様（NCオフ単体7.5h/オン6.5h・ケース込20h・IP55・4.5g）"
+    },
+    {
+      "id": "anker-soundcore-liberty-buds",
+      "name": "Soundcore Liberty Buds",
+      "brand": "Anker",
+      "searchKeyword": "Anker Soundcore Liberty Buds",
+      "priceTier": "under10k",
+      "rankInTier": 9,
+      "formFactor": "inner_ear",
+      "upfrontPrice": 9080,
+      "singleBatteryHours": 7.0,
+      "caseBatteryHours": 30,
+      "hasAnc": true,
+      "supportsLdac": true,
+      "ipRating": "IP55",
+      "ipLevel": 55,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": false,
+      "codecs": "SBC / AAC / LDAC",
+      "earbudWeightG": 4.9,
+      "bestFor": [
+        "カナル型の圧迫感が苦手だが、1万円以下でノイキャン・LDAC・IP55が欲しい人",
+        "スライド式ケースの扱いやすさと軽やかなインナーイヤー装着感を両立したい人",
+        "AirPods 5（2万円超）の半額以下でインナーイヤーANCを試したい人"
+      ],
+      "cons": [
+        "非カナル型のため、密閉型カナル機ほどの強力な遮音・ノイキャン効果は得にくい",
+        "ワイヤレス充電には非対応",
+        "単体7時間（NCオン6時間）とP42i（12時間）に比べると短め"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "希少な「インナーイヤー型 × ANC × LDAC × IP55」を1万円未満で実現した注目モデル",
+          "耳が蒸れにくく圧迫感も少ないため、長時間のテレワークや普段使いに向く"
+        ],
+        "regretPoints": [
+          "耳の形によっては装着位置で音質・ANCの効きが変わりやすい",
+          "Qi充電非対応のため、置くだけ充電を重視する場合はLiberty 5等の検討が必要"
+        ],
+        "checkBeforeBuy": "「耳栓型が苦手でノイキャンが欲しい」層には、AirPods 5と比べても高コスパな選択肢です。"
+      },
+      "specSourceNote": "Anker公式仕様（通常単体最大7h/ケース30h・NCオン6h/26h・IP55）"
+    },
+    {
+      "id": "anker-soundcore-liberty-4",
+      "name": "Soundcore Liberty 4",
+      "brand": "Anker",
+      "searchKeyword": "Anker Soundcore Liberty 4",
+      "priceTier": "under10k",
+      "rankInTier": 10,
+      "formFactor": "canal",
+      "upfrontPrice": 9280,
+      "singleBatteryHours": 9.0,
+      "caseBatteryHours": 28,
+      "hasAnc": true,
+      "supportsLdac": true,
+      "ipRating": "IPX4",
+      "ipLevel": 4,
+      "supportsMultipoint": true,
+      "supportsWirelessCharging": true,
+      "codecs": "SBC / AAC / LDAC",
+      "earbudWeightG": 5.8,
+      "bestFor": [
+        "2つのダイナミックドライバー（A.C.A.A 3.0）による煌びやかな音質と空間オーディオを求める人",
+        "かつて1.5万円クラスだった名機を1万円未満の実売価格で狙いたい人",
+        "LDAC・ワイヤレス充電・マルチポイント・ヘルスケア機能まで楽しみたい人"
+      ],
+      "cons": [
+        "2022年発売の型落ちモデルで、IPX4防滴のみ・やや高音寄りの鋭い音作り",
+        "LDAC＋ANCオン時のバッテリー消費がやや早い",
+        "後継Liberty 5との価格差が約2,000円まで縮まっている"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "デュアルドライバーならではのクリアな解像感と、1万円未満に降りてきたプレミアム感が高評価",
+          "単体9時間・ワイヤレス充電・LDAC・空間オーディオまで網羅したロングセラー機"
+        ],
+        "regretPoints": [
+          "発売から年数が経っており、最新Liberty 5（11,300円前後）やP42i（7,490円前後）と迷いやすい",
+          "人によっては高域（シンバル等）が刺さりやすく感じることがあるためEQ調整推奨"
+        ],
+        "checkBeforeBuy": "音質の華やかさ重視ならLiberty 4、IP55と最新電池持ち重視ならLiberty 5 / P42iを比較しましょう。"
+      },
+      "specSourceNote": "Anker公式仕様（通常単体最大9h/ケース28h・IPX4・5.8g）"
+    }
+  ]
+}

@@ -6,6 +6,55 @@ interface CategoryGuideSectionProps {
 }
 
 export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
+  if (category === "earbuds") {
+    return (
+      <section
+        id="guide"
+        aria-labelledby="guide-heading"
+        className="rounded-2xl border border-line-subtle bg-surface p-4 shadow-card sm:p-6"
+      >
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-4 w-4 shrink-0 text-accent-text" />
+          <h2
+            id="guide-heading"
+            className="text-base font-bold text-ink-primary sm:text-lg"
+          >
+            ワイヤレスイヤホンの選び方・買い替え込みコスパガイド
+          </h2>
+        </div>
+
+        <div className="mt-4 space-y-4 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              1. 完全ワイヤレスイヤホン選びの3つのポイント
+            </h3>
+            <p className="mt-1.5">
+              完全ワイヤレスイヤホンは充電電気代が年数十円以下と極小な一方、内蔵リチウムイオン電池が消耗品として劣化します。失敗しないためには、①利用環境に合った形状（遮音性重視のカナル型／圧迫感の少ないインナーイヤー／ながら聴きのオープンイヤー）を決めること、②本体価格だけでなく単体連続再生時間から見た「バッテリー持ち（充電サイクルの少なさ）」を比べること、③スマホの対応コーデック（iPhoneならAAC、AndroidならLDAC等）や防水等級（IP55以上なら汗・水洗いも安心）を確認することの3点が重要です。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              2. 1万円以上と1万円未満の損益分岐点・使い分け
+            </h3>
+            <p className="mt-1.5">
+              1万円未満のモデルは初期価格が抑えやすく、バッテリー劣化や片耳紛失時の買い替え負担も小さいため、長期TCO（実質総額）では有利になりやすいのが特徴です。とくに単体10〜12時間再生のモデル（Soundcore P40i / P42i / P30i や Victor HA-A30T2 等）は充放電回数を抑えられます。一方、1万円以上のモデル（EAH-AZ100 / AirPods Pro 3 / WF-1000XM6 等）は「静寂性（ANC強度）・通話品質・3台マルチポイント・音場表現」で確かな差が出るため、1時間あたりの差額（数円〜十数円）に納得できるかで選ぶと後悔が減ります。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              3. 当シミュレーターの計算前提条件
+            </h3>
+            <p className="mt-1.5">
+              メーカー公称のイヤホン単体連続再生時間と、1日の再生時間・リチウムイオン電池の想定充電サイクル寿命（標準500回）から「年間サイクル数 → 想定寿命年数 → 使用年数分の必要台数」を算出し、「1台目本体価格＋買い替え想定コスト」を合算しています。実際の電池寿命は温度・急速充電頻度・ANCオン/オフ・片耳運用・セール価格により変動するため、目安値としてご活用ください。
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (category === "microwaves") {
     return (
       <section

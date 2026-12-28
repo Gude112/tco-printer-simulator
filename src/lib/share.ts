@@ -103,3 +103,34 @@ export function buildMicrowaveXShareUrl({
   });
   return `https://twitter.com/intent/tweet?${query.toString()}`;
 }
+
+export interface EarbudsXShareInput {
+  params: import("@/types/earbuds").EarbudsSimulationParams;
+  topBreakdown: import("@/types/earbuds").EarbudsTcoBreakdown;
+  pageUrl: string;
+}
+
+export function buildEarbudsXShareText(
+  params: EarbudsXShareInput["params"],
+  topBreakdown: EarbudsXShareInput["topBreakdown"]
+): string {
+  return [
+    "【ワイヤレスイヤホン 実質コスパ試算】",
+    `条件：${params.years}年間・1日${params.dailyHours.toFixed(1)}時間・電池寿命${params.cycleLife}回`,
+    `最安は ${topBreakdown.product.brand} ${topBreakdown.product.name} で実質総額 ${formatYen(topBreakdown.totalCost)}（買い替え込・計${topBreakdown.unitsNeeded}台）でした！`,
+    "#ワイヤレスイヤホン #TCO試算",
+  ].join("\n");
+}
+
+export function buildEarbudsXShareUrl({
+  params,
+  topBreakdown,
+  pageUrl,
+}: EarbudsXShareInput): string {
+  const text = buildEarbudsXShareText(params, topBreakdown);
+  const query = new URLSearchParams({
+    text,
+    url: pageUrl,
+  });
+  return `https://twitter.com/intent/tweet?${query.toString()}`;
+}

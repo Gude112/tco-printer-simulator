@@ -3,6 +3,7 @@
 import { ExternalLink, RotateCcw, Trash2, X } from "lucide-react";
 import { trackAffiliateClick, type AnalyticsCategory } from "@/lib/analytics";
 import { formatYen } from "@/lib/tco";
+import type { EarbudsSimulationParams } from "@/types/earbuds";
 import type { HumidifierSimulationParams } from "@/types/humidifier";
 import type { MicrowaveSimulationParams } from "@/types/microwave";
 import type { SavedComparison, SimulationParams } from "@/types/product";
@@ -10,6 +11,7 @@ import type { SavedComparison, SimulationParams } from "@/types/product";
 function resolveAnalyticsCategory(categorySlug: string): AnalyticsCategory {
   if (categorySlug === "humidifiers") return "humidifiers";
   if (categorySlug === "microwaves") return "microwaves";
+  if (categorySlug === "earbuds") return "earbuds";
   return "printers";
 }
 
@@ -21,6 +23,7 @@ interface SavedComparisonsModalProps {
   onApplyParams?: (params: SimulationParams) => void;
   onApplyHumidifierParams?: (params: HumidifierSimulationParams) => void;
   onApplyMicrowaveParams?: (params: MicrowaveSimulationParams) => void;
+  onApplyEarbudsParams?: (params: EarbudsSimulationParams) => void;
   storageMode: "firebase" | "local";
   userEmail: string | null;
 }
@@ -33,6 +36,7 @@ export function SavedComparisonsModal({
   onApplyParams,
   onApplyHumidifierParams,
   onApplyMicrowaveParams,
+  onApplyEarbudsParams,
   storageMode,
   userEmail,
 }: SavedComparisonsModalProps) {
@@ -96,6 +100,9 @@ export function SavedComparisonsModal({
                   );
                   const canReapplyMicrowave = Boolean(
                     item.microwaveParams && onApplyMicrowaveParams
+                  );
+                  const canReapplyEarbuds = Boolean(
+                    item.earbudsParams && onApplyEarbudsParams
                   );
                   return (
                     <div
@@ -192,7 +199,8 @@ export function SavedComparisonsModal({
                       <div className="mt-3 space-y-1.5 border-t border-line-divider pt-2.5">
                         {(canReapplyPrinter ||
                           canReapplyHumidifier ||
-                          canReapplyMicrowave) && (
+                          canReapplyMicrowave ||
+                          canReapplyEarbuds) && (
                           <button
                             type="button"
                             onClick={() => {
@@ -208,6 +216,11 @@ export function SavedComparisonsModal({
                                 onApplyMicrowaveParams
                               ) {
                                 onApplyMicrowaveParams(item.microwaveParams);
+                              } else if (
+                                item.earbudsParams &&
+                                onApplyEarbudsParams
+                              ) {
+                                onApplyEarbudsParams(item.earbudsParams);
                               }
                               onClose();
                             }}
