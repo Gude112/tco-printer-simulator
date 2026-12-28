@@ -1,0 +1,104 @@
+import { BookOpen } from "lucide-react";
+import type { SimulatorCategory } from "@/components/Header";
+
+interface CategoryGuideSectionProps {
+  category: SimulatorCategory;
+}
+
+export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
+  if (category === "humidifiers") {
+    return (
+      <section
+        id="guide"
+        aria-labelledby="guide-heading"
+        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+      >
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-4 w-4 shrink-0 text-blue-600" />
+          <h2
+            id="guide-heading"
+            className="text-base font-bold text-slate-900 sm:text-lg"
+          >
+            加湿器の選び方・方式ごとの損益分岐点ガイド
+          </h2>
+        </div>
+
+        <div className="mt-4 space-y-4 text-xs leading-relaxed text-slate-700 sm:text-sm">
+          <div>
+            <h3 className="font-bold text-slate-900">
+              1. 加湿器選びで押さえるべき3つのポイント
+            </h3>
+            <p className="mt-1.5">
+              加湿器選びでは、①設置する部屋の広さ（木造和室・プレハブ洋室の適用畳数）に見合った加湿能力（mL/h）を選ぶこと、②本体価格だけでなく3〜5年間の「電気代」と「フィルター・抗菌部品などの消耗品費」を合算した実質総額（TCO）で比べること、③就寝時の運転音（dB）や給水・掃除のしやすさ（フィルター有無・上部給水対応）を毎日の運用目線で確認することの3点が重要です。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-slate-900">
+              2. スチーム式・ハイブリッド式・気化式・超音波式の損益分岐点
+            </h3>
+            <p className="mt-1.5">
+              スチーム式はフィルター不要で衛生面とお手入れの手軽さに優れる一方、加湿時300〜410Wと消費電力が高いため、1日8〜16時間の長時間運転を3〜5年続けると電気代だけで数万円に達します。これに対しヒーターレス気化式は強運転でも約8Wと省電力で、10年交換目安フィルター搭載機なら長時間運転ほど総額で逆転しやすくなります。ハイブリッド式は「標準運転」と「エコ運転（12〜24W）」で電気代が大きく変わるため、普段のエコ運用と毎シーズンの純正フィルター・トレイカバー代を含めて比較するのがポイントです。超音波式は本体・電気代・消耗品費ともに最安クラスですが、衛生維持のための毎日の水替えと定期洗浄が前提となります。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-slate-900">
+              3. 当シミュレーターの計算前提条件
+            </h3>
+            <p className="mt-1.5">
+              各メーカー公式仕様に記載された運転時消費電力（標準／エコ・静音）および純正消耗品の参考価格・公式交換目安をもとに、「本体参考価格＋使用年数分の純正消耗品費目安＋年間稼働時間（1日稼働時間×年間使用月数×30日）に応じた電気代」を1円単位で合算しています。スチーム式の湯沸かし立ち上げ時消費電力や室温・湿度変化による自動制御の増減は使用環境によって異なるため、目安値としてご活用ください。
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section
+      id="guide"
+      aria-labelledby="guide-heading"
+      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+    >
+      <div className="flex items-center gap-2">
+        <BookOpen className="h-4 w-4 shrink-0 text-blue-600" />
+        <h2
+          id="guide-heading"
+          className="text-base font-bold text-slate-900 sm:text-lg"
+        >
+          プリンターの選び方・カートリッジ式とタンク式の損益分岐点ガイド
+        </h2>
+      </div>
+
+      <div className="mt-4 space-y-4 text-xs leading-relaxed text-slate-700 sm:text-sm">
+        <div>
+          <h3 className="font-bold text-slate-900">
+            1. プリンター選びで押さえるべき3つのポイント
+          </h3>
+          <p className="mt-1.5">
+            家庭用・SOHO向けプリンター複合機は「本体が安い機種ほどインク代が高い」という価格構造になっているため、①本体価格だけで決めず3〜5年間の実質総額（本体＋インク代＋電気代）で比較すること、②月間の印刷枚数とモノクロ・カラーの比率から自分に合ったインク方式（標準カートリッジ／大容量カートリッジ／大容量タンク）を選ぶこと、③A3印刷・自動両面印刷・ADF（自動原稿送り装置）や本体サイズ・重量（約4kg〜20kg）など設置・業務上の必須条件を先に絞り込むことの3点が失敗しないコツです。
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-bold text-slate-900">
+            2. カートリッジ式と大容量タンク式の損益分岐点
+          </h3>
+          <p className="mt-1.5">
+            本体1万円未満の標準カートリッジ機は、年賀状や手続き書類など「月10〜20枚以下」のライト利用であれば初期費用が圧倒的に安く、3年総額でも最安になりやすいのが特徴です。しかしA4カラー1枚あたり約16〜19円かかるため、学習プリントや在宅ワーク資料で月50〜100枚以上印刷すると、2〜3年以内に大容量カートリッジ機（ファーストタンク等）やボトル補充式の大容量タンク機（ギガタンク／エコタンク、A4カラー約1円前後）に総額で逆転されます。月150〜400枚以上刷る家庭・SOHOでは、本体価格が3〜7万円であってもタンク式を選ぶ方が長期的に数万円単位でお得になります。
+          </p>
+        </div>
+
+        <div>
+          <h3 className="font-bold text-slate-900">
+            3. 当シミュレーターの計算前提条件
+          </h3>
+          <p className="mt-1.5">
+            各メーカー公式仕様で公表されているA4普通紙1枚あたりの税込インクコスト、印刷速度（ipm）、稼働時・待機時の消費電力（W）を基準に、「本体参考価格＋使用年数分のインク代＋常時待機（年8,760時間）を含む電気代」を1円単位で厳密に算出しています。実売価格や実際のインク消費量は印刷パターン・ヘッドクリーニング頻度により変動するため、各カードの「計算根拠」とリンク先の最新価格をあわせてご確認ください。
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}

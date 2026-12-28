@@ -8,10 +8,12 @@ import {
   signOut,
   type User,
 } from "firebase/auth";
+import { CategoryGuideSection } from "@/components/CategoryGuideSection";
 import { Header } from "@/components/Header";
 import { HumidifierCard } from "@/components/HumidifierCard";
 import { HumidifierForm } from "@/components/HumidifierForm";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
+import { SiteFooter } from "@/components/SiteFooter";
 import type { AffiliateConfig } from "@/config/affiliate";
 import type { FirebasePublicConfig } from "@/config/runtime";
 import { buildProductAffiliateLinks } from "@/lib/affiliate";
@@ -356,11 +358,14 @@ export function HumidifierSimulatorApp({
           )}
         </section>
 
-        {/* フッター免責事項 */}
-        <footer className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-[11px] leading-relaxed text-slate-600">
-          <p className="font-semibold text-slate-800">計算条件・免責事項</p>
-          <p className="mt-1">{catalog.disclaimer}</p>
-        </footer>
+        {/* 選び方・損益分岐点ガイド */}
+        <CategoryGuideSection category="humidifiers" />
+
+        {/* 運営者情報・お問い合わせ・プライバシーポリシー・免責事項・PR表記 */}
+        <SiteFooter
+          disclaimer={catalog.disclaimer}
+          lastUpdated={catalog.lastUpdated}
+        />
       </main>
 
       <SavedComparisonsModal
