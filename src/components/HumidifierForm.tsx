@@ -569,6 +569,8 @@ export function HumidifierForm({
                 <option value="22000">22,000円以下</option>
                 <option value="26000">26,000円以下</option>
                 <option value="30000">30,000円以下</option>
+                <option value="40000">40,000円以下</option>
+                <option value="50000">50,000円以下</option>
               </select>
             </div>
           </div>

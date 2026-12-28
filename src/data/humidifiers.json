@@ -354,6 +354,522 @@
         "checkBeforeBuy": "「毎日の水替えと手動でのダイヤル調整」を手間に感じないか確認しましょう。放置運転したい場合は湿度センサー付きの気化／ハイブリッド／スチーム式が安心です。"
       },
       "specSourceNote": "アイリスオーヤマ公式仕様（2026年12月参照）"
+    },
+    {
+      "id": "cado-stem-700ih",
+      "name": "オートクリーン加湿器 STEM 700iH（HM-C700iH）",
+      "brand": "cado",
+      "searchKeyword": "cado STEM 700iH HM-C700iH",
+      "humidifierType": "hybrid",
+      "humidificationMlPerHour": 700,
+      "tankCapacityL": 2.2,
+      "woodAreaTatami": 12,
+      "prefabAreaTatami": 19,
+      "upfrontPrice": 69300,
+      "standardPowerWatts": 30,
+      "ecoPowerWatts": 20,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 6380,
+      "consumableNote": "フィルターカートリッジ(CT-C700H・約6ヶ月＝1シーズン目安 6,380円/年)",
+      "filterFree": false,
+      "topFill": true,
+      "minNoiseDb": 22,
+      "dimensionsMm": "270x270x869",
+      "weightKg": 4.0,
+      "maintenanceNote": "低温加熱除菌「クリーンヒート」（加熱時最大130W）で1シーズンお手入れ不要設計・上部給水・Wi-Fi/IoT対応",
+      "bestFor": [
+        "1シーズン水槽掃除の手間を抑えつつ、最大700mL/h・19畳対応のプレミアム加湿器をリビングに置きたい人",
+        "スチーム式より大幅な省電力（通常強30W・弱20W）と最小22dBAの静音性、アプリ連携を重視する人"
+      ],
+      "cons": [
+        "本体価格約6.9万円＋純正カートリッジ6,380円/年と初期・消耗品コストが高額",
+        "タンク容量が約2.2Lのため、強運転を長時間続けると給水頻度が増えやすい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "12時間ごとの自動加熱除菌（約70℃）で水槽のピンクぬめりを抑えつつ、通常運転30W・弱22dBAとスチーム式に比べて省エネ＆静音",
+          "高さ86.9cmのトール設計＋上部給水＋超微細マイクロミストで、床を濡らしにくく広いLDKのインテリアにも馴染みやすい"
+        ],
+        "regretPoints": [
+          "ホワイトダスト抑制用の純正カートリッジ（CT-C700H・6,380円）を毎シーズン交換すると3年で約1.9万円の消耗品費がかかる",
+          "高出力（最大700mL/h）に対してタンク容量が2.2Lとスリムなため、乾燥が激しい日は1日複数回の注水が必要になりやすい"
+        ],
+        "checkBeforeBuy": "本体＋毎年のカートリッジ代（6,380円/年）を含めた3〜5年総額と、高さ86.9cmの設置スペース・給水頻度を確認しましょう。"
+      },
+      "specSourceNote": "cado公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "cado-stem-500h",
+      "name": "オートクリーン加湿器 STEM 500H（HM-C500H）",
+      "brand": "cado",
+      "searchKeyword": "cado STEM 500H HM-C500H",
+      "humidifierType": "hybrid",
+      "humidificationMlPerHour": 500,
+      "tankCapacityL": 5.0,
+      "woodAreaTatami": 8.5,
+      "prefabAreaTatami": 14,
+      "upfrontPrice": 26980,
+      "standardPowerWatts": 32,
+      "ecoPowerWatts": 20,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 5500,
+      "consumableNote": "フィルターカートリッジ(CT-C500・最長約6ヶ月＝1シーズン目安 5,500円/年)",
+      "filterFree": false,
+      "topFill": true,
+      "minNoiseDb": 35,
+      "dimensionsMm": "245x245x315",
+      "weightKg": 3.1,
+      "maintenanceNote": "低温加熱除菌「クリーンヒート」（加熱時最大143W）で1シーズンお手入れ不要設計・5.0L大容量タンク・上部給水",
+      "bestFor": [
+        "1シーズンお手入れ不要の加熱除菌と5.0L大容量タンクを2万円台後半の実売価格で導入したい人",
+        "スチーム式より電気代を抑えつつ（強32W・弱20W）、給水回数を減らしてリビング・寝室を潤したい人"
+      ],
+      "cons": [
+        "純正カートリッジ（CT-C500・5,500円/年）が毎シーズン必要で消耗品費がかさみやすい",
+        "最小運転音35dBAのため、ダイニチ（13dB）やパナソニック（15dB）に比べると静音性は控えめ"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "5.0Lの大容量タンク＋12時間ごとの自動加熱除菌で、日々の給水回数とぬめり掃除のストレスを同時に減らせる",
+          "通常強32W・弱20Wの省エネ設計（加熱除菌時のみ最大143W）のため、スチーム式に比べて電気代を大きく抑えられる"
+        ],
+        "regretPoints": [
+          "ホワイトダスト対策の純正カートリッジ（CT-C500・5,500円）を毎シーズン交換する前提だと、5年間で2.7万円超の消耗品費が発生する",
+          "弱運転でも35dBAあるため、音に敏感な寝室では気化式・温風気化式の静音モデルより動作音が気になりやすい"
+        ],
+        "checkBeforeBuy": "毎シーズンのカートリッジ交換費（5,500円/年）と弱35dBAの運転音が自分の許容範囲かを確認しましょう。"
+      },
+      "specSourceNote": "cado公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "zojirushi-ee-tc60",
+      "name": "スチーム式加湿器 EE-TC60",
+      "brand": "象印",
+      "searchKeyword": "象印 EE-TC60",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 600,
+      "tankCapacityL": 4.0,
+      "woodAreaTatami": 10,
+      "prefabAreaTatami": 17,
+      "upfrontPrice": 21800,
+      "standardPowerWatts": 450,
+      "ecoPowerWatts": 450,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 30,
+      "dimensionsMm": "240x275x365",
+      "weightKg": 2.8,
+      "maintenanceNote": "フィルター不要・広口フッ素加工容器・湿度/タイマーデジタル表示・弱静音約30dB（立ち上げ時985W）",
+      "bestFor": [
+        "10〜17畳の広いリビングを、フィルター掃除ゼロのスチーム式（600mL/h）で一気に加湿したい人",
+        "入・切1〜9時間デジタルタイマーと弱約30dBの静音性を備えた象印ハイパワー機を選びたい人"
+      ],
+      "cons": [
+        "加湿時450W（立ち上げ時985W）のため、長時間運転すると電気代が非常に高くなりやすい",
+        "600mL/hの高出力ゆえ4.0Lタンクでも強連続は約6時間で給水が必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "象印スチーム式の中でも600mL/hの高出力とデジタル湿度表示・1〜9時間入切タイマーを備え、広いリビングで抜群の加湿実感を得やすい",
+          "弱（静音）約30dBと事前給水お知らせに対応しており、従来ポット型より使い勝手が洗練されている"
+        ],
+        "regretPoints": [
+          "加湿時450Wと象印ラインナップ中で最も消費電力が高く、1日8時間×5ヶ月でも3年間で電気代が約5万円規模になる",
+          "強運転だと約6時間で水が切れるため、長時間連続運転する日は給水回数がEE-DG50（強8時間）より増えやすい"
+        ],
+        "checkBeforeBuy": "600mL/hのパワーに対して増える電気代（加湿時450W）と、強運転約6時間の給水サイクルが生活リズムに合うか確認しましょう。"
+      },
+      "specSourceNote": "象印マホービン公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "zojirushi-ee-rv50",
+      "name": "スチーム式加湿器 EE-RV50",
+      "brand": "象印",
+      "searchKeyword": "象印 EE-RV50",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 480,
+      "tankCapacityL": 3.0,
+      "woodAreaTatami": 8,
+      "prefabAreaTatami": 13,
+      "upfrontPrice": 15200,
+      "standardPowerWatts": 410,
+      "ecoPowerWatts": 410,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 34,
+      "dimensionsMm": "240x260x315",
+      "weightKg": 2.4,
+      "maintenanceNote": "フィルター不要・広口フッ素加工容器・3.0Lベーシックモデル（立ち上げ時985W・入6h/切2hタイマー）",
+      "bestFor": [
+        "1万円台半ばの本体価格で、480mL/h・13畳対応の象印スチーム式を手軽に導入したい人",
+        "4.0L機より背が低く軽量（2.4kg）で、シンクでの湯捨てや持ち運びを楽にしたい人"
+      ],
+      "cons": [
+        "タンク容量3.0Lのため、強運転連続は約6時間と4.0L機（EE-DG50の約8時間）より短い",
+        "加湿時410Wのため、本体が安くても長期・長時間使うと電気代で総額が膨らむ"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "上位のEE-DG50と同じ480mL/hの加湿能力とフィルターレス構造を保ちながら、本体価格約1.5万円・高さ31.5cmの扱いやすさが光る",
+          "満水時の総重量も4.0L機より約1.5kg軽く、毎日の残り湯捨てやクエン酸洗浄の負担が少なめ"
+        ],
+        "regretPoints": [
+          "強運転が約6時間で切れるため、就寝から起床まで強で回し続けたい場合は4.0LタンクのEE-DG50の方が安心",
+          "タイマーが入6時間・切2時間の固定かつ加湿中約34dBと、細かなタイマー設定や静音性では上位機に譲る"
+        ],
+        "checkBeforeBuy": "強運転約6時間・入6h/切2hタイマーのシンプル仕様で足りるか、4.0LのEE-DG50との価格差（約3,400円）と比べて検討しましょう。"
+      },
+      "specSourceNote": "象印マホービン公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "zojirushi-ee-dg50",
+      "name": "スチーム式加湿器 EE-DG50",
+      "brand": "象印",
+      "searchKeyword": "象印 EE-DG50",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 480,
+      "tankCapacityL": 4.0,
+      "woodAreaTatami": 8,
+      "prefabAreaTatami": 13,
+      "upfrontPrice": 18600,
+      "standardPowerWatts": 410,
+      "ecoPowerWatts": 410,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 30,
+      "dimensionsMm": "240x275x365",
+      "weightKg": 2.9,
+      "maintenanceNote": "フィルター不要・4.0L長時間加湿（強8h/中16h/弱32h）・2026年現行モデル（立ち上げ時985W）",
+      "bestFor": [
+        "4.0Lタンク（強8時間）と2万円未満の実売価格を両立した2026年定番スチーム式を選びたい人",
+        "入4・6・8h／切1・2・4hのデュアルタイマーと加湿中約30dBの扱いやすさを重視する家庭"
+      ],
+      "cons": [
+        "加湿時410W（立ち上げ時985W）のため、電気代は気化式やエコ運転ハイブリッド式より高い",
+        "4.0L満水時は本体込みで約6.9kgになるため、設置したままピッチャー給水する運用が前提"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "EE-DF50の後継となる2026年定番機で、1万円台後半の実売価格ながら強約8時間・弱約32時間の長時間加湿と3段階運転に対応",
+          "加湿中の運転音約30dBとフィルター不要の広口容器により、リビングから寝室まで幅広い用途でバランスが良い"
+        ],
+        "regretPoints": [
+          "加湿時410Wの電気代構造は変わらないため、1日8時間以上つけっぱなしにすると電気代が本体価格を大きく上回る",
+          "本体高さ36.5cmに加えてフタ開閉スペースが上に必要なため、低い棚の中などには設置しにくい"
+        ],
+        "checkBeforeBuy": "旧年式EE-DF50より実売価格が安いケースが多いため、購入時は最新価格差と設置上部のフタ開閉スペースを確認しましょう。"
+      },
+      "specSourceNote": "象印マホービン公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "zojirushi-ee-rv35",
+      "name": "スチーム式加湿器 EE-RV35",
+      "brand": "象印",
+      "searchKeyword": "象印 EE-RV35",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 350,
+      "tankCapacityL": 2.2,
+      "woodAreaTatami": 6,
+      "prefabAreaTatami": 10,
+      "upfrontPrice": 13800,
+      "standardPowerWatts": 305,
+      "ecoPowerWatts": 305,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 32,
+      "dimensionsMm": "240x260x275",
+      "weightKg": 2.3,
+      "maintenanceNote": "フィルター不要・2.2Lコンパクト設計・広口フッ素加工容器（立ち上げ時985W・入6h/切2hタイマー）",
+      "bestFor": [
+        "6〜10畳の寝室・書斎向けに、1.4万円前後の手頃な価格で象印スチーム式を導入したい人",
+        "高さ27.5cm・2.3kgのコンパクトサイズで扱いやすく、消費電力も305Wに抑えたい人"
+      ],
+      "cons": [
+        "タンク容量2.2Lのため、強運転連続は約6時間と就寝時間（7〜8時間）を強で通しにくい",
+        "加湿時305Wのため、長時間運転では気化式や超音波式より電気代が高くなる"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "象印の自動湿度制御付きモデルの中で最も手頃な価格帯（約1.4万円）かつ高さ27.5cmのコンパクト設計で個室に置きやすい",
+          "フィルター不要・クエン酸洗浄対応の清潔さは上位機と同じで、一人暮らしや子ども部屋の乾燥対策に導入しやすい"
+        ],
+        "regretPoints": [
+          "強運転が約6時間で水切れになるため、真冬に一晩中しっかり加湿したい寝室では3.0LのEE-DG35（強8時間）の方が給水切れしにくい",
+          "加湿中約32dB・入6h/切2hタイマー固定と機能は最小限に絞られている"
+        ],
+        "checkBeforeBuy": "強連続6時間（弱27時間）のタンク容量で十分か、3.0LのEE-DG35との差額（約3,600円）と比べて選びましょう。"
+      },
+      "specSourceNote": "象印マホービン公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "panasonic-fe-kx07d",
+      "name": "ヒーターレス気化式加湿機 FE-KX07D",
+      "brand": "Panasonic",
+      "searchKeyword": "パナソニック FE-KX07D",
+      "humidifierType": "evaporative",
+      "humidificationMlPerHour": 700,
+      "tankCapacityL": 4.2,
+      "woodAreaTatami": 12,
+      "prefabAreaTatami": 19,
+      "upfrontPrice": 23800,
+      "standardPowerWatts": 14,
+      "ecoPowerWatts": 5.5,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 495,
+      "consumableNote": "フュージョン加湿フィルター(FE-ZKE07・10年交換目安 4,950円÷10年＝約495円/年)",
+      "filterFree": false,
+      "topFill": false,
+      "minNoiseDb": 15,
+      "dimensionsMm": "375x186x375",
+      "weightKg": 5.2,
+      "maintenanceNote": "10年交換目安フィルター・フィルター清潔モード（ナノイー）・強14W（お急ぎ30分限定800mL/h・19W）・壁ピタ設置",
+      "bestFor": [
+        "12〜19畳の広いリビングを、強運転わずか14Wの超省エネ気化式で24時間・長期運用したい家庭",
+        "2万円台前半の実売価格と10年交換目安フィルターで、大部屋向けTCOを極限まで下げたい人"
+      ],
+      "cons": [
+        "ヒーターレス気化式のため、極端に低温の部屋ではスチーム式ほど急速に湿度が上がりにくい",
+        "10年寿命を保つには月1回程度のフィルター押し洗いと定期的なトレイ掃除が必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "19畳対応・強700mL/h（お急ぎ800mL/h）の大能力でありながら強14W・弱5.5W・静か4Wと驚異的な省電力で、大部屋TCOの鉄板モデル",
+          "実売2.4万円前後＋10年目安フィルター（年約495円）＋最小15dB静音＋ナノイー搭載で、3〜5年総額ではスチーム式に数万円以上の差がつく"
+        ],
+        "regretPoints": [
+          "4.2Lタンクは強700mL/h連続運転だと約6時間で空になるため、真冬の広いLDKでは1日1〜2回の給水が必要",
+          "上から直接給水には非対応で、タンクを外して給水する方式（広口＆自立タンク）である点を確認しておきたい"
+        ],
+        "checkBeforeBuy": "月1回のフィルター押し洗いと4.2Lタンクの取り外し給水を許容できるなら、12〜19畳クラスの長期コスパは最上位クラスです。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "zojirushi-ee-fa50",
+      "name": "STAN. スチーム式加湿器 EE-FA50",
+      "brand": "象印",
+      "searchKeyword": "象印 STAN EE-FA50",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 480,
+      "tankCapacityL": 4.0,
+      "woodAreaTatami": 8,
+      "prefabAreaTatami": 13,
+      "upfrontPrice": 28300,
+      "standardPowerWatts": 410,
+      "ecoPowerWatts": 410,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 25,
+      "dimensionsMm": "245x240x370",
+      "weightKg": 3.3,
+      "maintenanceNote": "フィルター不要・ノイズレスデザイン＆透過式タッチパネル・加湿中約25dBの静音設計（立ち上げ時985W）",
+      "bestFor": [
+        "象印のフィルターレス清潔性は欲しいが、電気ポット感のないデザイン性と加湿中約25dBの静かさを重視する人",
+        "4.0Lタンク（最大加湿時約8時間）で寝室やおしゃれなリビングに馴染むスチーム式を選びたい人"
+      ],
+      "cons": [
+        "本体価格が約2.8万円と、同能力のEE-DG50（約1.86万円）より約1万円高い",
+        "加湿時410Wの消費電力は他の480mL/h象印機と共通のため、電気代は高め"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "象印スチーム式の中で最も静かな加湿中約25dB（湯沸かし音約32dB）と透過式タッチパネルを備え、寝室・リビングどちらでも生活感が出にくい",
+          "4.0L容量・フィルター不要・事前給水お知らせ・1〜9時間切タイマーと実用装備もしっかり揃っている"
+        ],
+        "regretPoints": [
+          "入タイマーは非搭載のため、朝起きる前に自動で加湿を開始したい人はEE-DG50やEE-TC60の方が向いている",
+          "加湿能力（480mL/h）と電気代（加湿時410W）はEE-DG50と同じため、デザインと静音性（25dB）に約1万円の差額を納得できるかが判断軸になる"
+        ],
+        "checkBeforeBuy": "入タイマー不要か確認しつつ、EE-DG50との本体価格差（約1万円）を静音性（25dB）とデザイン性に払う価値があるかで選びましょう。"
+      },
+      "specSourceNote": "象印マホービン公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "zojirushi-ee-dg35",
+      "name": "スチーム式加湿器 EE-DG35",
+      "brand": "象印",
+      "searchKeyword": "象印 EE-DG35",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 350,
+      "tankCapacityL": 3.0,
+      "woodAreaTatami": 6,
+      "prefabAreaTatami": 10,
+      "upfrontPrice": 17400,
+      "standardPowerWatts": 305,
+      "ecoPowerWatts": 305,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 29,
+      "dimensionsMm": "240x275x325",
+      "weightKg": 2.7,
+      "maintenanceNote": "フィルター不要・3.0L長時間加湿（強8h/中16h/弱32h）・加湿中約29dB・2026年現行モデル（立ち上げ時985W）",
+      "bestFor": [
+        "6〜10畳の寝室で一晩（強約8時間）給水なし＆加湿中約29dBの静かさで使える2026年現行スチーム式を選びたい人",
+        "入4・6・8h／切1・2・4hタイマーと3段階運転を備えた350mL/h定番モデルを求める人"
+      ],
+      "cons": [
+        "スチーム式（305W）のため、気化式や超音波式より電気代は高くなる",
+        "12畳以上のリビングでは加湿能力350mL/hが不足しやすい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "EE-DF35の2026年後継モデルで、3.0Lタンク（強8時間・弱32時間）と加湿中約29dBの静音性により寝室用スチーム式の完成度が高い",
+          "実売1.7万円台とEE-DF35より値ごろ感があり、デュアルタイマーやクエン酸洗浄モードも完備している"
+        ],
+        "regretPoints": [
+          "加湿時305Wのため、寝室で毎晩8時間×5ヶ月使うと3年間で電気代が約3.4万円かかり、本体価格の約2倍になる",
+          "部屋の広さに対してギリギリ（洋室10畳前後）だと常に強運転になりやすく、給水と電気代の両方が増える"
+        ],
+        "checkBeforeBuy": "6〜10畳の個室専用として使うか確認し、12畳以上なら最初からEE-DG50や気化式FE-KX07Dと比較しましょう。"
+      },
+      "specSourceNote": "象印マホービン公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "yamazen-ks-aa31",
+      "name": "上部給水スチーム式加湿器 KS-AA31",
+      "brand": "YAMAZEN",
+      "searchKeyword": "山善 KS-AA31",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 360,
+      "tankCapacityL": 3.0,
+      "woodAreaTatami": 6,
+      "prefabAreaTatami": 10,
+      "upfrontPrice": 6000,
+      "standardPowerWatts": 270,
+      "ecoPowerWatts": 270,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 760,
+      "consumableNote": "水垢フィルター(VH25F-3P 3枚組 2,280円÷3＝約760円/年目安)",
+      "filterFree": false,
+      "topFill": true,
+      "minNoiseDb": 35,
+      "dimensionsMm": "235x175x295",
+      "weightKg": 1.7,
+      "maintenanceNote": "上部給水3.0L・Hi(360mL/h・8h)/Lo(160mL/h・18h)切替・アロマ対応・水垢フィルター付属（騒音値非公表のため35dB目安）",
+      "bestFor": [
+        "約6,000円の低予算で、上部給水＆3.0Lタンクの加熱スチーム式を個室（6〜10畳）に導入したい人",
+        "1.7kgの軽量コンパクト設計とアロマ対応で、デスク周りや寝室で気軽に使えるスチーム式を探す人"
+      ],
+      "cons": [
+        "湿度センサー自動運転やタイマーがなく、つけっぱなしによる過加湿・結露に注意が必要",
+        "加熱式（270W）のため電気代はそれなりにかかり、水垢フィルターや内部清掃も定期的に必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "約6,000円という超音波式並みの初期費用で、加熱除菌の安心感があるスチーム式＋3.0L上部給水（Hi約8時間）が手に入る",
+          "消費電力270Wは象印350mL/hクラス（305W）よりやや低く、本体価格差と合わせて3年総額でもスチーム式最安クラス"
+        ],
+        "regretPoints": [
+          "湿度センサーによる自動停止がないため、狭い部屋でHi運転を放置すると窓の結露や過加湿になりやすい",
+          "象印のフッ素加工広口ポットと異なり水垢フィルターの定期交換とヒーター周辺のカルキ掃除が必要になる"
+        ],
+        "checkBeforeBuy": "湿度センサー・タイマー非搭載のシンプル設計を手動で運用できるか、また水垢フィルター交換（年約760円）を確認しましょう。"
+      },
+      "specSourceNote": "山善ビズコム公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "dainichi-hd-lx1226",
+      "name": "ダイニチプラス HD-LX1226",
+      "brand": "ダイニチ",
+      "searchKeyword": "ダイニチ HD-LX1226",
+      "humidifierType": "hybrid",
+      "humidificationMlPerHour": 1200,
+      "tankCapacityL": 7.0,
+      "woodAreaTatami": 20,
+      "prefabAreaTatami": 33,
+      "upfrontPrice": 36700,
+      "standardPowerWatts": 665,
+      "ecoPowerWatts": 20,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 2596,
+      "consumableNote": "抗菌気化フィルター(H060520・5季目安 約550円/年)＋トレイカバー(約550円/年)＋Ag+アタッチメントEX(1,496円/年)",
+      "filterFree": false,
+      "topFill": false,
+      "minNoiseDb": 13,
+      "dimensionsMm": "390x289x405",
+      "weightKg": 6.3,
+      "maintenanceNote": "7.0L大容量タンク・使い捨てトレイカバー＆かんたんフィルタークリーナー搭載・最小13dB・本体3年保証（ターボ1,300mL/h）",
+      "bestFor": [
+        "20〜33畳の広いLDKや吹き抜け空間を、1台でパワフル（1,200mL/h）かつ静か（最小13dB）に加湿したい家庭",
+        "普段はecoモード（20W）で超省エネ運転しつつ、乾燥時だけ一気に加湿スピードを出したい人"
+      ],
+      "cons": [
+        "標準モード連続運転時は665Wと消費電力が非常に高く、eco運転の活用が必須",
+        "7.0Lタンクは満水時約7kg超となり、給水時の持ち運びと本体設置スペース（幅39cm）に余裕が必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "1,200mL/h（ターボ1,300mL/h）・7.0Lタンク・33畳対応という業務用に迫る加湿力を備えながら、eco運転時は20W・最小13dBと極めて優秀",
+          "使い捨てトレイカバーとスライド式エアフィルタークリーナーにより、大型機でありながら日常のお手入れ負担を最小限に抑えている"
+        ],
+        "regretPoints": [
+          "標準モード（665W）のまま連続運転すると象印スチーム式以上に電気代が跳ね上がるため、普段はeco運転（20W）へ切り替える運用が鍵",
+          "本体6.3kg＋水7.0Lの重量級タンクと毎シーズンの純正消耗品（年約2,596円）は事前に見込んでおく必要がある"
+        ],
+        "checkBeforeBuy": "画面上の運転モードを「エコ・静音運転（20W）」に切り替えて電気代差を必ず確認し、7.0Lタンクを給水できる蛇口高さもチェックしましょう。"
+      },
+      "specSourceNote": "ダイニチ工業公式仕様・価格.com参照（2026年12月参照）"
+    },
+    {
+      "id": "zojirushi-ee-mc20",
+      "name": "スチーム式加湿器 EE-MC20",
+      "brand": "象印",
+      "searchKeyword": "象印 EE-MC20",
+      "humidifierType": "steam",
+      "humidificationMlPerHour": 200,
+      "tankCapacityL": 1.8,
+      "woodAreaTatami": 3,
+      "prefabAreaTatami": 6,
+      "upfrontPrice": 14200,
+      "standardPowerWatts": 190,
+      "ecoPowerWatts": 134,
+      "standbyPowerWatts": 0.5,
+      "annualConsumableCost": 300,
+      "consumableNote": "フィルター不要（月1回程度のクエン酸洗浄剤 約300円/年目安）",
+      "filterFree": true,
+      "topFill": true,
+      "minNoiseDb": 30,
+      "dimensionsMm": "200x230x265",
+      "weightKg": 2.0,
+      "maintenanceNote": "フィルター不要・1.8L小型設計（標準8h/静音16h）・広口フッ素加工容器（立ち上げ時650W・切2/4hタイマー）",
+      "bestFor": [
+        "3〜6畳の書斎・寝室・子ども部屋で、象印の中で最も省電力（標準190W・静音134W）なスチーム式を使いたい人",
+        "幅20cm・高さ26.5cm・2.0kgの卓上サイズで、フィルター掃除ゼロの衛生性を求める人"
+      ],
+      "cons": [
+        "加湿量200mL/h・洋室6畳までのため、8畳以上の部屋やリビングでは加湿不足になる",
+        "湿度センサー自動運転と入タイマーは非搭載（標準・静音の連続加湿＋切2/4hタイマーのみ）"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "象印スチーム式の中で最も消費電力が低く（標準190W・静音134W）、立ち上げ時も650Wなのでデスク周りや電源容量に余裕がない個室でも使いやすい",
+          "1.8Lで標準約8時間・静音約16時間の連続運転が可能で、小型ながら一晩しっかり使える"
+        ],
+        "regretPoints": [
+          "実売価格（約1.4万円）が上位の350mL/h機（EE-RV35）とほぼ同水準のため、広さや自動湿度制御が欲しい場合はEE-RV35の方が割安に感じやすい",
+          "湿度センサー自動制御がないため、気密性の高い狭い個室では標準連続だと結露に注意が必要"
+        ],
+        "checkBeforeBuy": "6畳以下の個室専用かつ「省電力190W/134W・最小サイズ」を優先するか、同価格帯で自動湿度制御付きのEE-RV35にするか比較しましょう。"
+      },
+      "specSourceNote": "象印マホービン公式仕様・価格.com参照（2026年12月参照）"
     }
   ]
 }
