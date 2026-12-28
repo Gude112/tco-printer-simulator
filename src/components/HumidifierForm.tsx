@@ -1,12 +1,21 @@
 "use client";
 
 import { useState } from "react";
-import { Filter, RotateCcw, SlidersHorizontal, Zap } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Filter,
+  RotateCcw,
+  SlidersHorizontal,
+  Zap,
+} from "lucide-react";
 import {
   DAYS_PER_MONTH,
   DEFAULT_HUMIDIFIER_FILTERS,
+  HUMIDIFIER_PRESETS,
   HUMIDIFIER_RUN_MODE_LABELS,
   HUMIDIFIER_TYPE_LABELS,
+  INITIAL_HUMIDIFIER_FILTERS,
 } from "@/lib/humidifierTco";
 import type {
   HumidifierFilters,
@@ -23,17 +32,14 @@ interface HumidifierFormProps {
   onFiltersChange: (next: HumidifierFilters) => void;
   matchedCount: number;
   totalCount: number;
+  isLoggedIn?: boolean;
 }
 
-const HUMIDIFIER_PRESETS: Array<{
-  label: string;
-  desc: string;
-  dailyHours: number;
-  monthsPerYear: number;
-}> = [
-  { label: "寝室ライト", desc: "6h×4ヶ月", dailyHours: 6, monthsPerYear: 4 },
-  { label: "標準リビング", desc: "8h×5ヶ月", dailyHours: 8, monthsPerYear: 5 },
-  { label: "長時間運転", desc: "16h×6ヶ月", dailyHours: 16, monthsPerYear: 6 },
+const QUICK_TYPE_CHIPS: Array<{ value: HumidifierType; label: string }> = [
+  { value: "steam", label: "スチーム" },
+  { value: "hybrid", label: "ハイブリッド" },
+  { value: "evaporative", label: "気化" },
+  { value: "ultrasonic", label: "超音波" },
 ];
 
 export function HumidifierForm({
@@ -44,8 +50,10 @@ export function HumidifierForm({
   onFiltersChange,
   matchedCount,
   totalCount,
+  isLoggedIn = false,
 }: HumidifierFormProps) {
-  const [showFilters, setShowFilters] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
 
   const activeFilterCount =
     (filters.maxUpfrontPrice !== null ? 1 : 0) +
@@ -54,11 +62,17 @@ export function HumidifierForm({
     (filters.requiresFilterFree ? 1 : 0) +
     (filters.requiresTopFill ? 1 : 0);
 
+  const extraFilterCount =
+    (filters.maxUpfrontPrice !== null ? 1 : 0) +
+    (filters.requiresFilterFree ? 1 : 0) +
+    (filters.requiresTopFill ? 1 : 0);
+
+  const isAllSelected = activeFilterCount === 0;
   const annualHours = params.dailyHours * params.monthsPerYear * DAYS_PER_MONTH;
 
   const handleReset = () => {
     onParamsChange(defaultParams);
-    onFiltersChange(DEFAULT_HUMIDIFIER_FILTERS);
+    onFiltersChange(INITIAL_HUMIDIFIER_FILTERS);
   };
 
   return (
@@ -68,9 +82,11 @@ export function HumidifierForm({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <SlidersHorizontal className="h-4 w-4 text-blue-600" />
+          <SlidersHorizontal className="h-4 w-4 shrink-0 text-blue-600" />
           <h2 className="text-sm font-bold text-slate-900 sm:text-base">
-            あなたの使い方で試算（ログイン不要）
+            {isLoggedIn
+              ? "あなたの使い方で試算（ログイン中）"
+              : "あなたの使い方で試算（ログイン不要）"}
           </h2>
         </div>
         <button
@@ -83,28 +99,34 @@ export function HumidifierForm({
         </button>
       </div>
 
-      {/* かんたんプリセット */}
+      {/* 部屋サイズ連動プリセット（常時表示） */}
       <div className="mt-3">
         <p className="mb-1.5 text-[11px] font-medium text-slate-500">
-          稼働時間の目安プリセット
+          部屋の広さ・稼働時間の目安プリセット
         </p>
         <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {HUMIDIFIER_PRESETS.map((preset) => {
             const isSelected =
               params.dailyHours === preset.dailyHours &&
-              params.monthsPerYear === preset.monthsPerYear;
+              params.monthsPerYear === preset.monthsPerYear &&
+              filters.minPrefabTatami === preset.minPrefabTatami;
             return (
               <button
-                key={preset.label}
+                key={preset.id}
                 type="button"
-                onClick={() =>
+                aria-pressed={isSelected}
+                onClick={() => {
                   onParamsChange({
                     ...params,
                     dailyHours: preset.dailyHours,
                     monthsPerYear: preset.monthsPerYear,
-                  })
-                }
-                className={`rounded-lg border px-2 py-1.5 text-center transition ${
+                  });
+                  onFiltersChange({
+                    ...filters,
+                    minPrefabTatami: preset.minPrefabTatami,
+                  });
+                }}
+                className={`rounded-lg border px-1.5 py-2 text-center transition ${
                   isSelected
                     ? "border-blue-600 bg-blue-50 text-blue-800"
                     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
@@ -113,14 +135,19 @@ export function HumidifierForm({
                 <div className="text-xs font-bold leading-tight">
                   {preset.label}
                 </div>
-                <div className="text-[11px] opacity-80">{preset.desc}</div>
+                <div className="mt-0.5 text-[10px] leading-tight opacity-85">
+                  {preset.desc}
+                </div>
+                <div className="text-[10px] font-semibold leading-tight text-blue-700/90">
+                  {preset.roomLabel}
+                </div>
               </button>
             );
           })}
         </div>
       </div>
 
-      {/* 運転モード切替（ハイブリッド式・気化式での差を可視化） */}
+      {/* 運転モード切替（常時表示） */}
       <div className="mt-3">
         <p className="mb-1.5 text-[11px] font-medium text-slate-500">
           運転モードの前提（ハイブリッド式の電気代に大きく影響）
@@ -147,8 +174,91 @@ export function HumidifierForm({
         </div>
       </div>
 
-      {/* メイン入力スライダー */}
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* 主要絞り込みチップ（常時表示・ワンタップ操作） */}
+      <div className="mt-3">
+        <div className="mb-1.5 flex items-center justify-between text-[11px]">
+          <span className="font-medium text-slate-500">
+            方式・畳数で絞り込み
+          </span>
+          <span className="font-semibold text-slate-600 tabular-nums">
+            {matchedCount} / {totalCount} 機種
+          </span>
+        </div>
+        <div
+          role="group"
+          aria-label="加湿器の主要絞り込みチップ"
+          className="flex flex-wrap gap-1.5"
+        >
+          <QuickChip
+            label="すべて"
+            active={isAllSelected}
+            onClick={() => onFiltersChange(DEFAULT_HUMIDIFIER_FILTERS)}
+          />
+          <QuickChip
+            label="12畳〜"
+            active={filters.minPrefabTatami === 12}
+            onClick={() =>
+              onFiltersChange({
+                ...filters,
+                minPrefabTatami: filters.minPrefabTatami === 12 ? null : 12,
+              })
+            }
+          />
+          {filters.minPrefabTatami !== null &&
+            filters.minPrefabTatami !== 12 && (
+              <QuickChip
+                label={`${filters.minPrefabTatami}畳〜 ✕`}
+                active
+                onClick={() =>
+                  onFiltersChange({
+                    ...filters,
+                    minPrefabTatami: null,
+                  })
+                }
+              />
+            )}
+          {QUICK_TYPE_CHIPS.map((chip) => (
+            <QuickChip
+              key={chip.value}
+              label={chip.label}
+              active={filters.humidifierType === chip.value}
+              onClick={() =>
+                onFiltersChange({
+                  ...filters,
+                  humidifierType:
+                    filters.humidifierType === chip.value ? "all" : chip.value,
+                })
+              }
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* スマホ用：詳細スライダー開閉ボタン（PC lg以上では常時展開） */}
+      <div className="mt-3 border-t border-slate-100 pt-2.5 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setShowDetails((v) => !v)}
+          aria-expanded={showDetails}
+          className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+        >
+          <span>詳細条件をカスタマイズ（年数・電気代・稼働時間）</span>
+          {showDetails ? (
+            <ChevronUp className="h-4 w-4 shrink-0 text-slate-500" />
+          ) : (
+            <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />
+          )}
+        </button>
+      </div>
+
+      {/* メイン入力スライダー（PCでは常時表示、スマホでは詳細アコーディオン内） */}
+      <div
+        className={
+          showDetails
+            ? "mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1"
+            : "mt-4 hidden grid-cols-1 gap-4 sm:grid-cols-2 lg:grid lg:grid-cols-1"
+        }
+      >
         {/* 使用予定年数 */}
         <div>
           <div className="flex items-center justify-between text-xs sm:text-sm">
@@ -320,8 +430,8 @@ export function HumidifierForm({
         </div>
       </div>
 
-      {/* 稼働時間サマリー ＋ 絞り込み開閉 */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+      {/* 稼働時間サマリー ＋ 追加絞り込み開閉 */}
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
         <p className="text-xs text-slate-600 tabular-nums">
           年間{" "}
           <span className="font-bold text-slate-900">
@@ -333,22 +443,22 @@ export function HumidifierForm({
 
         <button
           type="button"
-          onClick={() => setShowFilters((v) => !v)}
-          aria-expanded={showFilters}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+          onClick={() => setShowMoreFilters((v) => !v)}
+          aria-expanded={showMoreFilters}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
         >
           <Filter className="h-3.5 w-3.5 text-slate-500" />
-          <span>方式・畳数で絞り込み</span>
-          {activeFilterCount > 0 && (
+          <span>お手入れ・予算で絞る</span>
+          {extraFilterCount > 0 && (
             <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-              {activeFilterCount}
+              {extraFilterCount}
             </span>
           )}
         </button>
       </div>
 
-      {/* 絞り込みパネル */}
-      {showFilters && (
+      {/* 詳細絞り込みパネル */}
+      {showMoreFilters && (
         <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
           <div>
             <p className="mb-1.5 text-[11px] font-semibold text-slate-600">
@@ -378,7 +488,7 @@ export function HumidifierForm({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
             <div>
               <label
                 htmlFor="humidifier-type-filter"
@@ -427,11 +537,11 @@ export function HumidifierForm({
                 }
                 className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
               >
-                <option value="">指定なし</option>
+                <option value="">指定なし（すべて）</option>
                 <option value="10">10畳以上（寝室・個室）</option>
-                <option value="13">13畳以上（リビング）</option>
+                <option value="12">12畳以上（標準リビング）</option>
                 <option value="14">14畳以上（広めリビング）</option>
-                <option value="19">19畳以上（大部屋LDK）</option>
+                <option value="16">16畳以上（広いLDK）</option>
               </select>
             </div>
 
@@ -480,6 +590,31 @@ export function HumidifierForm({
         </div>
       )}
     </section>
+  );
+}
+
+function QuickChip({
+  label,
+  active,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+        active
+          ? "border-blue-600 bg-blue-600 text-white shadow-sm"
+          : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+      }`}
+    >
+      {label}
+    </button>
   );
 }
 

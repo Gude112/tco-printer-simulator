@@ -5,6 +5,7 @@ import {
   calculateHumidifierTco,
   DEFAULT_HUMIDIFIER_FILTERS,
   filterHumidifiers,
+  HUMIDIFIER_PRESETS,
   rankHumidifiersByTco,
 } from "@/lib/humidifierTco";
 import type {
@@ -160,5 +161,44 @@ describe("加湿器ランキング・絞り込み (rankHumidifiersByTco / filter
         0
       );
     }
+  });
+
+  it("標準リビングプリセット連動フィルタ（12畳〜）では〜8畳小型機が除外され1位にならない", () => {
+    const livingPreset = HUMIDIFIER_PRESETS.find((p) => p.id === "living")!;
+    const livingRanked = rankHumidifiersByTco(
+      catalog.products,
+      {
+        ...defaultParams,
+        dailyHours: livingPreset.dailyHours,
+        monthsPerYear: livingPreset.monthsPerYear,
+      },
+      {
+        ...DEFAULT_HUMIDIFIER_FILTERS,
+        minPrefabTatami: livingPreset.minPrefabTatami,
+      }
+    );
+
+    expect(livingRanked.length).toBe(5);
+    expect(livingRanked.every((item) => item.product.prefabAreaTatami >= 12)).toBe(
+      true
+    );
+    expect(livingRanked[0].product.id).not.toBe("iris-ahm-uu28b");
+
+    const ldkPreset = HUMIDIFIER_PRESETS.find((p) => p.id === "ldk")!;
+    const ldkRanked = rankHumidifiersByTco(
+      catalog.products,
+      {
+        ...defaultParams,
+        dailyHours: ldkPreset.dailyHours,
+        monthsPerYear: ldkPreset.monthsPerYear,
+      },
+      {
+        ...DEFAULT_HUMIDIFIER_FILTERS,
+        minPrefabTatami: ldkPreset.minPrefabTatami,
+      }
+    );
+    expect(ldkRanked.every((item) => item.product.prefabAreaTatami >= 16)).toBe(
+      true
+    );
   });
 });

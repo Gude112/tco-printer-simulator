@@ -113,8 +113,8 @@ export function ProductCard({
         </div>
 
         {/* 総額ハイライト */}
-        <div className="flex items-baseline justify-between rounded-xl bg-slate-50 px-3 py-2 sm:flex-col sm:items-end sm:bg-transparent sm:p-0">
-          <div>
+        <div className="flex flex-col gap-1 rounded-xl bg-slate-50 px-3 py-2 sm:shrink-0 sm:items-end sm:bg-transparent sm:p-0">
+          <div className="flex items-baseline justify-between gap-2 sm:flex-col sm:items-end sm:gap-0">
             <p className="text-[11px] font-medium text-slate-500">
               {params.years}年間の実質総額（目安）
             </p>
@@ -122,9 +122,11 @@ export function ProductCard({
               {formatYen(breakdown.totalCost)}
             </p>
           </div>
-          <div className="text-right">
-            <p className="text-xs font-semibold text-slate-600 tabular-nums">
-              月あたり {formatYen(breakdown.monthlyAverageCost)}
+          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-0.5 sm:flex-col sm:items-end">
+            <p className="text-[11px] font-semibold text-slate-600 tabular-nums sm:text-xs">
+              年あたり {formatYen(Math.round(breakdown.totalCost / Math.max(1, params.years)))}
+              （{Math.max(1, params.years) * 12}ヶ月換算 月
+              {formatYen(breakdown.monthlyAverageCost)}）
             </p>
             {diffFromBest > 0 && (
               <p className="text-[11px] font-semibold text-rose-600 tabular-nums">

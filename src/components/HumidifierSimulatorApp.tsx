@@ -21,6 +21,7 @@ import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
 import {
   DEFAULT_HUMIDIFIER_FILTERS,
   HUMIDIFIER_RUN_MODE_LABELS,
+  INITIAL_HUMIDIFIER_FILTERS,
   rankHumidifiersByTco,
 } from "@/lib/humidifierTco";
 import { buildHumidifierXShareUrl } from "@/lib/share";
@@ -66,7 +67,7 @@ export function HumidifierSimulatorApp({
   const [params, setParams] =
     useState<HumidifierSimulationParams>(defaultParams);
   const [filters, setFilters] = useState<HumidifierFilters>(
-    DEFAULT_HUMIDIFIER_FILTERS
+    INITIAL_HUMIDIFIER_FILTERS
   );
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -258,19 +259,23 @@ export function HumidifierSimulatorApp({
         subtitle="本体＋電気代＋フィルター等の消耗品費を合算し、方式ごとの本当のコスパを比較"
       />
 
-      <main className="mx-auto max-w-4xl space-y-5 px-3 pt-4 sm:px-6 sm:pt-6">
-        <HumidifierForm
-          params={params}
-          defaultParams={defaultParams}
-          filters={filters}
-          onParamsChange={setParams}
-          onFiltersChange={setFilters}
-          matchedCount={ranked.length}
-          totalCount={catalog.products.length}
-        />
+      <main className="mx-auto max-w-4xl space-y-6 px-3 pt-4 sm:px-6 sm:pt-6 lg:max-w-6xl">
+        <div className="space-y-5 lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
+          <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-0.5">
+            <HumidifierForm
+              params={params}
+              defaultParams={defaultParams}
+              filters={filters}
+              onParamsChange={setParams}
+              onFiltersChange={setFilters}
+              matchedCount={ranked.length}
+              totalCount={catalog.products.length}
+              isLoggedIn={Boolean(user)}
+            />
+          </div>
 
-        {/* ランキング結果ヘッダー */}
-        <section aria-label="加湿器実質総額ランキング結果" className="space-y-3.5">
+          {/* ランキング結果ヘッダー */}
+          <section aria-label="加湿器実質総額ランキング結果" className="space-y-3.5">
           <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
             <div>
               <h2 className="text-base font-bold text-slate-900 sm:text-lg">
@@ -356,7 +361,8 @@ export function HumidifierSimulatorApp({
               })}
             </div>
           )}
-        </section>
+          </section>
+        </div>
 
         {/* 選び方・損益分岐点ガイド */}
         <CategoryGuideSection category="humidifiers" />

@@ -1,7 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { Filter, RotateCcw, SlidersHorizontal, Zap } from "lucide-react";
+import {
+  ChevronDown,
+  ChevronUp,
+  Filter,
+  RotateCcw,
+  SlidersHorizontal,
+  Zap,
+} from "lucide-react";
 import { DEFAULT_FILTERS, INK_SYSTEM_LABELS } from "@/lib/tco";
 import type {
   InkSystem,
@@ -17,6 +24,7 @@ interface SimulationFormProps {
   onFiltersChange: (next: ProductFilters) => void;
   matchedCount: number;
   totalCount: number;
+  isLoggedIn?: boolean;
 }
 
 const USAGE_PRESETS: Array<{
@@ -30,6 +38,12 @@ const USAGE_PRESETS: Array<{
   { label: "学習・SOHO", desc: "月400枚", mono: 300, color: 100 },
 ];
 
+const QUICK_INK_CHIPS: Array<{ value: InkSystem; label: string }> = [
+  { value: "tank", label: "大容量タンク" },
+  { value: "cartridge_high_capacity", label: "大容量カートリッジ" },
+  { value: "cartridge_standard", label: "標準カートリッジ" },
+];
+
 export function SimulationForm({
   params,
   defaultParams,
@@ -38,8 +52,10 @@ export function SimulationForm({
   onFiltersChange,
   matchedCount,
   totalCount,
+  isLoggedIn = false,
 }: SimulationFormProps) {
-  const [showFilters, setShowFilters] = useState(false);
+  const [showDetails, setShowDetails] = useState(false);
+  const [showMoreFilters, setShowMoreFilters] = useState(false);
 
   const activeFilterCount =
     (filters.maxUpfrontPrice !== null ? 1 : 0) +
@@ -48,6 +64,7 @@ export function SimulationForm({
     (filters.requiresAdf ? 1 : 0) +
     (filters.inkSystem !== "all" ? 1 : 0);
 
+  const isAllSelected = activeFilterCount === 0;
   const totalMonthlyPages = params.monthlyMonoPages + params.monthlyColorPages;
 
   const handleReset = () => {
@@ -62,9 +79,11 @@ export function SimulationForm({
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <SlidersHorizontal className="h-4 w-4 text-blue-600" />
+          <SlidersHorizontal className="h-4 w-4 shrink-0 text-blue-600" />
           <h2 className="text-sm font-bold text-slate-900 sm:text-base">
-            あなたの使い方で試算（ログイン不要）
+            {isLoggedIn
+              ? "あなたの使い方で試算（ログイン中）"
+              : "あなたの使い方で試算（ログイン不要）"}
           </h2>
         </div>
         <button
@@ -77,7 +96,7 @@ export function SimulationForm({
         </button>
       </div>
 
-      {/* かんたんプリセット */}
+      {/* かんたんプリセット（常時表示） */}
       <div className="mt-3">
         <p className="mb-1.5 text-[11px] font-medium text-slate-500">
           印刷枚数の目安プリセット
@@ -91,6 +110,7 @@ export function SimulationForm({
               <button
                 key={preset.label}
                 type="button"
+                aria-pressed={isSelected}
                 onClick={() =>
                   onParamsChange({
                     ...params,
@@ -114,12 +134,102 @@ export function SimulationForm({
         </div>
       </div>
 
-      {/* メイン入力スライダー */}
-      <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* 主要絞り込みチップ（常時表示・ワンタップ操作） */}
+      <div className="mt-3">
+        <div className="mb-1.5 flex items-center justify-between text-[11px]">
+          <span className="font-medium text-slate-500">
+            方式・必須機能で絞り込み
+          </span>
+          <span className="font-semibold text-slate-600 tabular-nums">
+            {matchedCount} / {totalCount} 機種
+          </span>
+        </div>
+        <div
+          role="group"
+          aria-label="プリンターの主要絞り込みチップ"
+          className="flex flex-wrap gap-1.5"
+        >
+          <QuickChip
+            label="すべて"
+            active={isAllSelected}
+            onClick={() => onFiltersChange(DEFAULT_FILTERS)}
+          />
+          {QUICK_INK_CHIPS.map((chip) => (
+            <QuickChip
+              key={chip.value}
+              label={chip.label}
+              active={filters.inkSystem === chip.value}
+              onClick={() =>
+                onFiltersChange({
+                  ...filters,
+                  inkSystem:
+                    filters.inkSystem === chip.value ? "all" : chip.value,
+                })
+              }
+            />
+          ))}
+          <QuickChip
+            label="A3対応"
+            active={filters.requiresA3}
+            onClick={() =>
+              onFiltersChange({ ...filters, requiresA3: !filters.requiresA3 })
+            }
+          />
+          <QuickChip
+            label="自動両面"
+            active={filters.requiresAutoDuplex}
+            onClick={() =>
+              onFiltersChange({
+                ...filters,
+                requiresAutoDuplex: !filters.requiresAutoDuplex,
+              })
+            }
+          />
+          <QuickChip
+            label="ADF"
+            active={filters.requiresAdf}
+            onClick={() =>
+              onFiltersChange({
+                ...filters,
+                requiresAdf: !filters.requiresAdf,
+              })
+            }
+          />
+        </div>
+      </div>
+
+      {/* スマホ用：詳細スライダー開閉ボタン（PC lg以上では常時展開） */}
+      <div className="mt-3 border-t border-slate-100 pt-2.5 lg:hidden">
+        <button
+          type="button"
+          onClick={() => setShowDetails((v) => !v)}
+          aria-expanded={showDetails}
+          className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+        >
+          <span>詳細条件をカスタマイズ（年数・電気代・印刷枚数）</span>
+          {showDetails ? (
+            <ChevronUp className="h-4 w-4 shrink-0 text-slate-500" />
+          ) : (
+            <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />
+          )}
+        </button>
+      </div>
+
+      {/* メイン入力スライダー（PCでは常時表示、スマホでは詳細アコーディオン内） */}
+      <div
+        className={
+          showDetails
+            ? "mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-1"
+            : "mt-4 hidden grid-cols-1 gap-4 sm:grid-cols-2 lg:grid lg:grid-cols-1"
+        }
+      >
         {/* 使用予定年数 */}
         <div>
           <div className="flex items-center justify-between text-xs sm:text-sm">
-            <label htmlFor="years-slider" className="font-semibold text-slate-700">
+            <label
+              htmlFor="years-slider"
+              className="font-semibold text-slate-700"
+            >
               使用予定年数
             </label>
             <span className="font-bold text-blue-700 tabular-nums">
@@ -182,7 +292,10 @@ export function SimulationForm({
         {/* 月間モノクロ印刷枚数 */}
         <div>
           <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
-            <label htmlFor="mono-slider" className="font-semibold text-slate-700">
+            <label
+              htmlFor="mono-slider"
+              className="font-semibold text-slate-700"
+            >
               月間モノクロ印刷
             </label>
             <div className="flex items-center gap-1">
@@ -229,7 +342,10 @@ export function SimulationForm({
         {/* 月間カラー印刷枚数 */}
         <div>
           <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
-            <label htmlFor="color-slider" className="font-semibold text-slate-700">
+            <label
+              htmlFor="color-slider"
+              className="font-semibold text-slate-700"
+            >
               月間カラー印刷
             </label>
             <div className="flex items-center gap-1">
@@ -274,8 +390,8 @@ export function SimulationForm({
         </div>
       </div>
 
-      {/* 合計印刷枚数サマリー ＋ 絞り込み開閉 */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+      {/* 合計印刷枚数サマリー ＋ 予算絞り込み開閉 */}
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
         <p className="text-xs text-slate-600 tabular-nums">
           合計{" "}
           <span className="font-bold text-slate-900">
@@ -287,59 +403,24 @@ export function SimulationForm({
 
         <button
           type="button"
-          onClick={() => setShowFilters((v) => !v)}
-          aria-expanded={showFilters}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+          onClick={() => setShowMoreFilters((v) => !v)}
+          aria-expanded={showMoreFilters}
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
         >
           <Filter className="h-3.5 w-3.5 text-slate-500" />
-          <span>機能・予算で絞り込み</span>
-          {activeFilterCount > 0 && (
+          <span>本体予算で絞る</span>
+          {filters.maxUpfrontPrice !== null && (
             <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-              {activeFilterCount}
+              1
             </span>
           )}
         </button>
       </div>
 
-      {/* 絞り込みパネル */}
-      {showFilters && (
+      {/* 予算・詳細絞り込みパネル */}
+      {showMoreFilters && (
         <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
-          <div>
-            <p className="mb-1.5 text-[11px] font-semibold text-slate-600">
-              必須機能トグル
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <ToggleChip
-                label="A3印刷・コピー対応"
-                active={filters.requiresA3}
-                onClick={() =>
-                  onFiltersChange({ ...filters, requiresA3: !filters.requiresA3 })
-                }
-              />
-              <ToggleChip
-                label="自動両面印刷"
-                active={filters.requiresAutoDuplex}
-                onClick={() =>
-                  onFiltersChange({
-                    ...filters,
-                    requiresAutoDuplex: !filters.requiresAutoDuplex,
-                  })
-                }
-              />
-              <ToggleChip
-                label="ADF（自動原稿送り）"
-                active={filters.requiresAdf}
-                onClick={() =>
-                  onFiltersChange({
-                    ...filters,
-                    requiresAdf: !filters.requiresAdf,
-                  })
-                }
-              />
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
             <div>
               <label
                 htmlFor="budget-filter"
@@ -361,8 +442,8 @@ export function SimulationForm({
               >
                 <option value="">上限なし</option>
                 <option value="10000">10,000円以下</option>
+                <option value="26000">26,000円以下</option>
                 <option value="32000">32,000円以下</option>
-                <option value="36000">36,000円以下</option>
                 <option value="40000">40,000円以下</option>
               </select>
             </div>
@@ -415,7 +496,7 @@ export function SimulationForm({
   );
 }
 
-function ToggleChip({
+function QuickChip({
   label,
   active,
   onClick,
@@ -429,13 +510,12 @@ function ToggleChip({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
+      className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
         active
-          ? "border-blue-600 bg-blue-600 text-white"
+          ? "border-blue-600 bg-blue-600 text-white shadow-sm"
           : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
       }`}
     >
-      {active ? "✓ " : "+ "}
       {label}
     </button>
   );

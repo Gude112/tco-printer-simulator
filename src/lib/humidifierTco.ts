@@ -17,6 +17,51 @@ export const DEFAULT_HUMIDIFIER_FILTERS: HumidifierFilters = {
   requiresTopFill: false,
 };
 
+export interface HumidifierPreset {
+  id: "bedroom" | "living" | "ldk";
+  label: string;
+  desc: string;
+  roomLabel: string;
+  dailyHours: number;
+  monthsPerYear: number;
+  minPrefabTatami: number | null;
+}
+
+export const HUMIDIFIER_PRESETS: HumidifierPreset[] = [
+  {
+    id: "bedroom",
+    label: "寝室ライト",
+    desc: "6h×4ヶ月",
+    roomLabel: "〜8畳推奨",
+    dailyHours: 6,
+    monthsPerYear: 4,
+    minPrefabTatami: null,
+  },
+  {
+    id: "living",
+    label: "標準リビング",
+    desc: "8h×5ヶ月",
+    roomLabel: "12畳〜推奨",
+    dailyHours: 8,
+    monthsPerYear: 5,
+    minPrefabTatami: 12,
+  },
+  {
+    id: "ldk",
+    label: "長時間LDK",
+    desc: "16h×6ヶ月",
+    roomLabel: "16畳〜推奨",
+    dailyHours: 16,
+    monthsPerYear: 6,
+    minPrefabTatami: 16,
+  },
+];
+
+export const INITIAL_HUMIDIFIER_FILTERS: HumidifierFilters = {
+  ...DEFAULT_HUMIDIFIER_FILTERS,
+  minPrefabTatami: 12,
+};
+
 export const HUMIDIFIER_TYPE_LABELS: Record<HumidifierType, string> = {
   steam: "スチーム式",
   hybrid: "ハイブリッド式",

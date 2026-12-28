@@ -73,7 +73,7 @@ export function SiteFooter({ disclaimer, lastUpdated }: SiteFooterProps) {
             <div>
               <dt className="font-semibold text-slate-800">運営者</dt>
               <dd className="mt-0.5 text-slate-600">
-                家電TCO試算ラボ（@kaden_tco_sim）
+                家電TCO検証ラボ（@kaden_tco_sim）
               </dd>
             </div>
             <div>
@@ -143,7 +143,7 @@ export function SiteFooter({ disclaimer, lastUpdated }: SiteFooterProps) {
       </div>
 
       <p className="text-center text-[11px] text-slate-400">
-        © {lastUpdated.slice(0, 4) || "2026"} 家電TCO試算ラボ（@kaden_tco_sim）
+        © {lastUpdated.slice(0, 4) || "2026"} 家電TCO検証ラボ（@kaden_tco_sim）
       </p>
     </footer>
   );
