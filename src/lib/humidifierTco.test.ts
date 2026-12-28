@@ -148,6 +148,17 @@ describe("加湿器ランキング・絞り込み (rankHumidifiersByTco / filter
       expect(links.amazon).toMatch(/^https?:\/\//);
       expect(links.rakuten).toMatch(/^https?:\/\//);
       expect(links.yahoo).toMatch(/^https?:\/\//);
+
+      expect(product.buyerInsights).toBeDefined();
+      expect(product.buyerInsights?.praisePoints.length).toBeGreaterThanOrEqual(
+        2
+      );
+      expect(product.buyerInsights?.regretPoints.length).toBeGreaterThanOrEqual(
+        2
+      );
+      expect(product.buyerInsights?.checkBeforeBuy.trim().length).toBeGreaterThan(
+        0
+      );
     }
   });
 });

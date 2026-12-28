@@ -1,4 +1,4 @@
-import type { AffiliateLinkOverrides } from "@/types/product";
+import type { AffiliateLinkOverrides, BuyerInsights } from "@/types/product";
 
 export type HumidifierType =
   | "steam"
@@ -32,6 +32,7 @@ export interface HumidifierProduct {
   maintenanceNote: string;
   bestFor: string[];
   cons: string[];
+  buyerInsights?: BuyerInsights;
   affiliateLinks?: AffiliateLinkOverrides;
   specSourceNote: string;
 }

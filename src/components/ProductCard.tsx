@@ -41,6 +41,7 @@ export function ProductCard({
   onSave,
 }: ProductCardProps) {
   const [showBasis, setShowBasis] = useState(false);
+  const [showInsights, setShowInsights] = useState(false);
 
   const { product } = breakdown;
   const affiliateLinks = buildProductAffiliateLinks(product, affiliateConfig);
@@ -312,6 +313,66 @@ export function ProductCard({
           </div>
         )}
       </div>
+
+      {/* 購入前の評判傾向・落とし穴（仕様・構造に基づく独自分析） */}
+      {product.buyerInsights && (
+        <div className="mt-2 border-t border-slate-100 pt-2">
+          <button
+            type="button"
+            onClick={() => setShowInsights((v) => !v)}
+            aria-expanded={showInsights}
+            className="flex w-full items-center justify-between rounded-lg px-2 py-1.5 text-left text-xs font-semibold text-blue-800 transition hover:bg-blue-50/70"
+          >
+            <span>購入前の評判傾向・落とし穴を見る（独自分析）</span>
+            {showInsights ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-blue-600" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-blue-600" />
+            )}
+          </button>
+
+          {showInsights && (
+            <div className="mt-2 space-y-2.5 rounded-xl border border-blue-100 bg-blue-50/30 p-3 text-xs leading-relaxed text-slate-700">
+              <div>
+                <p className="font-bold text-emerald-900">
+                  よく評価されるポイント（仕様・構造上の強み）
+                </p>
+                <ul className="mt-1 space-y-1">
+                  {product.buyerInsights.praisePoints.map((point) => (
+                    <li key={point} className="flex items-start gap-1.5">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div>
+                <p className="font-bold text-rose-900">
+                  後悔しやすい落とし穴（見落としがちな点）
+                </p>
+                <ul className="mt-1 space-y-1">
+                  {product.buyerInsights.regretPoints.map((point) => (
+                    <li key={point} className="flex items-start gap-1.5">
+                      <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-rose-500" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-lg border border-blue-200 bg-white px-2.5 py-2 text-[11px] text-slate-800">
+                <span className="font-bold text-blue-800">購入前チェック：</span>
+                {product.buyerInsights.checkBeforeBuy}
+              </div>
+
+              <p className="text-[10px] leading-relaxed text-slate-500">
+                ※外部口コミの転載ではなく、メーカー公開仕様・構造特性に基づく編集部独自のチェックポイントです。購入者レビューの実物は下の各販売サイトでご確認ください。
+              </p>
+            </div>
+          )}
+        </div>
+      )}
 
       {/* アクションエリア：PRアフィリエイトリンク ＋ お気に入り比較に保存 */}
       <div className="mt-3.5 space-y-2 border-t border-slate-100 pt-3.5">

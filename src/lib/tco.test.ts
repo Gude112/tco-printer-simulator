@@ -150,12 +150,23 @@ describe("ランキング・絞り込み (rankProductsByTco / filterProducts)", 
     ]);
   });
 
-  it("全機種で Amazon・楽天・Yahoo!ショッピング の有効な検索リンクが生成される", () => {
+  it("全機種で Amazon・楽天・Yahoo!ショッピング の有効な検索リンクと購入前チェック（buyerInsights）が揃っている", () => {
     for (const product of catalog.products) {
       const links = buildProductAffiliateLinks(product);
       expect(links.amazon).toMatch(/^https?:\/\//);
       expect(links.rakuten).toMatch(/^https?:\/\//);
       expect(links.yahoo).toMatch(/^https?:\/\//);
+
+      expect(product.buyerInsights).toBeDefined();
+      expect(product.buyerInsights?.praisePoints.length).toBeGreaterThanOrEqual(
+        2
+      );
+      expect(product.buyerInsights?.regretPoints.length).toBeGreaterThanOrEqual(
+        2
+      );
+      expect(product.buyerInsights?.checkBeforeBuy.trim().length).toBeGreaterThan(
+        0
+      );
     }
   });
 });

@@ -21,6 +21,12 @@ export interface ResolvedAffiliateLinks {
   yahoo: string;
 }
 
+export interface BuyerInsights {
+  praisePoints: string[];
+  regretPoints: string[];
+  checkBeforeBuy: string;
+}
+
 export interface PrinterProduct {
   id: string;
   name: string;
@@ -44,6 +50,7 @@ export interface PrinterProduct {
   maintenanceNote: string;
   bestFor: string[];
   cons: string[];
+  buyerInsights?: BuyerInsights;
   affiliateLinks?: AffiliateLinkOverrides;
   specSourceNote: string;
 }
