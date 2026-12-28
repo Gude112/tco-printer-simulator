@@ -2,7 +2,8 @@ export type AnalyticsCategory =
   | "printers"
   | "humidifiers"
   | "microwaves"
-  | "earbuds";
+  | "earbuds"
+  | "vacuums";
 export type AnalyticsMall = "amazon" | "rakuten" | "yahoo";
 
 export interface AffiliateClickEventParams {

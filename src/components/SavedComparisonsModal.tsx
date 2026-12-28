@@ -7,11 +7,13 @@ import type { EarbudsSimulationParams } from "@/types/earbuds";
 import type { HumidifierSimulationParams } from "@/types/humidifier";
 import type { MicrowaveSimulationParams } from "@/types/microwave";
 import type { SavedComparison, SimulationParams } from "@/types/product";
+import type { VacuumSimulationParams } from "@/types/vacuum";
 
 function resolveAnalyticsCategory(categorySlug: string): AnalyticsCategory {
   if (categorySlug === "humidifiers") return "humidifiers";
   if (categorySlug === "microwaves") return "microwaves";
   if (categorySlug === "earbuds") return "earbuds";
+  if (categorySlug === "vacuums") return "vacuums";
   return "printers";
 }
 
@@ -24,6 +26,7 @@ interface SavedComparisonsModalProps {
   onApplyHumidifierParams?: (params: HumidifierSimulationParams) => void;
   onApplyMicrowaveParams?: (params: MicrowaveSimulationParams) => void;
   onApplyEarbudsParams?: (params: EarbudsSimulationParams) => void;
+  onApplyVacuumParams?: (params: VacuumSimulationParams) => void;
   storageMode: "firebase" | "local";
   userEmail: string | null;
 }
@@ -37,6 +40,7 @@ export function SavedComparisonsModal({
   onApplyHumidifierParams,
   onApplyMicrowaveParams,
   onApplyEarbudsParams,
+  onApplyVacuumParams,
   storageMode,
   userEmail,
 }: SavedComparisonsModalProps) {
@@ -104,6 +108,9 @@ export function SavedComparisonsModal({
                   const canReapplyEarbuds = Boolean(
                     item.earbudsParams && onApplyEarbudsParams
                   );
+                  const canReapplyVacuum = Boolean(
+                    item.vacuumParams && onApplyVacuumParams
+                  );
                   return (
                     <div
                       key={item.id}
@@ -162,6 +169,11 @@ export function SavedComparisonsModal({
                             電気代単価: {item.microwaveParams.electricityRate}円/kWh
                           </p>
                         )}
+                        {item.vacuumParams && (
+                          <p>
+                            電気代単価: {item.vacuumParams.electricityRate}円/kWh
+                          </p>
+                        )}
                       </div>
 
                       {/* 金額比較 */}
@@ -200,7 +212,8 @@ export function SavedComparisonsModal({
                         {(canReapplyPrinter ||
                           canReapplyHumidifier ||
                           canReapplyMicrowave ||
-                          canReapplyEarbuds) && (
+                          canReapplyEarbuds ||
+                          canReapplyVacuum) && (
                           <button
                             type="button"
                             onClick={() => {
@@ -221,6 +234,11 @@ export function SavedComparisonsModal({
                                 onApplyEarbudsParams
                               ) {
                                 onApplyEarbudsParams(item.earbudsParams);
+                              } else if (
+                                item.vacuumParams &&
+                                onApplyVacuumParams
+                              ) {
+                                onApplyVacuumParams(item.vacuumParams);
                               }
                               onClose();
                             }}

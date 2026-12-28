@@ -134,3 +134,34 @@ export function buildEarbudsXShareUrl({
   });
   return `https://twitter.com/intent/tweet?${query.toString()}`;
 }
+
+export interface VacuumXShareInput {
+  params: import("@/types/vacuum").VacuumSimulationParams;
+  topBreakdown: import("@/types/vacuum").VacuumTcoBreakdown;
+  pageUrl: string;
+}
+
+export function buildVacuumXShareText(
+  params: VacuumXShareInput["params"],
+  topBreakdown: VacuumXShareInput["topBreakdown"]
+): string {
+  return [
+    "【コードレス掃除機 実質コスパ試算】",
+    `条件：${params.years}年間・1回${params.minutesPerDay}分×週${params.daysPerWeek}回・${params.electricityRate}円/kWh`,
+    `最安は ${topBreakdown.product.brand} ${topBreakdown.product.name} で実質総額 ${formatYen(topBreakdown.totalCost)}（本体＋消耗品費＋電気代）でした！`,
+    "#コードレス掃除機 #TCO試算",
+  ].join("\n");
+}
+
+export function buildVacuumXShareUrl({
+  params,
+  topBreakdown,
+  pageUrl,
+}: VacuumXShareInput): string {
+  const text = buildVacuumXShareText(params, topBreakdown);
+  const query = new URLSearchParams({
+    text,
+    url: pageUrl,
+  });
+  return `https://twitter.com/intent/tweet?${query.toString()}`;
+}

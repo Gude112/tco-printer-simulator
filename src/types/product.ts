@@ -109,6 +109,7 @@ export interface TcoBreakdown {
 import type { EarbudsSimulationParams } from "@/types/earbuds";
 import type { HumidifierSimulationParams } from "@/types/humidifier";
 import type { MicrowaveSimulationParams } from "@/types/microwave";
+import type { VacuumSimulationParams } from "@/types/vacuum";
 
 export interface SavedComparison {
   id: string;
@@ -121,6 +122,7 @@ export interface SavedComparison {
   humidifierParams?: HumidifierSimulationParams;
   microwaveParams?: MicrowaveSimulationParams;
   earbudsParams?: EarbudsSimulationParams;
+  vacuumParams?: VacuumSimulationParams;
   paramsSummary?: string;
   consumableLabel?: string;
   upfrontCost: number;

@@ -10,13 +10,15 @@ import {
   LogOut,
   Microwave,
   Printer,
+  Wind,
 } from "lucide-react";
 
 export type SimulatorCategory =
   | "printers"
   | "humidifiers"
   | "microwaves"
-  | "earbuds";
+  | "earbuds"
+  | "vacuums";
 
 interface HeaderProps {
   categoryName: string;
@@ -41,6 +43,7 @@ const CATEGORY_TABS: Array<{
   { id: "humidifiers", href: "/humidifiers", label: "加湿器" },
   { id: "microwaves", href: "/microwaves", label: "電子レンジ" },
   { id: "earbuds", href: "/earbuds", label: "イヤホン" },
+  { id: "vacuums", href: "/vacuums", label: "掃除機" },
 ];
 
 export function Header({
@@ -62,7 +65,9 @@ export function Header({
         ? Microwave
         : activeCategory === "earbuds"
           ? Headphones
-          : Printer;
+          : activeCategory === "vacuums"
+            ? Wind
+            : Printer;
 
   return (
     <header className="border-b border-line-subtle bg-header/90 backdrop-blur-md">
@@ -90,13 +95,15 @@ export function Header({
                     ? Microwave
                     : tab.id === "earbuds"
                       ? Headphones
-                      : Printer;
+                      : tab.id === "vacuums"
+                        ? Wind
+                        : Printer;
               return (
                 <Link
                   key={tab.id}
                   href={tab.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition sm:gap-1.5 sm:px-3 sm:text-sm ${
+                  className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition last:col-span-2 sm:gap-1.5 sm:px-3 sm:text-sm sm:last:col-span-1 ${
                     isActive
                       ? "bg-accent text-white shadow-sm"
                       : "text-ink-muted hover:text-ink-primary"

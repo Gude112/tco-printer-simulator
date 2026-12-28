@@ -136,3 +136,13 @@ export function buildEarbudsComparisonId(
 ): string {
   return `eb_${productId}_${years}y_${dailyHours.toFixed(1)}h_${cycleLife}c`;
 }
+
+export function buildVacuumComparisonId(
+  productId: string,
+  years: number,
+  minutesPerDay: number,
+  daysPerWeek: number,
+  electricityRate: number
+): string {
+  return `vac_${productId}_${years}y_${minutesPerDay}m_${daysPerWeek}d_${electricityRate}r`;
+}

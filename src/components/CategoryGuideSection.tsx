@@ -6,6 +6,55 @@ interface CategoryGuideSectionProps {
 }
 
 export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
+  if (category === "vacuums") {
+    return (
+      <section
+        id="guide"
+        aria-labelledby="guide-heading"
+        className="rounded-2xl border border-line-subtle bg-surface p-4 shadow-card sm:p-6"
+      >
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-4 w-4 shrink-0 text-accent-text" />
+          <h2
+            id="guide-heading"
+            className="text-base font-bold text-ink-primary sm:text-lg"
+          >
+            コードレス掃除機の選び方・消耗品と充電電気代の比較ガイド
+          </h2>
+        </div>
+
+        <div className="mt-4 space-y-4 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              1. コードレス掃除機選びの3つのポイント
+            </h3>
+            <p className="mt-1.5">
+              コードレス掃除機は充電電気代が年間数十〜百円台と小さいため、実質総額（TCO）は「本体価格」と「紙パック・ドック用パックなどの消耗品費」で決まります。失敗しないためには、①ゴミ捨ての手軽さ（ダストカップ水洗い不要の紙パック式か、消耗品ゼロのサイクロン式か）、②毎日片手で取り回せる軽量さ（1.5kg以下が目安）か広い部屋向けの運転時間・吸引力か、③自動ゴミ収集ドックの利便性と専用パックの年間コストが見合うかの3点を比べるのが重要です。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              2. サイクロン式 vs 紙パック式・1万円未満 vs 1万円以上の違い
+            </h3>
+            <p className="mt-1.5">
+              サイクロン式は定期的な紙パック代がかからないため長期のランニングコストは最安クラスですが、ゴミ捨て時のホコリ舞いやフィルター洗浄の手間があります。紙パック式や自動ゴミ収集ドック付きモデルは年間1,500〜3,000円前後の消耗品費がかかる一方、ゴミに触れずに清潔に捨てられるのが大きなメリットです。また、1万円未満の定番モデルはサブ機や一人暮らしの総額を抑えるのに優れ、1万円以上の価格.com上位モデルは自走パワーヘッド・軽量カーボン・緑色LEDライト・長時間バッテリーによる掃除効率の高さで差がつきます。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              3. 当シミュレーターの計算前提条件
+            </h3>
+            <p className="mt-1.5">
+              各メーカー公開仕様の標準モード連続運転時間・充電時間・充電時電力量および純正紙パック等の参考価格をもとに、「年間掃除時間 → 年間充電回数 → 電気代総額」「年間消耗品費目安 × 使用年数」を算出し、本体参考価格と合算しています。強モードの使用比率やバッテリー経年劣化、ゴミの量によるパック交換頻度により実際のコストは変動するため、目安値としてご活用ください。
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (category === "earbuds") {
     return (
       <section

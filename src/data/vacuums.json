@@ -1,0 +1,814 @@
+{
+  "category": "コードレス掃除機",
+  "categorySlug": "vacuums",
+  "lastUpdated": "2026-12-28",
+  "defaultElectricityRate": 31,
+  "defaultSimulation": {
+    "years": 5,
+    "minutesPerDay": 15,
+    "daysPerWeek": 4
+  },
+  "disclaimer": "掲載している本体価格・運転時間・質量・消耗品目安は、2026年12月時点のメーカー公開情報および価格.com売れ筋ランキングを参考にした目安値です（1万円以上は価格.com総合上位15機種、1万円未満は国内主要メーカー定番5機種を掲載）。充電電気代は1回充電あたりの概算電力量から算出しており、バッテリー劣化交換費用や環境差による消費電力変動は含まれていません。",
+  "products": [
+    {
+      "id": "hitachi-pv-bl1c4",
+      "name": "ラクかるスティック PV-BL1C4",
+      "brand": "日立",
+      "searchKeyword": "日立 ラクかるスティック PV-BL1C4",
+      "priceTier": "over10k",
+      "rankInTier": 1,
+      "collectionType": "cyclone",
+      "upfrontPrice": 25900,
+      "stickWeightKg": 1.1,
+      "runtimeMinutes": 45,
+      "chargeHours": 2.0,
+      "kwhPerCharge": 0.045,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・ダストケース水洗い可）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": true,
+      "bestFor": [
+        "片手でスイスイ扱える1.1kgの超軽量ボディと自走式ヘッドを求める人",
+        "価格.com1位の定番バランス機を2万円台半ばで選びたい人",
+        "紙パック代のランニングコストをかけたくない人"
+      ],
+      "cons": [
+        "サイクロン式のため、こまめなゴミ捨てとフィルターの定期水洗いが必要",
+        "自動ゴミ収集ドックや紙パック式の手軽さは備えていない",
+        "厚手カーペットの奥まで強力に吸うパワーは上位ブースト系に一歩譲る"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "標準質量1.1kgの軽さに加え、自走式パワフルスマートヘッドと「からまんブラシ」で毎日の掃除が楽",
+          "約2時間の短時間充電と最大45分運転で、日常使いの取り回しが非常に優秀"
+        ],
+        "regretPoints": [
+          "ダストケース容量が小さめなため、ペットの毛が多い家庭では毎回のゴミ捨てが必要",
+          "サイクロン構造の隙間に入った細かなホコリは定期的なブラシ掃除が必要"
+        ],
+        "checkBeforeBuy": "こまめなゴミ捨てが苦にならないか、紙パック式（PKV-BK3P等）と維持の手間を比べて選びましょう。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com売れ筋1位（標準質量1.1kg・標準45分）"
+    },
+    {
+      "id": "panasonic-mc-sb34j",
+      "name": "パワーコードレス MC-SB34J",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック パワーコードレス MC-SB34J",
+      "priceTier": "over10k",
+      "rankInTier": 2,
+      "collectionType": "cyclone",
+      "upfrontPrice": 18500,
+      "stickWeightKg": 1.3,
+      "runtimeMinutes": 30,
+      "chargeHours": 3.5,
+      "kwhPerCharge": 0.04,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・ダストボックス水洗い可）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": false,
+      "bestFor": [
+        "1万円台後半でパナソニック製の軽量1.3kg・自走式モデルを手に入れたい人",
+        "ランニングコストを極力抑えたシンプル＆実用的なスティック機が欲しい人",
+        "立てかけ充電ですっきり収納したい1〜3人世帯"
+      ],
+      "cons": [
+        "最長運転時間が30分（標準時）と上位機（45〜60分）よりやや短め",
+        "緑色LEDライトやゴミ発見センサーは省かれたエントリー構成",
+        "自動ゴミ収集ドックには非対応"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "実売1.8万円前後で自走式パワーノズル・軽量1.3kg・紙パック不要を実現し、1万円以上のTCO最安クラス",
+          "ラクスルアシスト構造でヘッドが前後左右に軽く動き、小回りが利きやすい"
+        ],
+        "regretPoints": [
+          "LEDライトがないため、家具下の暗い部分のホコリは見落としやすい",
+          "広い戸建てを一気に掃除するには運転時間30分がやや心許ない場面がある"
+        ],
+        "checkBeforeBuy": "床を照らすライトが必須でなければ、5年総額の安さで非常に有力な候補です。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com売れ筋2位（標準質量1.3kg・標準30分）"
+    },
+    {
+      "id": "dyson-v12-sv46-ff2",
+      "name": "Dyson V12 Detect Slim Fluffy SV46 FF2",
+      "brand": "ダイソン",
+      "searchKeyword": "Dyson V12 Detect Slim Fluffy SV46 FF2",
+      "priceTier": "over10k",
+      "rankInTier": 3,
+      "collectionType": "cyclone",
+      "upfrontPrice": 42100,
+      "stickWeightKg": 2.2,
+      "runtimeMinutes": 60,
+      "chargeHours": 3.5,
+      "kwhPerCharge": 0.06,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・クリアビン/フィルター水洗い可）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": true,
+      "bestFor": [
+        "ボタン式スイッチとFluffy Opticの緑色光で微細なホコリを徹底可視化したい人",
+        "最長60分運転と着脱式バッテリーによる長期メンテナンス性を重視する人",
+        "フローリング掃除から布団・車内ハンディまで1台で強力にこなしたい家庭"
+      ],
+      "cons": [
+        "重量2.2kgは国産軽量モデル（1.1〜1.4kg）と比べるとずっしり感じる",
+        "初期価格4万円台前半で予算は大きめ",
+        "クリアビンが0.35Lとやや小さめで、こまめなゴミ捨てが必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "トリガー式からボタン式になり、長時間の掃除でも指が疲れない点が好評",
+          "光でホコリが浮かび上がる視覚的な分かりやすさと高い捕集力はダイソンならではの強み"
+        ],
+        "regretPoints": [
+          "片手で高い場所や階段を持ち歩く用途では2.2kgの重さが負担になりやすい",
+          "日本住宅向けの省スペース収納・自動ドック機能はない"
+        ],
+        "checkBeforeBuy": "国産1.1kg級の軽さと、ダイソンの吸引力・ボタン式操作性のどちらを優先するかで選びましょう。"
+      },
+      "specSourceNote": "ダイソン公式仕様・価格.com売れ筋3位（質量2.2kg・最長60分）"
+    },
+    {
+      "id": "dyson-v8-sv25-slm",
+      "name": "Dyson V8 Slim Fluffy SV25 SLM",
+      "brand": "ダイソン",
+      "searchKeyword": "Dyson V8 Slim Fluffy SV25 SLM",
+      "priceTier": "over10k",
+      "rankInTier": 4,
+      "collectionType": "cyclone",
+      "upfrontPrice": 26500,
+      "stickWeightKg": 2.15,
+      "runtimeMinutes": 40,
+      "chargeHours": 5.0,
+      "kwhPerCharge": 0.055,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・フィルター水洗い可）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": false,
+      "bestFor": [
+        "2万円台半ばでダイソンの安定した吸引力を手に入れたいコスパ重視派",
+        "V8世代のスリムヘッドで取り回し良くフローリングを掃除したい人",
+        "紙パック交換コストをかけずに長く使いたい家庭"
+      ],
+      "cons": [
+        "運転中はトリガーを引き続ける操作方式で、長時間の掃除では手が疲れやすい",
+        "充電時間が約5時間とやや長め",
+        "LEDホコリ可視化ライトやLCDディスプレイは非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "実売2.6万円前後で定番のダイソン品質が手に入り、上位V12より約1.5万円初期費用を抑えられる",
+          "従来V8よりヘッドが小型・軽量化され、家具の隙間に入りやすい"
+        ],
+        "regretPoints": [
+          "トリガー式のため、ボタン式に慣れた人や握力に不安がある人には不向きな場合がある",
+          "質量2.15kg＋充電5時間は最新の国産軽量機と比べると古さを感じやすい"
+        ],
+        "checkBeforeBuy": "トリガー操作が許容できるなら高コスパ。ボタン式と緑LEDが必要ならV12を比較しましょう。"
+      },
+      "specSourceNote": "ダイソン公式仕様・価格.com売れ筋4位（質量2.15kg・最長40分）"
+    },
+    {
+      "id": "toshiba-vc-clp54",
+      "name": "トルネオ コードレス VC-CLP54",
+      "brand": "東芝",
+      "searchKeyword": "東芝 トルネオ コードレス VC-CLP54",
+      "priceTier": "over10k",
+      "rankInTier": 5,
+      "collectionType": "paper_pack",
+      "upfrontPrice": 18500,
+      "stickWeightKg": 1.5,
+      "runtimeMinutes": 60,
+      "chargeHours": 4.0,
+      "kwhPerCharge": 0.05,
+      "annualConsumableCost": 1200,
+      "consumableNote": "紙パック代目安（純正シール弁付紙パック・年4〜6枚交換想定）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": false,
+      "bestFor": [
+        "1万円台後半で「紙パック式＋自走式＋最長60分運転」を揃えたいコスパ派",
+        "ゴミ捨て時のホコリ舞いを嫌う衛生重視・アレルギー対策層",
+        "スタンドに置くだけでサッと充電したい家庭"
+      ],
+      "cons": [
+        "年間の紙パック代（約1,200円目安）が継続的にかかる",
+        "5年総額では同価格帯のサイクロン式（MC-SB34J）より約6,000円高くなる",
+        "緑色LEDゴミライトは非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "紙パック式・自走式・最長60分運転が1.8万円台という圧倒的コスパ枠",
+          "「ふくらむパック」とパワーキープ風路で、ゴミが溜まっても吸引力が落ちにくい"
+        ],
+        "regretPoints": [
+          "純正紙パックのランニングコストを5年分足すと、サイクロン式との差額が開く",
+          "日立かるパックスティック（1.1kg）と比べるとやや重め（1.5kg）"
+        ],
+        "checkBeforeBuy": "月数十円〜百円の紙パック代で「ホコリ舞いゼロの手軽さ」を買う価値があるかで選ぶと納得できます。"
+      },
+      "specSourceNote": "東芝公式仕様・価格.com売れ筋5位（標準質量1.5kg・最長60分・紙パック式）"
+    },
+    {
+      "id": "hitachi-pv-bl3p",
+      "name": "ラクかるスティック PV-BL3P",
+      "brand": "日立",
+      "searchKeyword": "日立 ラクかるスティック PV-BL3P",
+      "priceTier": "over10k",
+      "rankInTier": 6,
+      "collectionType": "cyclone",
+      "upfrontPrice": 31000,
+      "stickWeightKg": 1.1,
+      "runtimeMinutes": 45,
+      "chargeHours": 2.0,
+      "kwhPerCharge": 0.045,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・水洗い対応）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": true,
+      "bestFor": [
+        "PV-BL1C4と同じ1.1kg超軽量で、最新2026年モデルのラクかるスティックを選びたい人",
+        "緑色LED「ごみくっきりライト」とからまんブラシで日常掃除を快適にしたい人",
+        "紙パック不要で長く使える定番モデルを重視する家庭"
+      ],
+      "cons": [
+        "型落ちPV-BL1C4（約2.6万円）と比べると約5,000円高い",
+        "サイクロン式のため定期的なダストケース掃除が必要",
+        "自動ゴミ収集ドックは非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "片手1.1kg・急速充電2時間・45分運転・緑LEDの完成度が高い2026年最新世代",
+          "付属品やヘッドの取り回しが洗練されており、普段の掃除頻度が上がりやすい"
+        ],
+        "regretPoints": [
+          "基本スペックがPV-BL1C4と近いため、価格差に見合う新機能・カラーか確認が必要",
+          "強い吸引力や大容量ゴミ捨てを求める場合は上位機種の方が満足度が高い"
+        ],
+        "checkBeforeBuy": "PV-BL1C4との価格差（約5,000円）と付属ノズルの違いを比較してから購入しましょう。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com売れ筋6位（2026年発売・標準質量1.1kg・最長45分）"
+    },
+    {
+      "id": "hitachi-pkv-bk50p",
+      "name": "かるパックスティック PKV-BK50P",
+      "brand": "日立",
+      "searchKeyword": "日立 かるパックスティック PKV-BK50P",
+      "priceTier": "over10k",
+      "rankInTier": 7,
+      "collectionType": "paper_pack",
+      "upfrontPrice": 50300,
+      "stickWeightKg": 1.4,
+      "runtimeMinutes": 60,
+      "chargeHours": 2.0,
+      "kwhPerCharge": 0.055,
+      "annualConsumableCost": 1300,
+      "consumableNote": "紙パック代目安（純正GP-S35F等・ごみ捨て約4ヶ月に1回目安）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": true,
+      "bestFor": [
+        "紙パック式・1.4kg・60分運転・3方向緑LED・4方向吸引を全部妥協したくない人",
+        "ごみ捨てを約4ヶ月に1回に減らして掃除後のストレスをゼロにしたい家庭",
+        "壁ぎわや家具下のホコリまでしっかり可視化して吸い取りたい人"
+      ],
+      "cons": [
+        "本体価格5万円台前半と高価で、5年総額でも上位クラスに重い",
+        "純正紙パック代のランニングコストが発生する",
+        "軽さ特化のPKV-BK3P（1.1kg・約3.75万円）より約1.3万円高い"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "「軽い・吸う・紙パックで手入れが楽・3方向緑LED」が高次元でまとまった評価の高いフラッグシップ枠",
+          "ゴミ圧縮機能により紙パック交換頻度が少なく、年3〜4回程度の交換で済みやすい"
+        ],
+        "regretPoints": [
+          "5万円超の価格帯のため、同じ予算で自動ゴミ収集ドック付きモデルとも迷いやすい",
+          "とにかく最軽量（1.1kg）を重視する人にはPKV-BK3Pの方が軽快に感じられる"
+        ],
+        "checkBeforeBuy": "60分運転と3方向LEDが必要か、軽量・割安なPKV-BK3Pで足りるかを見比べてみてください。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com売れ筋7位（標準質量1.4kg・最長60分・紙パック式）"
+    },
+    {
+      "id": "hitachi-pkv-bk3p",
+      "name": "かるパックスティック PKV-BK3P",
+      "brand": "日立",
+      "searchKeyword": "日立 かるパックスティック PKV-BK3P",
+      "priceTier": "over10k",
+      "rankInTier": 8,
+      "collectionType": "paper_pack",
+      "upfrontPrice": 37500,
+      "stickWeightKg": 1.1,
+      "runtimeMinutes": 45,
+      "chargeHours": 2.0,
+      "kwhPerCharge": 0.045,
+      "annualConsumableCost": 1200,
+      "consumableNote": "紙パック代目安（純正GP-S35F等・年3〜4枚交換想定）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": true,
+      "bestFor": [
+        "1.1kgの超軽量ボディと紙パック式の手軽さ（手入れほぼゼロ）を両立したい人",
+        "緑色LEDライトとからまんブラシで毎日のフローリング掃除を快適にしたい人",
+        "PKV-BK50Pより約1.3万円安くかるパックスティックを導入したい家庭"
+      ],
+      "cons": [
+        "年間の紙パック代（約1,200円目安）が継続発生する",
+        "最長運転時間は45分で、広い家では上位BK50P（60分）に劣る",
+        "スタンド式充電台が付属するか販売モデル構成を要確認"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "1.1kgの軽さで紙パック式を実現しており、腕力に自信がない人や階段掃除に非常に好評",
+          "ゴミ捨て時のホコリ舞いがなく、サイクロン式の手入れが面倒な人からの満足度が高い"
+        ],
+        "regretPoints": [
+          "本体価格3.7万円台＋紙パック代のため、コスパ特化の東芝VC-CLP54より長期総額は高め",
+          "充電スタイル（ACアダプター直挿し等）が自分の収納場所に合うか確認が必要"
+        ],
+        "checkBeforeBuy": "「1.1kgの軽さ＋紙パック式」が絶対条件なら本命候補です。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com売れ筋10位（標準質量1.1kg・最長45分・紙パック式）"
+    },
+    {
+      "id": "panasonic-mc-nx600km",
+      "name": "MC-NX600KM-W",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック MC-NX600KM-W",
+      "priceTier": "over10k",
+      "rankInTier": 9,
+      "collectionType": "cyclone",
+      "upfrontPrice": 72000,
+      "stickWeightKg": 1.2,
+      "runtimeMinutes": 30,
+      "chargeHours": 3.5,
+      "kwhPerCharge": 0.055,
+      "annualConsumableCost": 1800,
+      "consumableNote": "自動ゴミ収集ドック用・純正紙パック代目安（年4〜6枚想定）",
+      "hasAutoEmptyDock": true,
+      "hasLedLight": true,
+      "bestFor": [
+        "掃除後にドックへ戻すだけで自動ゴミ収集される2026年最新セパレート型が欲しい人",
+        "スティック側わずか1.2kgの軽さと自動収集の快適さを両立したい共働き世帯",
+        "リビングに出しっぱなしにしても馴染むホワイト系デザインを好む人"
+      ],
+      "cons": [
+        "本体価格7.2万円と今回比較20機種の中で最高額",
+        "スティック単体はサイクロン構造でも、ドック側に紙パック代（年約1,800円目安）がかかる",
+        "ドック設置のためのコンセント確保とスペースが必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "セパレート型（クリーンドック）ならではの圧倒的なゴミ捨て頻度の少なさとスティックの軽さ",
+          "LEDライト・自走式ヘッドなど最新パナソニックの上位機能が凝縮されている"
+        ],
+        "regretPoints": [
+          "最長運転時間が30分のため、広い戸建てではこまめにドックへ戻す運用が必要",
+          "ドックの自動吸引音（数秒間）は夜間や集合住宅でやや気になる場合がある"
+        ],
+        "checkBeforeBuy": "型落ちMC-NX500K（約6.3万円）との機能差・価格差を比較してから決めるのがおすすめです。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com売れ筋11位（2026年発売・自動収集ドック搭載）"
+    },
+    {
+      "id": "hitachi-pv-bh900sl",
+      "name": "パワーブーストサイクロン PV-BH900SL",
+      "brand": "日立",
+      "searchKeyword": "日立 パワーブーストサイクロン PV-BH900SL",
+      "priceTier": "over10k",
+      "rankInTier": 10,
+      "collectionType": "cyclone",
+      "upfrontPrice": 37800,
+      "stickWeightKg": 1.6,
+      "runtimeMinutes": 60,
+      "chargeHours": 2.0,
+      "kwhPerCharge": 0.055,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・水洗い対応）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": true,
+      "bestFor": [
+        "じゅうたんの奥のゴミまでしっかり吸う強力パワーと最長60分運転を求める人",
+        "紙パック代ゼロで、約2時間の急速充電とごみくっきりライトを使いたい家庭",
+        "型落ちで値下がりした上位パワーブーストサイクロンをお得に狙いたい人"
+      ],
+      "cons": [
+        "標準質量1.6kgのため、ラクかる（1.1kg）と比べるとやや手応えがある",
+        "強モード使用時の運転音は大きめになりやすい",
+        "自動ゴミ収集ドックは非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "3万円台後半で上位クラスの吸引力・60分運転・緑色LED・急速2時間充電が手に入る高コスパ上位機",
+          "ダストケースと回転ブラシが水洗いでき、ランニングコストを抑えながら清潔に保ちやすい"
+        ],
+        "regretPoints": [
+          "片手で高い棚や階段を頻繁に掃除する用途には1.1kg級の軽量機の方が快適",
+          "ゴミ捨て時のホコリ舞いが気になる人には紙パック式（PKV系）が向く"
+        ],
+        "checkBeforeBuy": "吸引力重視の1.6kgか、軽さ重視の1.1kg（PV-BL1C4 / BL3P）かを軸に選びましょう。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com売れ筋12位（標準質量1.6kg・最長60分）"
+    },
+    {
+      "id": "panasonic-mc-nx500k",
+      "name": "MC-NX500K-A",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック MC-NX500K-A",
+      "priceTier": "over10k",
+      "rankInTier": 11,
+      "collectionType": "cyclone",
+      "upfrontPrice": 63400,
+      "stickWeightKg": 1.2,
+      "runtimeMinutes": 30,
+      "chargeHours": 3.5,
+      "kwhPerCharge": 0.055,
+      "annualConsumableCost": 1800,
+      "consumableNote": "自動ゴミ収集ドック用・純正紙パック代目安（年4〜6枚想定）",
+      "hasAutoEmptyDock": true,
+      "hasLedLight": true,
+      "bestFor": [
+        "価格.com高評価の自動ゴミ収集クリーンドックを最新機より約8,600円安く導入したい人",
+        "スティック側の軽さ（1.2kg）とゴミ捨ての手軽さを両立したい家庭",
+        "ストーンブルーの落ち着いたデザインを好むユーザー"
+      ],
+      "cons": [
+        "本体価格6万円台前半＋ドック用純正紙パック代がかかる",
+        "運転時間30分は広い家ではやや短めに感じることがある",
+        "自動収集ドックの動作音と設置スペースに配慮が必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "レビュー評価が非常に高く、ゴミ捨て時のホコリ舞いストレスからの解放に絶大な支持",
+          "最新MC-NX600KMより価格が落ち着いており、ドック付きセパレート型の狙い目モデル"
+        ],
+        "regretPoints": [
+          "ドック側で紙パックを消費するため、完全ランニングコストゼロではない",
+          "設置場所の近くにコンセントが必要になる"
+        ],
+        "checkBeforeBuy": "MC-NX600KMとの価格差を確認し、6万円台前半で買えるタイミングなら非常にバランス良好です。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com売れ筋13位（自動収集ドック搭載・最長30分）"
+    },
+    {
+      "id": "shark-lc152jst",
+      "name": "EVOPOWER SYSTEM FIT+ LC152JST",
+      "brand": "Shark",
+      "searchKeyword": "Shark EVOPOWER SYSTEM FIT+ LC152JST",
+      "priceTier": "over10k",
+      "rankInTier": 12,
+      "collectionType": "cyclone",
+      "upfrontPrice": 33100,
+      "stickWeightKg": 1.5,
+      "runtimeMinutes": 41,
+      "chargeHours": 3.5,
+      "kwhPerCharge": 0.045,
+      "annualConsumableCost": 0,
+      "consumableNote": "紙パック不要の自動ゴミ収集ドック（HEPAフィルター等は定期水洗い）",
+      "hasAutoEmptyDock": true,
+      "hasLedLight": true,
+      "bestFor": [
+        "3万円台前半で「自動ゴミ収集ドック付き・紙パック不要」を実現したい人",
+        "ワンタッチでハンディクリーナーに切り替えて机・ソファ・車内も掃除したい人",
+        "パナソニック・日立のドック機（6万円台）は予算オーバーな家庭"
+      ],
+      "cons": [
+        "ドックのダストボックスは紙パック式ではないため、ゴミ捨て時のホコリ対策が必要",
+        "強モードでは電池持ちが短くなりやすい",
+        "フィルターやブラシの定期的な水洗いメンテナンスが必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "自動ゴミ収集ドック付きで3万円台前半かつ紙パック代ゼロという希少な高コスパ機",
+          "グレージュの洗練されたデザインと、サッと取り出せるハンディ変形機構が人気"
+        ],
+        "regretPoints": [
+          "ドックの自動吸引音は大きめなため、深夜・早朝の掃除には注意が必要",
+          "日本メーカーの超軽量1.1kg機と比べると重さ（約1.5kg）を感じる場面がある"
+        ],
+        "checkBeforeBuy": "ドックのゴミ捨てが紙パック不要でOKなら、自動収集機の中で5年TCOが圧倒的に安くなります。"
+      },
+      "specSourceNote": "Shark公式仕様・価格.com売れ筋15位（自動収集ドック・最大41分）"
+    },
+    {
+      "id": "hitachi-pv-bl50p",
+      "name": "パワかるスティック PV-BL50P",
+      "brand": "日立",
+      "searchKeyword": "日立 パワかるスティック PV-BL50P",
+      "priceTier": "over10k",
+      "rankInTier": 13,
+      "collectionType": "cyclone",
+      "upfrontPrice": 40900,
+      "stickWeightKg": 1.4,
+      "runtimeMinutes": 60,
+      "chargeHours": 2.0,
+      "kwhPerCharge": 0.05,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・水洗い対応）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": true,
+      "bestFor": [
+        "「ラクかる(1.1kg)」の軽さと「パワーブースト(1.6kg)」の吸引力のいいとこ取りを狙う人",
+        "紙パック代不要・60分運転・急速充電2時間・スタンド充電台付きのフルバランスを求める家庭",
+        "ベージュ系の落ち着いたカラーを好むユーザー"
+      ],
+      "cons": [
+        "4万円前後のため、PV-BH900SL（約3.8万円）と価格が非常に近い",
+        "サイクロン式のためゴミ捨ての手間はゼロにならない",
+        "自動ゴミ収集ドックは非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "標準質量1.4kgで扱いやすく、緑色LEDライト・60分運転・からまんブラシをバランスよく搭載",
+          "ハンディ切り替えもしやすく、日常のメイン掃除機として完成度が高い"
+        ],
+        "regretPoints": [
+          "型落ちPV-BH900SLの方が実売で安いタイミングがあり、比較しないと損をしやすい",
+          "とにかく紙パックで楽をしたい場合はPKV-BK3Pの方が満足度が高い"
+        ],
+        "checkBeforeBuy": "実売価格でPV-BH900SL（1.6kg）とPV-BL50P（1.4kg）を比較して決めるのがおすすめです。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com売れ筋16位（標準質量1.4kg・最長60分）"
+    },
+    {
+      "id": "hitachi-pv-bg1000r",
+      "name": "らくメンテスティック PV-BG1000R",
+      "brand": "日立",
+      "searchKeyword": "日立 らくメンテスティック PV-BG1000R",
+      "priceTier": "over10k",
+      "rankInTier": 14,
+      "collectionType": "cyclone",
+      "upfrontPrice": 58000,
+      "stickWeightKg": 1.4,
+      "runtimeMinutes": 60,
+      "chargeHours": 2.0,
+      "kwhPerCharge": 0.055,
+      "annualConsumableCost": 1300,
+      "consumableNote": "自動ゴミ収集ドック用・純正紙パック代目安",
+      "hasAutoEmptyDock": true,
+      "hasLedLight": true,
+      "bestFor": [
+        "日立ならではの「60分運転・緑LED・1.4kg」に自動ゴミ収集ドックを組み合わせたい人",
+        "パナソニック製ドック機（30分運転）より長い運転時間を求める戸建て・ファミリー世帯",
+        "フィルター手入れやゴミ捨て頻度を最小限にしたい共働き家庭"
+      ],
+      "cons": [
+        "本体価格5.8万円＋ドック紙パック代で5年TCOは高め",
+        "自動収集ドックの設置スペースとコンセントが必要",
+        "Shark LC152JST（約3.3万円）と比べると初期費用が約2.5万円高い"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "ドック付き国産機でありながら最長60分運転・1.4kgの軽さを実現した2026年注目モデル",
+          "ゴミ収集ドックの利便性と日立の緑LED可視化の組み合わせが実用的"
+        ],
+        "regretPoints": [
+          "ドックの吸引音は避けられないため、夜間利用の多い環境では配慮が必要",
+          "初期投資が大きいため、自動収集の必要性を本当に感じるかが分かれ目"
+        ],
+        "checkBeforeBuy": "運転時間60分と国産ドックの安心感を取るなら、パナソニックNX系と最有力で比較したい1台です。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com売れ筋17位（2026年発売・自動収集ドック・最長60分）"
+    },
+    {
+      "id": "dyson-v12-sv46-abl2",
+      "name": "Dyson V12 Detect Slim Absolute SV46 ABL2",
+      "brand": "ダイソン",
+      "searchKeyword": "Dyson V12 Detect Slim Absolute SV46 ABL2",
+      "priceTier": "over10k",
+      "rankInTier": 15,
+      "collectionType": "cyclone",
+      "upfrontPrice": 54500,
+      "stickWeightKg": 2.2,
+      "runtimeMinutes": 60,
+      "chargeHours": 3.5,
+      "kwhPerCharge": 0.06,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・水洗い対応）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": true,
+      "bestFor": [
+        "フローリング用Fluffy Optic＋カーペット用ヘッドの2ヘッド同梱の完全版が欲しい人",
+        "ボタン式・着脱式バッテリー・最長60分運転で家中あらゆる床材を掃除したい家庭",
+        "V12の付属品・ツールを最初からフル装備で揃えたいユーザー"
+      ],
+      "cons": [
+        "同系Fluffy（SV46 FF2：約4.2万円）より約1.2万円高い",
+        "重量2.2kgで軽さ重視派には負担が大きい",
+        "クリアビン容量は小さめでこまめなゴミ捨てが必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "床材に合わせて2種類のヘッドを使い分けられるため、ラグや絨毯の多い住宅で真価を発揮",
+          "Fluffy Opticの緑色光とボタン式操作で掃除のストレスが少ない"
+        ],
+        "regretPoints": [
+          "フローリング中心の住環境では、約1.2万円安いSV46 FF2で十分だったと後悔しやすい",
+          "使わないアタッチメントが増えると収納場所を取る"
+        ],
+        "checkBeforeBuy": "絨毯・ラグの面積が広いならAbsolute、フローリング中心ならSV46 FF2が合理的です。"
+      },
+      "specSourceNote": "ダイソン公式仕様・価格.com売れ筋18位（質量2.2kg・最長60分・2ヘッド同梱）"
+    },
+    {
+      "id": "iris-scd-220",
+      "name": "SCD-220",
+      "brand": "アイリスオーヤマ",
+      "searchKeyword": "アイリスオーヤマ SCD-220",
+      "priceTier": "under10k",
+      "rankInTier": 1,
+      "collectionType": "cyclone",
+      "upfrontPrice": 8480,
+      "stickWeightKg": 1.4,
+      "runtimeMinutes": 20,
+      "chargeHours": 4.0,
+      "kwhPerCharge": 0.035,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・ダストカップ水洗い可）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": false,
+      "bestFor": [
+        "1万円未満でサイクロン式・軽量1.4kg・USB充電対応の高コスパ機が欲しい人",
+        "一人暮らしのワンルーム〜1Kで初期費用もランニングコストも最安にしたい人",
+        "スティック／ハンディの2WAYで机や車内もサッと掃除したい人"
+      ],
+      "cons": [
+        "連続運転時間が標準約20分（ターボ約10分）と短め",
+        "上位機種のようなLEDゴミライト・自走アシスト・自動ドックは非搭載",
+        "細かなフィルターの定期掃除が必須"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "8,000円台でサイクロン式・1.4kg・紙パック不要を実現し、今回比較20機種の中で5年TCO最安クラス",
+          "シンプル構造で故障や消耗品切れの心配が少なく、一人暮らしや2台目サブ機に最適"
+        ],
+        "regretPoints": [
+          "広い部屋や毛足の長いラグをしっかり掃除するにはパワー・電池持ちともに物足りない",
+          "ヘッドの滑りや静粛性は2〜3万円台の国産機（日立・パナソニック）に及ばない"
+        ],
+        "checkBeforeBuy": "フローリング中心のワンルーム・サブ機用途なら、圧倒的な安さが活きる1台です。"
+      },
+      "specSourceNote": "アイリスオーヤマ公式仕様（1万円未満定番枠・標準約20分・約1.4kg）"
+    },
+    {
+      "id": "makita-cl070ds",
+      "name": "CL070DS",
+      "brand": "マキタ",
+      "searchKeyword": "マキタ CL070DS",
+      "priceTier": "under10k",
+      "rankInTier": 2,
+      "collectionType": "cyclone",
+      "upfrontPrice": 9450,
+      "stickWeightKg": 1.0,
+      "runtimeMinutes": 8,
+      "chargeHours": 0.5,
+      "kwhPerCharge": 0.015,
+      "annualConsumableCost": 0,
+      "consumableNote": "カプセル式（紙パック不要・フィルター水洗い可）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": false,
+      "bestFor": [
+        "1万円未満でマキタ工具譲りの頑丈さ・超軽量・約30分急速充電を使いたい人",
+        "キッチンや玄関まわりを「1日数分だけ」サッと掃除するサブ機用途",
+        "バッテリーや交換フィルターの入手性を重視する人"
+      ],
+      "cons": [
+        "連続使用時間が約8分と非常に短く、部屋全体の掃除には不向き",
+        "回転ブラシがないT型ノズルのみのため、カーペットや髪の毛の掻き出し力は弱い",
+        "カプセル式のフィルターに細かいホコリが詰まりやすい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "1万円未満で買えるマキタの定番エントリー機で、本体約0.81kgの圧倒的な軽さと約30分の急速充電が魅力",
+          "業務現場でも使われるタフな作りで、故障しにくく長く愛用しやすい"
+        ],
+        "regretPoints": [
+          "7.2V・8分運転をメイン掃除機として買うと充電切れが早すぎて後悔しやすい",
+          "静音性やおしゃれなインテリア性、自立スタンド機能は割り切りが必要"
+        ],
+        "checkBeforeBuy": "メイン機ならCL107/日立系、ちょい掛けサブ機なら8分運転・30分充電の本機が最適です。"
+      },
+      "specSourceNote": "マキタ公式仕様（7.2V・本体0.81kg/標準約1.0kg・約8分・充電30分）"
+    },
+    {
+      "id": "twinbird-tc-e263",
+      "name": "TC-E263",
+      "brand": "ツインバード",
+      "searchKeyword": "ツインバード TC-E263",
+      "priceTier": "under10k",
+      "rankInTier": 3,
+      "collectionType": "paper_pack",
+      "upfrontPrice": 9500,
+      "stickWeightKg": 1.4,
+      "runtimeMinutes": 30,
+      "chargeHours": 2.5,
+      "kwhPerCharge": 0.03,
+      "annualConsumableCost": 900,
+      "consumableNote": "純正使い捨てダストパック TC-KP05（24枚入・年6〜10枚想定）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": false,
+      "bestFor": [
+        "1万円未満で「紙パック式・軽量1.4kg・自動モード30分・自走式」を揃えたい人",
+        "ゴミ捨て時のホコリ舞いを避けたい一人暮らし・高齢者家庭",
+        "充電時間約2.5時間の扱いやすさとスリムな収納性を重視する人"
+      ],
+      "cons": [
+        "強モードの連続使用時間は約7分と短め",
+        "純正紙パック代のランニングコスト（年約900円目安）が発生する",
+        "LEDライトや多機能アタッチメントは省かれている"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "1万円未満の紙パック式コードレスとして貴重な自走式ヘッド・1.4kg・充電2.5時間モデル",
+          "ゴミのたまり具合やホコリ舞いを気にせずポンと捨てられる衛生的な構造が高評価"
+        ],
+        "regretPoints": [
+          "ダストパックがやや小さいため、広い家では交換頻度が増えて紙パック代が膨らみやすい",
+          "純正パックの入手性を事前に確認しておくと安心"
+        ],
+        "checkBeforeBuy": "「1万円未満で紙パック式が欲しい」場合の最有力候補です。"
+      },
+      "specSourceNote": "ツインバード公式仕様（1.4kg・自動30分/強7分・充電2.5h・紙パック式）"
+    },
+    {
+      "id": "iris-sbd-75",
+      "name": "SBD-75",
+      "brand": "アイリスオーヤマ",
+      "searchKeyword": "アイリスオーヤマ SBD-75",
+      "priceTier": "under10k",
+      "rankInTier": 4,
+      "collectionType": "paper_pack",
+      "upfrontPrice": 9800,
+      "stickWeightKg": 1.5,
+      "runtimeMinutes": 20,
+      "chargeHours": 3.0,
+      "kwhPerCharge": 0.035,
+      "annualConsumableCost": 700,
+      "consumableNote": "純正使い捨てダストパック（安価な汎用パック・年6〜10枚想定）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": false,
+      "bestFor": [
+        "1万円未満でアイリスオーヤマの紙パック式・ほこり感知センサー付きを導入したい人",
+        "ゴミ捨て時に手を汚さず衛生的に捨てたいワンルーム・セカンド掃除機派",
+        "比較的安価な純正ダストパックで維持費も抑えたい人"
+      ],
+      "cons": [
+        "標準運転時間が約20分（ターボ9分）と短め",
+        "スティック時約1.5kgで超軽量機（1.1kg）ほど軽くはない",
+        "自走パワーの質感は国内大手2〜3万円台に劣る"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "ほこり感知センサーによる自動モード（約30分）と紙パック式の衛生性を1万円未満で実現",
+          "紙パック単価が安めで、5年間の消耗品込み総額も抑えやすい"
+        ],
+        "regretPoints": [
+          "運転時間20分は2LDK以上の広い家全体を一度で掃除するにはやや不足しやすい",
+          "壁に立てかける際の安定性や専用スタンドの有無は事前にチェックしたい"
+        ],
+        "checkBeforeBuy": "ツインバードTC-E263（1.4kg・自動30分）と価格・紙パック単価を比べると選びやすいです。"
+      },
+      "specSourceNote": "アイリスオーヤマ公式仕様（標準20分/自動30分・紙パック式）"
+    },
+    {
+      "id": "yamazen-zsc-c700",
+      "name": "ZSC-C700",
+      "brand": "山善",
+      "searchKeyword": "山善 ZSC-C700",
+      "priceTier": "under10k",
+      "rankInTier": 5,
+      "collectionType": "cyclone",
+      "upfrontPrice": 9980,
+      "stickWeightKg": 1.1,
+      "runtimeMinutes": 30,
+      "chargeHours": 4.0,
+      "kwhPerCharge": 0.035,
+      "annualConsumableCost": 0,
+      "consumableNote": "サイクロン式（紙パック不要・ダストカップ水洗い可）",
+      "hasAutoEmptyDock": false,
+      "hasLedLight": false,
+      "bestFor": [
+        "1万円未満で超軽量スティック（約1.1kg）・標準30分運転のサイクロン機が欲しい人",
+        "紙パック代をかけず、普段のフローリングをサッと掃除したい一人暮らし世帯",
+        "立てかけ収納できるシンプルな2WAYクリーナーを探している人"
+      ],
+      "cons": [
+        "実売時期によっては1万円をわずかに超えることがある",
+        "LEDライトや自走式上位ヘッドは非搭載",
+        "サイクロンフィルターの定期清掃が必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "本体0.65kg級の軽量設計と標準30分運転を1万円未満で両立した高コスパ機",
+          "紙パック不要のため、今回比較の中でも5年総額トップクラスの安さ"
+        ],
+        "regretPoints": [
+          "強モード（約11分）を多用すると運転時間がかなり短くなる",
+          "カーペットの奥のゴミ取りや静粛性では上位機種に譲る"
+        ],
+        "checkBeforeBuy": "セール時に1万円未満で買えれば、軽さと維持費ゼロのバランスが非常に良い1台です。"
+      },
+      "specSourceNote": "山善公式仕様（1万円未満定番枠・標準30分/強11分・本体0.65kg）"
+    }
+  ]
+}
