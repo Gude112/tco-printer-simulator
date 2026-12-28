@@ -12,6 +12,7 @@ import { CategoryGuideSection } from "@/components/CategoryGuideSection";
 import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
+import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VacuumCard } from "@/components/VacuumCard";
@@ -311,6 +312,28 @@ export function VacuumSimulatorApp({
                 )}
               </div>
             </div>
+
+            <ResultExportBar
+              context={{
+                category: "vacuums",
+                categoryLabel: catalog.category,
+                conditionSummary: `${params.years}年間 / 1回${params.minutesPerDay}分×週${params.daysPerWeek}回 / 電気代${params.electricityRate}円/kWh`,
+                years: params.years,
+                pageUrl: sharePageUrl,
+                sourceDate: catalog.lastUpdated,
+                items: ranked.map((r) => ({
+                  brand: r.product.brand,
+                  name: r.product.name,
+                  upfrontCost: r.upfrontCost,
+                  runningCost: r.totalConsumableCost,
+                  runningCostLabel: "消耗品費",
+                  electricityCost: r.totalElectricityCost,
+                  hasElectricity: true,
+                  totalCost: r.totalCost,
+                })),
+              }}
+              onNotify={showToast}
+            />
 
             {ranked.length === 0 ? (
               <div className="rounded-2xl border border-line-subtle bg-surface p-8 text-center shadow-card">

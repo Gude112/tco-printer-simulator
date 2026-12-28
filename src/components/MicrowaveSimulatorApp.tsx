@@ -14,6 +14,7 @@ import { MicrowaveCard } from "@/components/MicrowaveCard";
 import { MicrowaveForm } from "@/components/MicrowaveForm";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
+import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import type { AffiliateConfig } from "@/config/affiliate";
@@ -310,6 +311,28 @@ export function MicrowaveSimulatorApp({
                 )}
               </div>
             </div>
+
+            <ResultExportBar
+              context={{
+                category: "microwaves",
+                categoryLabel: catalog.category,
+                conditionSummary: `${params.years}年間 / 使用頻度係数${params.usageFactor.toFixed(1)}倍 / 電気代${params.electricityRate}円/kWh`,
+                years: params.years,
+                pageUrl: sharePageUrl,
+                sourceDate: catalog.lastUpdated,
+                items: ranked.map((r) => ({
+                  brand: r.product.brand,
+                  name: r.product.name,
+                  upfrontCost: r.upfrontCost,
+                  runningCost: 0,
+                  runningCostLabel: "定期消耗品",
+                  electricityCost: r.totalElectricityCost,
+                  hasElectricity: true,
+                  totalCost: r.totalCost,
+                })),
+              }}
+              onNotify={showToast}
+            />
 
             {ranked.length === 0 ? (
               <div className="rounded-2xl border border-line-subtle bg-surface p-8 text-center shadow-card">

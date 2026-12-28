@@ -75,3 +75,16 @@ export function trackAffiliateClick(params: AffiliateClickEventParams): void {
 export function trackShareXClick(category: AnalyticsCategory): void {
   sendGtagEvent("share_x_click", { category });
 }
+
+export type CopyExportFormat = "markdown" | "citation";
+
+export function trackCopyExport(
+  category: AnalyticsCategory,
+  format: CopyExportFormat
+): void {
+  sendGtagEvent("copy_export", { category, format });
+}
+
+export function trackDownloadResultCard(category: AnalyticsCategory): void {
+  sendGtagEvent("download_result_card", { category });
+}

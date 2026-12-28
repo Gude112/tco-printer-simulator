@@ -8,6 +8,7 @@ import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { ProductCard } from "@/components/ProductCard";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
+import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { SimulationForm } from "@/components/SimulationForm";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -294,6 +295,28 @@ export function TcoSimulatorApp({
               )}
             </div>
           </div>
+
+          <ResultExportBar
+            context={{
+              category: "printers",
+              categoryLabel: catalog.category,
+              conditionSummary: `${params.years}年間 / モノクロ月${params.monthlyMonoPages}枚・カラー月${params.monthlyColorPages}枚 / 電気代${params.electricityRate}円/kWh`,
+              years: params.years,
+              pageUrl: sharePageUrl,
+              sourceDate: catalog.lastUpdated,
+              items: ranked.map((r) => ({
+                brand: r.product.brand,
+                name: r.product.name,
+                upfrontCost: r.upfrontCost,
+                runningCost: r.totalInkCost,
+                runningCostLabel: "インク代",
+                electricityCost: r.totalElectricityCost,
+                hasElectricity: true,
+                totalCost: r.totalCost,
+              })),
+            }}
+            onNotify={showToast}
+          />
 
           {ranked.length === 0 ? (
             <div className="rounded-2xl border border-line-subtle bg-surface p-8 text-center shadow-card">
