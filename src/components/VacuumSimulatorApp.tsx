@@ -10,6 +10,8 @@ import {
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
 import { Header } from "@/components/Header";
+import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import { VacuumCard } from "@/components/VacuumCard";
@@ -359,6 +361,12 @@ export function VacuumSimulatorApp({
 
         {/* 選び方・ランニングコストガイド */}
         <CategoryGuideSection category="vacuums" />
+
+        {/* 関連する条件別比較記事（内部リンク） */}
+        <RelatedCompareLinks category="vacuums" />
+
+        {/* 計算根拠・データ前提・評価の中立性ポリシー */}
+        <MethodologyPolicySection category="vacuums" />
 
         {/* 運営者情報・お問い合わせ・プライバシーポリシー・免責事項・PR表記 */}
         <SiteFooter

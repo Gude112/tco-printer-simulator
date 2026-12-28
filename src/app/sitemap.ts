@@ -5,6 +5,7 @@ import microwaveCatalogJson from "@/data/microwaves.json";
 import printerCatalogJson from "@/data/printers.json";
 import vacuumCatalogJson from "@/data/vacuums.json";
 import { getRuntimeSiteUrl } from "@/config/runtime";
+import { getCompareCatalogLastUpdated, getComparePages } from "@/lib/compare";
 import type { EarbudsCatalog } from "@/types/earbuds";
 import type { HumidifierCatalog } from "@/types/humidifier";
 import type { MicrowaveCatalog } from "@/types/microwave";
@@ -66,11 +67,31 @@ function parseLastModified(value: string): Date {
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const siteUrl = getRuntimeSiteUrl().replace(/\/+$/, "");
+  const compareLastUpdated = parseLastModified(getCompareCatalogLastUpdated());
 
-  return SITEMAP_CATEGORIES.map((entry) => ({
-    url: `${siteUrl}${entry.path}`,
-    lastModified: parseLastModified(entry.lastUpdated),
-    changeFrequency: entry.changeFrequency,
-    priority: entry.priority,
-  }));
+  const categoryEntries: MetadataRoute.Sitemap = SITEMAP_CATEGORIES.map(
+    (entry) => ({
+      url: `${siteUrl}${entry.path}`,
+      lastModified: parseLastModified(entry.lastUpdated),
+      changeFrequency: entry.changeFrequency,
+      priority: entry.priority,
+    })
+  );
+
+  const compareEntries: MetadataRoute.Sitemap = [
+    {
+      url: `${siteUrl}/compare`,
+      lastModified: compareLastUpdated,
+      changeFrequency: "monthly",
+      priority: 0.85,
+    },
+    ...getComparePages().map((page) => ({
+      url: `${siteUrl}/compare/${page.slug}`,
+      lastModified: compareLastUpdated,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
+  ];
+
+  return [...categoryEntries, ...compareEntries];
 }

@@ -12,6 +12,8 @@ import { CategoryGuideSection } from "@/components/CategoryGuideSection";
 import { EarbudsCard } from "@/components/EarbudsCard";
 import { EarbudsForm } from "@/components/EarbudsForm";
 import { Header } from "@/components/Header";
+import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import type { AffiliateConfig } from "@/config/affiliate";
@@ -353,6 +355,12 @@ export function EarbudsSimulatorApp({
 
         {/* 選び方・買い替え周期ガイド */}
         <CategoryGuideSection category="earbuds" />
+
+        {/* 関連する条件別比較記事（内部リンク） */}
+        <RelatedCompareLinks category="earbuds" />
+
+        {/* 計算根拠・データ前提・評価の中立性ポリシー */}
+        <MethodologyPolicySection category="earbuds" />
 
         {/* 運営者情報・お問い合わせ・プライバシーポリシー・免責事項・PR表記 */}
         <SiteFooter

@@ -12,6 +12,8 @@ import { CategoryGuideSection } from "@/components/CategoryGuideSection";
 import { Header } from "@/components/Header";
 import { MicrowaveCard } from "@/components/MicrowaveCard";
 import { MicrowaveForm } from "@/components/MicrowaveForm";
+import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { SiteFooter } from "@/components/SiteFooter";
 import type { AffiliateConfig } from "@/config/affiliate";
@@ -357,6 +359,12 @@ export function MicrowaveSimulatorApp({
 
         {/* 選び方・比較ポイントガイド */}
         <CategoryGuideSection category="microwaves" />
+
+        {/* 関連する条件別比較記事（内部リンク） */}
+        <RelatedCompareLinks category="microwaves" />
+
+        {/* 計算根拠・データ前提・評価の中立性ポリシー */}
+        <MethodologyPolicySection category="microwaves" />
 
         {/* 運営者情報・お問い合わせ・プライバシーポリシー・免責事項・PR表記 */}
         <SiteFooter
