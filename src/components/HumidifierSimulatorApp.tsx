@@ -245,7 +245,7 @@ export function HumidifierSimulatorApp({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-12">
+    <div className="min-h-screen pb-12">
       <Header
         categoryName={catalog.category}
         lastUpdated={catalog.lastUpdated}
@@ -278,26 +278,26 @@ export function HumidifierSimulatorApp({
           <section aria-label="加湿器実質総額ランキング結果" className="space-y-3.5">
           <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
             <div>
-              <h2 className="text-base font-bold text-slate-900 sm:text-lg">
+              <h2 className="text-base font-bold text-ink-primary sm:text-lg">
                 実質総額が安い順ランキング（{ranked.length}機種）
               </h2>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-ink-muted">
                 本体価格・{params.years}年分の消耗品費・電気代（
                 {HUMIDIFIER_RUN_MODE_LABELS[params.runMode]}）を合算して自動並べ替え
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2.5">
-              <div className="flex items-center gap-3 text-[11px] text-slate-600">
+              <div className="flex items-center gap-3 text-[11px] text-ink-secondary">
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-blue-600" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-cost-upfront" />
                   本体
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-amber-500" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-cost-ink" />
                   消耗品費
                 </span>
                 <span className="inline-flex items-center gap-1">
-                  <span className="h-2.5 w-2.5 rounded-sm bg-emerald-500" />
+                  <span className="h-2.5 w-2.5 rounded-sm bg-cost-electricity" />
                   電気代
                 </span>
               </div>
@@ -307,9 +307,9 @@ export function HumidifierSimulatorApp({
                   href={xShareUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-slate-900 px-3 py-1.5 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-line-strong bg-surface-elevated px-3 py-1.5 text-xs font-bold text-ink-primary shadow-sm transition hover:bg-surface-hover"
                 >
-                  <Share2 className="h-3.5 w-3.5 shrink-0" />
+                  <Share2 className="h-3.5 w-3.5 shrink-0 text-accent-text" />
                   <span>試算結果をXでシェア</span>
                 </a>
               )}
@@ -317,17 +317,17 @@ export function HumidifierSimulatorApp({
           </div>
 
           {ranked.length === 0 ? (
-            <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center">
-              <p className="text-sm font-bold text-slate-800">
+            <div className="rounded-2xl border border-line-subtle bg-surface p-8 text-center shadow-card">
+              <p className="text-sm font-bold text-ink-primary">
                 現在の絞り込み条件に一致する機種がありません
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-ink-muted">
                 条件を緩めるか、絞り込みを解除してください。
               </p>
               <button
                 type="button"
                 onClick={() => setFilters(DEFAULT_HUMIDIFIER_FILTERS)}
-                className="mt-4 rounded-lg bg-blue-600 px-4 py-2 text-xs font-bold text-white hover:bg-blue-700"
+                className="mt-4 rounded-lg bg-accent px-4 py-2 text-xs font-bold text-white transition hover:bg-accent-hover"
               >
                 絞り込みをすべて解除
               </button>
@@ -391,7 +391,7 @@ export function HumidifierSimulatorApp({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-4 py-2 text-xs font-semibold text-white shadow-lg"
+          className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border border-line-strong bg-surface-elevated px-4 py-2 text-xs font-semibold text-ink-primary shadow-xl"
         >
           {toastMessage}
         </div>

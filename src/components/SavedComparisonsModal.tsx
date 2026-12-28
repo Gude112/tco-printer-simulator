@@ -33,22 +33,22 @@ export function SavedComparisonsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-0 sm:items-center sm:p-4"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-canvas/80 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="saved-modal-title"
     >
-      <div className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-xl sm:rounded-2xl">
+      <div className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-t-2xl border border-line-subtle bg-surface shadow-2xl sm:rounded-2xl">
         {/* モーダルヘッダー */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 sm:px-5">
+        <div className="flex items-center justify-between border-b border-line-subtle px-4 py-3 sm:px-5">
           <div>
             <h2
               id="saved-modal-title"
-              className="text-base font-bold text-slate-900 sm:text-lg"
+              className="text-base font-bold text-ink-primary sm:text-lg"
             >
               保存した試算・比較一覧（{items.length}件）
             </h2>
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-ink-muted">
               {storageMode === "firebase" && userEmail
                 ? `クラウド保存中（${userEmail}）`
                 : "このブラウザ内に保存中（ログイン不要）"}
@@ -58,7 +58,7 @@ export function SavedComparisonsModal({
             type="button"
             onClick={onClose}
             aria-label="比較一覧を閉じる"
-            className="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+            className="rounded-lg p-1.5 text-ink-muted transition hover:bg-surface-elevated hover:text-ink-primary"
           >
             <X className="h-5 w-5" />
           </button>
@@ -67,11 +67,11 @@ export function SavedComparisonsModal({
         {/* コンテンツ */}
         <div className="flex-1 overflow-y-auto p-3.5 sm:p-5">
           {items.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50 px-4 py-10 text-center">
-              <p className="text-sm font-semibold text-slate-700">
+            <div className="rounded-xl border border-dashed border-line-strong bg-surface-inset px-4 py-10 text-center">
+              <p className="text-sm font-semibold text-ink-secondary">
                 まだ保存された候補がありません
               </p>
-              <p className="mt-1 text-xs text-slate-500">
+              <p className="mt-1 text-xs text-ink-muted">
                 気になる機種の「お気に入り比較に保存」を押すと、ここに横並びで比較できます。
               </p>
             </div>
@@ -89,16 +89,16 @@ export function SavedComparisonsModal({
                       key={item.id}
                       className={`w-64 shrink-0 rounded-xl border p-3 sm:w-auto ${
                         isLowest
-                          ? "border-blue-500 bg-blue-50/30"
-                          : "border-slate-200 bg-white"
+                          ? "border-accent-border bg-accent-soft/40"
+                          : "border-line-subtle bg-surface-elevated"
                       }`}
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <span className="text-[11px] font-semibold text-slate-500">
+                          <span className="text-[11px] font-semibold text-ink-muted">
                             {item.brand}
                           </span>
-                          <h3 className="truncate text-sm font-bold text-slate-900">
+                          <h3 className="truncate text-sm font-bold text-ink-primary">
                             {item.productName}
                           </h3>
                         </div>
@@ -106,20 +106,20 @@ export function SavedComparisonsModal({
                           type="button"
                           onClick={() => onDelete(item.id)}
                           aria-label={`${item.productName}を削除`}
-                          className="rounded-md p-1 text-slate-400 transition hover:bg-rose-50 hover:text-rose-600"
+                          className="rounded-md p-1 text-ink-muted transition hover:bg-tone-neg-bg hover:text-tone-neg-text"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
                       </div>
 
                       {isLowest && (
-                        <span className="mt-1 inline-block rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                        <span className="mt-1 inline-block rounded-full bg-rank-gold px-2 py-0.5 text-[10px] font-bold text-rank-gold-ink">
                           保存候補の中で最安
                         </span>
                       )}
 
                       {/* 試算条件 */}
-                      <div className="mt-2 rounded-lg bg-slate-50 px-2.5 py-1.5 text-[11px] text-slate-600 tabular-nums">
+                      <div className="mt-2 rounded-lg border border-line-divider bg-surface-inset px-2.5 py-1.5 text-[11px] text-ink-muted tabular-nums">
                         {item.paramsSummary ? (
                           <p>{item.paramsSummary}</p>
                         ) : item.params ? (
@@ -140,30 +140,30 @@ export function SavedComparisonsModal({
                       </div>
 
                       {/* 金額比較 */}
-                      <div className="mt-2.5 border-t border-slate-100 pt-2">
-                        <p className="text-[11px] text-slate-500">実質総額</p>
-                        <p className="text-xl font-extrabold text-slate-900 tabular-nums">
+                      <div className="mt-2.5 border-t border-line-divider pt-2">
+                        <p className="text-[11px] text-ink-muted">実質総額</p>
+                        <p className="text-xl font-extrabold text-ink-primary tabular-nums">
                           {formatYen(item.totalCost)}
                         </p>
-                        <p className="text-[11px] font-medium text-slate-600 tabular-nums">
+                        <p className="text-[11px] font-medium text-ink-muted tabular-nums">
                           月あたり {formatYen(item.monthlyAverageCost)}
                         </p>
-                        <dl className="mt-2 space-y-0.5 text-[11px] text-slate-600 tabular-nums">
+                        <dl className="mt-2 space-y-0.5 text-[11px] text-ink-muted tabular-nums">
                           <div className="flex justify-between">
                             <dt>本体参考価格</dt>
-                            <dd className="font-semibold text-slate-800">
+                            <dd className="font-semibold text-ink-primary">
                               {formatYen(item.upfrontCost)}
                             </dd>
                           </div>
                           <div className="flex justify-between">
                             <dt>{item.consumableLabel || "インク代合計"}</dt>
-                            <dd className="font-semibold text-slate-800">
+                            <dd className="font-semibold text-ink-primary">
                               {formatYen(item.totalInkCost)}
                             </dd>
                           </div>
                           <div className="flex justify-between">
                             <dt>電気代合計</dt>
-                            <dd className="font-semibold text-slate-800">
+                            <dd className="font-semibold text-ink-primary">
                               {formatYen(item.totalElectricityCost)}
                             </dd>
                           </div>
@@ -171,7 +171,7 @@ export function SavedComparisonsModal({
                       </div>
 
                       {/* 条件を再現 & PRリンク */}
-                      <div className="mt-3 space-y-1.5 border-t border-slate-100 pt-2.5">
+                      <div className="mt-3 space-y-1.5 border-t border-line-divider pt-2.5">
                         {(canReapplyPrinter || canReapplyHumidifier) && (
                           <button
                             type="button"
@@ -186,7 +186,7 @@ export function SavedComparisonsModal({
                               }
                               onClose();
                             }}
-                            className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-50"
+                            className="inline-flex w-full items-center justify-center gap-1 rounded-lg border border-line-strong bg-surface px-2.5 py-1.5 text-[11px] font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
                           >
                             <RotateCcw className="h-3 w-3" />
                             この条件で再試算する
@@ -204,7 +204,7 @@ export function SavedComparisonsModal({
                             href={item.affiliateLinks.amazon}
                             target="_blank"
                             rel="noopener noreferrer sponsored"
-                            className="inline-flex items-center justify-center gap-0.5 rounded-lg bg-slate-900 px-1.5 py-1.5 text-[10px] font-bold text-white hover:bg-slate-800"
+                            className="inline-flex items-center justify-center gap-0.5 rounded-lg border border-line-strong bg-cta-amazon px-1.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-cta-amazon-hover"
                           >
                             <span>Amazon</span>
                             <ExternalLink className="h-2.5 w-2.5 shrink-0" />
@@ -213,7 +213,7 @@ export function SavedComparisonsModal({
                             href={item.affiliateLinks.rakuten}
                             target="_blank"
                             rel="noopener noreferrer sponsored"
-                            className="inline-flex items-center justify-center gap-0.5 rounded-lg bg-rose-600 px-1.5 py-1.5 text-[10px] font-bold text-white hover:bg-rose-700"
+                            className="inline-flex items-center justify-center gap-0.5 rounded-lg border border-cta-rakuten-hover/60 bg-cta-rakuten px-1.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-cta-rakuten-hover"
                           >
                             <span>楽天</span>
                             <ExternalLink className="h-2.5 w-2.5 shrink-0" />
@@ -223,14 +223,14 @@ export function SavedComparisonsModal({
                               href={item.affiliateLinks.yahoo}
                               target="_blank"
                               rel="noopener noreferrer sponsored"
-                              className="inline-flex items-center justify-center gap-0.5 rounded-lg bg-sky-600 px-1.5 py-1.5 text-[10px] font-bold text-white hover:bg-sky-700"
+                              className="inline-flex items-center justify-center gap-0.5 rounded-lg border border-cta-yahoo-hover/60 bg-cta-yahoo px-1.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-cta-yahoo-hover"
                             >
                               <span>Yahoo!</span>
                               <ExternalLink className="h-2.5 w-2.5 shrink-0" />
                             </a>
                           )}
                         </div>
-                        <p className="text-center text-[10px] text-slate-400">
+                        <p className="text-center text-[10px] text-ink-faint">
                           ※各リンクはPRを含みます
                         </p>
                       </div>
@@ -243,7 +243,7 @@ export function SavedComparisonsModal({
         </div>
 
         {/* フッター注記 */}
-        <div className="border-t border-slate-200 bg-slate-50 px-4 py-2.5 text-[11px] text-slate-500">
+        <div className="border-t border-line-subtle bg-surface-inset px-4 py-2.5 text-[11px] text-ink-muted">
           ※比較金額は保存時の条件に基づく参考値です。商品リンクにはアフィリエイトリンク（PR）が含まれます。
         </div>
       </div>

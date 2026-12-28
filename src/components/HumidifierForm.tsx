@@ -78,12 +78,12 @@ export function HumidifierForm({
   return (
     <section
       aria-label="加湿器の試算条件入力"
-      className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm sm:p-5"
+      className="rounded-2xl border border-line-subtle bg-surface p-3.5 shadow-card sm:p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <SlidersHorizontal className="h-4 w-4 shrink-0 text-blue-600" />
-          <h2 className="text-sm font-bold text-slate-900 sm:text-base">
+          <SlidersHorizontal className="h-4 w-4 shrink-0 text-accent-text" />
+          <h2 className="text-sm font-bold text-ink-primary sm:text-base">
             {isLoggedIn
               ? "あなたの使い方で試算（ログイン中）"
               : "あなたの使い方で試算（ログイン不要）"}
@@ -92,7 +92,7 @@ export function HumidifierForm({
         <button
           type="button"
           onClick={handleReset}
-          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
+          className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-ink-muted transition hover:bg-surface-elevated hover:text-ink-primary"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           初期値に戻す
@@ -101,7 +101,7 @@ export function HumidifierForm({
 
       {/* 部屋サイズ連動プリセット（常時表示） */}
       <div className="mt-3">
-        <p className="mb-1.5 text-[11px] font-medium text-slate-500">
+        <p className="mb-1.5 text-[11px] font-medium text-ink-muted">
           部屋の広さ・稼働時間の目安プリセット
         </p>
         <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
@@ -128,8 +128,8 @@ export function HumidifierForm({
                 }}
                 className={`rounded-lg border px-1.5 py-2 text-center transition ${
                   isSelected
-                    ? "border-blue-600 bg-blue-50 text-blue-800"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "border-accent-border bg-accent-soft text-accent-text shadow-sm"
+                    : "border-line-subtle bg-surface-elevated text-ink-secondary hover:border-line-strong hover:bg-surface-hover hover:text-ink-primary"
                 }`}
               >
                 <div className="text-xs font-bold leading-tight">
@@ -138,7 +138,7 @@ export function HumidifierForm({
                 <div className="mt-0.5 text-[10px] leading-tight opacity-85">
                   {preset.desc}
                 </div>
-                <div className="text-[10px] font-semibold leading-tight text-blue-700/90">
+                <div className="text-[10px] font-semibold leading-tight text-accent-text">
                   {preset.roomLabel}
                 </div>
               </button>
@@ -149,7 +149,7 @@ export function HumidifierForm({
 
       {/* 運転モード切替（常時表示） */}
       <div className="mt-3">
-        <p className="mb-1.5 text-[11px] font-medium text-slate-500">
+        <p className="mb-1.5 text-[11px] font-medium text-ink-muted">
           運転モードの前提（ハイブリッド式の電気代に大きく影響）
         </p>
         <div className="grid grid-cols-2 gap-1.5 sm:gap-2">
@@ -163,8 +163,8 @@ export function HumidifierForm({
                 onClick={() => onParamsChange({ ...params, runMode: mode })}
                 className={`rounded-lg border px-2.5 py-1.5 text-xs font-bold transition ${
                   isSelected
-                    ? "border-blue-600 bg-blue-50 text-blue-800"
-                    : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    ? "border-accent-border bg-accent-soft text-accent-text shadow-sm"
+                    : "border-line-subtle bg-surface-elevated text-ink-secondary hover:border-line-strong hover:bg-surface-hover hover:text-ink-primary"
                 }`}
               >
                 {HUMIDIFIER_RUN_MODE_LABELS[mode]}
@@ -177,10 +177,10 @@ export function HumidifierForm({
       {/* 主要絞り込みチップ（常時表示・ワンタップ操作） */}
       <div className="mt-3">
         <div className="mb-1.5 flex items-center justify-between text-[11px]">
-          <span className="font-medium text-slate-500">
+          <span className="font-medium text-ink-muted">
             方式・畳数で絞り込み
           </span>
-          <span className="font-semibold text-slate-600 tabular-nums">
+          <span className="font-semibold text-ink-secondary tabular-nums">
             {matchedCount} / {totalCount} 機種
           </span>
         </div>
@@ -235,18 +235,18 @@ export function HumidifierForm({
       </div>
 
       {/* スマホ用：詳細スライダー開閉ボタン（PC lg以上では常時展開） */}
-      <div className="mt-3 border-t border-slate-100 pt-2.5 lg:hidden">
+      <div className="mt-3 border-t border-line-divider pt-2.5 lg:hidden">
         <button
           type="button"
           onClick={() => setShowDetails((v) => !v)}
           aria-expanded={showDetails}
-          className="flex w-full items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+          className="flex w-full items-center justify-between rounded-lg border border-line-strong bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink-primary transition hover:bg-surface-hover"
         >
           <span>詳細条件をカスタマイズ（年数・電気代・稼働時間）</span>
           {showDetails ? (
-            <ChevronUp className="h-4 w-4 shrink-0 text-slate-500" />
+            <ChevronUp className="h-4 w-4 shrink-0 text-ink-muted" />
           ) : (
-            <ChevronDown className="h-4 w-4 shrink-0 text-slate-500" />
+            <ChevronDown className="h-4 w-4 shrink-0 text-ink-muted" />
           )}
         </button>
       </div>
@@ -264,11 +264,11 @@ export function HumidifierForm({
           <div className="flex items-center justify-between text-xs sm:text-sm">
             <label
               htmlFor="humidifier-years-slider"
-              className="font-semibold text-slate-700"
+              className="font-semibold text-ink-secondary"
             >
               使用予定年数
             </label>
-            <span className="font-bold text-blue-700 tabular-nums">
+            <span className="font-bold text-accent-text tabular-nums">
               {params.years}年間
             </span>
           </div>
@@ -284,7 +284,7 @@ export function HumidifierForm({
             }
             className="tco-slider mt-2"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-slate-400 tabular-nums">
+          <div className="mt-1 flex justify-between text-[10px] text-ink-faint tabular-nums">
             <span>1年</span>
             <span>2年</span>
             <span>3年</span>
@@ -298,12 +298,12 @@ export function HumidifierForm({
           <div className="flex items-center justify-between text-xs sm:text-sm">
             <label
               htmlFor="humidifier-electricity-rate"
-              className="inline-flex items-center gap-1 font-semibold text-slate-700"
+              className="inline-flex items-center gap-1 font-semibold text-ink-secondary"
             >
-              <Zap className="h-3.5 w-3.5 text-emerald-600" />
+              <Zap className="h-3.5 w-3.5 text-cost-electricity" />
               電気代単価
             </label>
-            <span className="text-[11px] text-slate-500">目安: 31円/kWh</span>
+            <span className="text-[11px] text-ink-muted">目安: 31円/kWh</span>
           </div>
           <div className="mt-2 flex items-center gap-2">
             <input
@@ -319,9 +319,9 @@ export function HumidifierForm({
                   electricityRate: Math.max(0, Number(e.target.value) || 0),
                 })
               }
-              className="w-24 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100"
+              className="w-24 rounded-lg border border-line-strong bg-surface-inset px-3 py-1.5 text-sm font-semibold text-ink-primary tabular-nums focus:border-accent-border focus:outline-none focus:ring-2 focus:ring-accent-border/30"
             />
-            <span className="text-xs font-medium text-slate-600">円 / kWh</span>
+            <span className="text-xs font-medium text-ink-muted">円 / kWh</span>
           </div>
         </div>
 
@@ -330,7 +330,7 @@ export function HumidifierForm({
           <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
             <label
               htmlFor="humidifier-hours-slider"
-              className="font-semibold text-slate-700"
+              className="font-semibold text-ink-secondary"
             >
               1日の稼働時間
             </label>
@@ -351,9 +351,9 @@ export function HumidifierForm({
                     ),
                   })
                 }
-                className="w-16 rounded border border-slate-300 px-1.5 py-0.5 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none"
+                className="w-16 rounded border border-line-strong bg-surface-inset px-1.5 py-0.5 text-right text-xs font-bold text-ink-primary tabular-nums focus:border-accent-border focus:outline-none"
               />
-              <span className="text-xs text-slate-600">時間/日</span>
+              <span className="text-xs text-ink-muted">時間/日</span>
             </div>
           </div>
           <input
@@ -368,7 +368,7 @@ export function HumidifierForm({
             }
             className="tco-slider mt-2"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-slate-400 tabular-nums">
+          <div className="mt-1 flex justify-between text-[10px] text-ink-faint tabular-nums">
             <span>1時間</span>
             <span>8時間</span>
             <span>16時間</span>
@@ -381,7 +381,7 @@ export function HumidifierForm({
           <div className="flex items-center justify-between gap-2 text-xs sm:text-sm">
             <label
               htmlFor="humidifier-months-slider"
-              className="font-semibold text-slate-700"
+              className="font-semibold text-ink-secondary"
             >
               年間の加湿シーズン
             </label>
@@ -402,9 +402,9 @@ export function HumidifierForm({
                     ),
                   })
                 }
-                className="w-16 rounded border border-slate-300 px-1.5 py-0.5 text-right text-xs font-bold text-slate-900 tabular-nums focus:border-blue-500 focus:outline-none"
+                className="w-16 rounded border border-line-strong bg-surface-inset px-1.5 py-0.5 text-right text-xs font-bold text-ink-primary tabular-nums focus:border-accent-border focus:outline-none"
               />
-              <span className="text-xs text-slate-600">ヶ月/年</span>
+              <span className="text-xs text-ink-muted">ヶ月/年</span>
             </div>
           </div>
           <input
@@ -422,7 +422,7 @@ export function HumidifierForm({
             }
             className="tco-slider mt-2"
           />
-          <div className="mt-1 flex justify-between text-[10px] text-slate-400 tabular-nums">
+          <div className="mt-1 flex justify-between text-[10px] text-ink-faint tabular-nums">
             <span>1ヶ月</span>
             <span>5ヶ月（冬）</span>
             <span>12ヶ月</span>
@@ -431,10 +431,10 @@ export function HumidifierForm({
       </div>
 
       {/* 稼働時間サマリー ＋ 追加絞り込み開閉 */}
-      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-        <p className="text-xs text-slate-600 tabular-nums">
+      <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-line-divider pt-3">
+        <p className="text-xs text-ink-muted tabular-nums">
           年間{" "}
-          <span className="font-bold text-slate-900">
+          <span className="font-bold text-ink-primary">
             {annualHours.toLocaleString("ja-JP")}時間稼働
           </span>
           （{params.years}年間で{" "}
@@ -445,12 +445,12 @@ export function HumidifierForm({
           type="button"
           onClick={() => setShowMoreFilters((v) => !v)}
           aria-expanded={showMoreFilters}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-line-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
         >
-          <Filter className="h-3.5 w-3.5 text-slate-500" />
+          <Filter className="h-3.5 w-3.5 text-ink-muted" />
           <span>お手入れ・予算で絞る</span>
           {extraFilterCount > 0 && (
-            <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+            <span className="rounded-full bg-accent px-1.5 py-0.5 text-[10px] font-bold text-white">
               {extraFilterCount}
             </span>
           )}
@@ -459,9 +459,9 @@ export function HumidifierForm({
 
       {/* 詳細絞り込みパネル */}
       {showMoreFilters && (
-        <div className="mt-3 space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+        <div className="mt-3 space-y-3 rounded-xl border border-line-subtle bg-surface-inset p-3">
           <div>
-            <p className="mb-1.5 text-[11px] font-semibold text-slate-600">
+            <p className="mb-1.5 text-[11px] font-semibold text-ink-muted">
               お手入れ・給水トグル
             </p>
             <div className="flex flex-wrap gap-2">
@@ -492,7 +492,7 @@ export function HumidifierForm({
             <div>
               <label
                 htmlFor="humidifier-type-filter"
-                className="mb-1 block text-[11px] font-semibold text-slate-600"
+                className="mb-1 block text-[11px] font-semibold text-ink-muted"
               >
                 加湿方式
               </label>
@@ -505,7 +505,7 @@ export function HumidifierForm({
                     humidifierType: e.target.value as "all" | HumidifierType,
                   })
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium text-ink-primary focus:border-accent-border focus:outline-none"
               >
                 <option value="all">すべて</option>
                 {(Object.keys(HUMIDIFIER_TYPE_LABELS) as HumidifierType[]).map(
@@ -521,7 +521,7 @@ export function HumidifierForm({
             <div>
               <label
                 htmlFor="humidifier-room-filter"
-                className="mb-1 block text-[11px] font-semibold text-slate-600"
+                className="mb-1 block text-[11px] font-semibold text-ink-muted"
               >
                 適用畳数（プレハブ洋室）
               </label>
@@ -535,7 +535,7 @@ export function HumidifierForm({
                       e.target.value === "" ? null : Number(e.target.value),
                   })
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium text-ink-primary focus:border-accent-border focus:outline-none"
               >
                 <option value="">指定なし（すべて）</option>
                 <option value="10">10畳以上（寝室・個室）</option>
@@ -548,7 +548,7 @@ export function HumidifierForm({
             <div>
               <label
                 htmlFor="humidifier-budget-filter"
-                className="mb-1 block text-[11px] font-semibold text-slate-600"
+                className="mb-1 block text-[11px] font-semibold text-ink-muted"
               >
                 本体価格の上限
               </label>
@@ -562,7 +562,7 @@ export function HumidifierForm({
                       e.target.value === "" ? null : Number(e.target.value),
                   })
                 }
-                className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:border-blue-500 focus:outline-none"
+                className="w-full rounded-lg border border-line-strong bg-surface-elevated px-2.5 py-1.5 text-xs font-medium text-ink-primary focus:border-accent-border focus:outline-none"
               >
                 <option value="">上限なし</option>
                 <option value="10000">10,000円以下</option>
@@ -573,7 +573,7 @@ export function HumidifierForm({
             </div>
           </div>
 
-          <div className="flex items-center justify-between text-[11px] text-slate-500">
+          <div className="flex items-center justify-between text-[11px] text-ink-muted">
             <span>
               該当機種: {matchedCount} / {totalCount} 機種
             </span>
@@ -581,7 +581,7 @@ export function HumidifierForm({
               <button
                 type="button"
                 onClick={() => onFiltersChange(DEFAULT_HUMIDIFIER_FILTERS)}
-                className="font-semibold text-blue-600 hover:underline"
+                className="font-semibold text-accent-text hover:underline"
               >
                 絞り込みを解除
               </button>
@@ -609,8 +609,8 @@ function QuickChip({
       aria-pressed={active}
       className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
         active
-          ? "border-blue-600 bg-blue-600 text-white shadow-sm"
-          : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+          ? "border-accent-border bg-accent text-white shadow-sm"
+          : "border-line-subtle bg-surface-elevated text-ink-secondary hover:border-line-strong hover:bg-surface-hover hover:text-ink-primary"
       }`}
     >
       {label}
@@ -634,8 +634,8 @@ function ToggleChip({
       aria-pressed={active}
       className={`rounded-full border px-3 py-1 text-xs font-semibold transition ${
         active
-          ? "border-blue-600 bg-blue-600 text-white"
-          : "border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+          ? "border-accent-border bg-accent text-white"
+          : "border-line-subtle bg-surface-elevated text-ink-secondary hover:border-line-strong hover:bg-surface-hover hover:text-ink-primary"
       }`}
     >
       {active ? "✓ " : "+ "}

@@ -1,5 +1,7 @@
 import type { Config } from "tailwindcss";
 
+const withOpacity = (variable: string) => `rgb(var(${variable}) / <alpha-value>)`;
+
 const config: Config = {
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
@@ -9,11 +11,78 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        cost: {
-          upfront: "#2563EB",
-          ink: "#F59E0B",
-          electricity: "#10B981",
+        canvas: withOpacity("--bg-canvas"),
+        header: withOpacity("--bg-header"),
+        surface: {
+          DEFAULT: withOpacity("--bg-surface"),
+          elevated: withOpacity("--bg-surface-elevated"),
+          hover: withOpacity("--bg-surface-hover"),
+          inset: withOpacity("--bg-surface-inset"),
         },
+        line: {
+          subtle: withOpacity("--border-subtle"),
+          strong: withOpacity("--border-strong"),
+          divider: withOpacity("--border-divider"),
+        },
+        ink: {
+          primary: withOpacity("--text-primary"),
+          secondary: withOpacity("--text-secondary"),
+          muted: withOpacity("--text-muted"),
+          faint: withOpacity("--text-faint"),
+        },
+        accent: {
+          DEFAULT: withOpacity("--accent"),
+          hover: withOpacity("--accent-hover"),
+          soft: withOpacity("--accent-soft"),
+          border: withOpacity("--accent-border"),
+          text: withOpacity("--accent-text"),
+        },
+        rank: {
+          gold: withOpacity("--rank-gold"),
+          "gold-ink": withOpacity("--rank-gold-ink"),
+        },
+        pr: {
+          bg: withOpacity("--pr-bg"),
+          border: withOpacity("--pr-border"),
+          "badge-bg": withOpacity("--pr-badge-bg"),
+          "badge-text": withOpacity("--pr-badge-text"),
+          text: withOpacity("--pr-text"),
+        },
+        cost: {
+          upfront: withOpacity("--cost-upfront"),
+          "upfront-bg": withOpacity("--cost-upfront-bg"),
+          "upfront-border": withOpacity("--cost-upfront-border"),
+          "upfront-text": withOpacity("--cost-upfront-text"),
+          ink: withOpacity("--cost-consumable"),
+          "ink-bg": withOpacity("--cost-consumable-bg"),
+          "ink-border": withOpacity("--cost-consumable-border"),
+          "ink-text": withOpacity("--cost-consumable-text"),
+          electricity: withOpacity("--cost-electricity"),
+          "electricity-bg": withOpacity("--cost-electricity-bg"),
+          "electricity-border": withOpacity("--cost-electricity-border"),
+          "electricity-text": withOpacity("--cost-electricity-text"),
+        },
+        tone: {
+          "pos-bg": withOpacity("--tone-pos-bg"),
+          "pos-border": withOpacity("--tone-pos-border"),
+          "pos-text": withOpacity("--tone-pos-text"),
+          "neg-bg": withOpacity("--tone-neg-bg"),
+          "neg-border": withOpacity("--tone-neg-border"),
+          "neg-text": withOpacity("--tone-neg-text"),
+        },
+        cta: {
+          amazon: withOpacity("--btn-amazon"),
+          "amazon-hover": withOpacity("--btn-amazon-hover"),
+          rakuten: withOpacity("--btn-rakuten"),
+          "rakuten-hover": withOpacity("--btn-rakuten-hover"),
+          yahoo: withOpacity("--btn-yahoo"),
+          "yahoo-hover": withOpacity("--btn-yahoo-hover"),
+        },
+      },
+      boxShadow: {
+        card: "0 10px 30px -12px rgba(2, 6, 23, 0.72), 0 1px 0 0 rgba(148, 163, 184, 0.06) inset",
+        "card-top":
+          "0 14px 36px -12px rgba(2, 6, 23, 0.8), 0 0 0 1px rgba(59, 130, 246, 0.35), 0 1px 0 0 rgba(147, 197, 253, 0.1) inset",
       },
     },
   },

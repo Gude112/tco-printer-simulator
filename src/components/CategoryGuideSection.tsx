@@ -11,21 +11,21 @@ export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
       <section
         id="guide"
         aria-labelledby="guide-heading"
-        className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+        className="rounded-2xl border border-line-subtle bg-surface p-4 shadow-card sm:p-6"
       >
         <div className="flex items-center gap-2">
-          <BookOpen className="h-4 w-4 shrink-0 text-blue-600" />
+          <BookOpen className="h-4 w-4 shrink-0 text-accent-text" />
           <h2
             id="guide-heading"
-            className="text-base font-bold text-slate-900 sm:text-lg"
+            className="text-base font-bold text-ink-primary sm:text-lg"
           >
             加湿器の選び方・方式ごとの損益分岐点ガイド
           </h2>
         </div>
 
-        <div className="mt-4 space-y-4 text-xs leading-relaxed text-slate-700 sm:text-sm">
+        <div className="mt-4 space-y-4 text-xs leading-relaxed text-ink-secondary sm:text-sm">
           <div>
-            <h3 className="font-bold text-slate-900">
+            <h3 className="font-bold text-ink-primary">
               1. 加湿器選びで押さえるべき3つのポイント
             </h3>
             <p className="mt-1.5">
@@ -34,7 +34,7 @@ export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
           </div>
 
           <div>
-            <h3 className="font-bold text-slate-900">
+            <h3 className="font-bold text-ink-primary">
               2. スチーム式・ハイブリッド式・気化式・超音波式の損益分岐点
             </h3>
             <p className="mt-1.5">
@@ -43,7 +43,7 @@ export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
           </div>
 
           <div>
-            <h3 className="font-bold text-slate-900">
+            <h3 className="font-bold text-ink-primary">
               3. 当シミュレーターの計算前提条件
             </h3>
             <p className="mt-1.5">
@@ -59,21 +59,21 @@ export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
     <section
       id="guide"
       aria-labelledby="guide-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6"
+      className="rounded-2xl border border-line-subtle bg-surface p-4 shadow-card sm:p-6"
     >
       <div className="flex items-center gap-2">
-        <BookOpen className="h-4 w-4 shrink-0 text-blue-600" />
+        <BookOpen className="h-4 w-4 shrink-0 text-accent-text" />
         <h2
           id="guide-heading"
-          className="text-base font-bold text-slate-900 sm:text-lg"
+          className="text-base font-bold text-ink-primary sm:text-lg"
         >
           プリンターの選び方・カートリッジ式とタンク式の損益分岐点ガイド
         </h2>
       </div>
 
-      <div className="mt-4 space-y-4 text-xs leading-relaxed text-slate-700 sm:text-sm">
+      <div className="mt-4 space-y-4 text-xs leading-relaxed text-ink-secondary sm:text-sm">
         <div>
-          <h3 className="font-bold text-slate-900">
+          <h3 className="font-bold text-ink-primary">
             1. プリンター選びで押さえるべき3つのポイント
           </h3>
           <p className="mt-1.5">
@@ -82,7 +82,7 @@ export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
         </div>
 
         <div>
-          <h3 className="font-bold text-slate-900">
+          <h3 className="font-bold text-ink-primary">
             2. カートリッジ式と大容量タンク式の損益分岐点
           </h3>
           <p className="mt-1.5">
@@ -91,7 +91,7 @@ export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
         </div>
 
         <div>
-          <h3 className="font-bold text-slate-900">
+          <h3 className="font-bold text-ink-primary">
             3. 当シミュレーターの計算前提条件
           </h3>
           <p className="mt-1.5">

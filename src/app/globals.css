@@ -2,18 +2,129 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  color-scheme: dark;
+
+  /* Canvas & Surfaces (Deep Navy / Slate Dark Theme) */
+  --bg-canvas: 11 17 32;
+  --bg-header: 14 22 39;
+  --bg-surface: 18 28 48;
+  --bg-surface-elevated: 24 36 59;
+  --bg-surface-hover: 31 46 74;
+  --bg-surface-inset: 12 19 34;
+
+  /* Borders & Dividers */
+  --border-subtle: 38 52 77;
+  --border-strong: 56 75 107;
+  --border-divider: 30 42 64;
+
+  /* Text Hierarchy (WCAG AA+ on dark surfaces) */
+  --text-primary: 241 245 249;
+  --text-secondary: 203 213 225;
+  --text-muted: 148 163 184;
+  --text-faint: 116 134 159;
+
+  /* Primary Accent (Refined Cobalt) */
+  --accent: 47 111 237;
+  --accent-hover: 66 130 245;
+  --accent-soft: 25 46 84;
+  --accent-border: 59 130 246;
+  --accent-text: 125 180 255;
+
+  /* Top Rank Badge (Muted Gold) */
+  --rank-gold: 234 179 68;
+  --rank-gold-ink: 15 23 42;
+
+  /* PR Notice Banner (Muted Charcoal-Amber) */
+  --pr-bg: 36 33 27;
+  --pr-border: 102 85 51;
+  --pr-badge-bg: 84 68 36;
+  --pr-badge-text: 243 206 122;
+  --pr-text: 216 212 200;
+
+  /* Cost Breakdown Palette (Calibrated Low-Glare Saturation) */
+  --cost-upfront: 56 120 232;
+  --cost-upfront-bg: 25 44 76;
+  --cost-upfront-border: 44 74 122;
+  --cost-upfront-text: 147 197 253;
+
+  --cost-consumable: 217 152 38;
+  --cost-consumable-bg: 56 45 27;
+  --cost-consumable-border: 99 77 40;
+  --cost-consumable-text: 245 204 118;
+
+  --cost-electricity: 32 167 125;
+  --cost-electricity-bg: 20 56 50;
+  --cost-electricity-border: 36 92 80;
+  --cost-electricity-text: 110 231 183;
+
+  /* Semantic Positive / Negative Tinted Panels */
+  --tone-pos-bg: 17 44 41;
+  --tone-pos-border: 34 84 74;
+  --tone-pos-text: 74 222 178;
+
+  --tone-neg-bg: 46 24 33;
+  --tone-neg-border: 97 44 59;
+  --tone-neg-text: 251 132 149;
+
+  /* Affiliate CTA Buttons (Sophisticated Muted Tones) */
+  --btn-amazon: 35 47 68;
+  --btn-amazon-hover: 46 61 87;
+  --btn-rakuten: 148 42 58;
+  --btn-rakuten-hover: 171 50 68;
+  --btn-yahoo: 28 96 143;
+  --btn-yahoo-hover: 34 114 168;
+}
+
 @layer base {
   html {
     -webkit-tap-highlight-color: transparent;
     scroll-behavior: smooth;
+    background-color: rgb(var(--bg-canvas));
   }
 
   body {
-    @apply bg-slate-50 text-slate-900 antialiased;
+    background-color: rgb(var(--bg-canvas));
+    background-image: radial-gradient(
+      ellipse 80% 45% at 50% 0%,
+      rgba(37, 99, 235, 0.1),
+      transparent 70%
+    );
+    color: rgb(var(--text-primary));
+    @apply antialiased;
   }
 }
 
 /* モバイルでも操作しやすいレンジスライダー */
 input[type="range"].tco-slider {
-  @apply h-2 w-full cursor-pointer appearance-none rounded-lg bg-slate-200 accent-blue-600;
+  @apply h-2 w-full cursor-pointer appearance-none rounded-lg;
+  background-color: rgb(var(--border-subtle));
+  accent-color: rgb(var(--accent));
+}
+
+input[type="range"].tco-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background-color: rgb(var(--accent-hover));
+  border: 2px solid rgb(var(--text-primary));
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.65);
+  transition: transform 0.12s ease, background-color 0.12s ease;
+}
+
+input[type="range"].tco-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+  background-color: rgb(var(--accent-text));
+}
+
+input[type="range"].tco-slider::-moz-range-thumb {
+  height: 18px;
+  width: 18px;
+  border-radius: 9999px;
+  background-color: rgb(var(--accent-hover));
+  border: 2px solid rgb(var(--text-primary));
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.65);
+  transition: transform 0.12s ease, background-color 0.12s ease;
 }
