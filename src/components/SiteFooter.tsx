@@ -1,5 +1,6 @@
 import { ExternalLink, ShieldCheck, UserRound } from "lucide-react";
 import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/config/disclosures";
+import { formatReferencePriceMonth } from "@/lib/dateFormat";
 
 interface SiteFooterProps {
   disclaimer: string;
@@ -52,8 +53,8 @@ export function SiteFooter({ disclaimer, lastUpdated }: SiteFooterProps) {
           当サイトは、Amazonアソシエイト・もしもアフィリエイト・楽天アフィリエイト・バリューコマース等のアフィリエイトプログラム（PR）に参加しており、適格販売により収入を得ています。なお、ランキングの並び順および試算金額はすべて公開スペックと計算式のみに基づいて自動算出しており、広告・報酬の有無や料率は計算ロジックや比較結果に一切影響しません。
         </p>
         <p className="mt-1.5 text-[11px] leading-relaxed text-ink-secondary sm:text-xs">
-          試算結果は調査時点（{lastUpdated}
-          ）の公開仕様・参考価格に基づく目安値です。最新の販売価格・在庫・仕様・消耗品価格については、必ず各販売店およびメーカー公式サイトをご確認ください。当サイトの情報を利用したことにより生じた損害等について、運営者は一切の責任を負いかねます。
+          試算結果は{formatReferencePriceMonth(lastUpdated)}（データ基準日: {lastUpdated}
+          ）の公開仕様に基づく目安値です。最新の販売価格・在庫・仕様・消耗品価格については、必ず各販売店およびメーカー公式サイトをご確認ください。当サイトの情報を利用したことにより生じた損害等について、運営者は一切の責任を負いかねます。
         </p>
       </section>
 

@@ -12,6 +12,7 @@ import {
   Printer,
   Wind,
 } from "lucide-react";
+import { formatReferencePriceMonth } from "@/lib/dateFormat";
 
 export type SimulatorCategory =
   | "printers"
@@ -132,7 +133,7 @@ export function Header({
                 {categoryName}
               </span>
               <span className="text-[11px] text-ink-muted">
-                データ更新: {lastUpdated}
+                {formatReferencePriceMonth(lastUpdated)}（更新: {lastUpdated}）
               </span>
             </div>
             <h1 className="mt-1.5 text-lg font-bold tracking-tight text-ink-primary sm:text-2xl">
