@@ -27,8 +27,10 @@ import {
 } from "@/lib/analytics";
 import { COMPARE_CATEGORY_LABELS } from "@/lib/compare";
 import {
+  DIAGNOSIS_TYPE_OPTIONS,
   DIAGNOSIS_USAGE_LABELS,
   getDefaultDiagnosisInput,
+  getLegacyModelsByCategory,
   runHiddenCostDiagnosis,
 } from "@/lib/diagnosisEngine";
 import { formatYen } from "@/lib/tco";
@@ -251,6 +253,12 @@ export function DiagnosisApp({
   const [hasDiagnosed, setHasDiagnosed] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
+  const typeOptions = DIAGNOSIS_TYPE_OPTIONS[input.category];
+  const legacyModels = useMemo(
+    () => getLegacyModelsByCategory(input.category),
+    [input.category]
+  );
+
   const result = useMemo(
     () => runHiddenCostDiagnosis(input, affiliateConfig),
     [input, affiliateConfig]
@@ -284,6 +292,13 @@ export function DiagnosisApp({
       : result.verdict === "consider"
         ? "border-pr-border bg-pr-bg text-pr-badge-text"
         : "border-line-strong bg-surface-elevated text-ink-primary";
+
+  const baselineBadgeStyle =
+    result.baselineSource === "manual_override"
+      ? "border-accent-border/40 bg-accent-soft text-accent-text"
+      : result.baselineSource === "legacy_model"
+        ? "border-tone-pos-border bg-tone-pos-bg text-tone-pos-text"
+        : "border-line-strong bg-surface-elevated text-ink-secondary";
 
   const exportUrl = `${siteUrl.replace(/\/+$/, "")}/diagnosis`;
 
@@ -376,95 +391,166 @@ export function DiagnosisApp({
             </div>
           </div>
 
-          {/* Step 2: 現在の使用状況 */}
-          <div className="grid grid-cols-1 gap-4 border-t border-line-divider pt-4 sm:grid-cols-3">
-            <div>
-              <p className="mb-1.5 text-xs font-bold text-accent-text">
-                STEP 2：使用頻度
-              </p>
-              <div className="grid grid-cols-1 gap-1.5">
-                {USAGE_LEVELS.map((level) => {
-                  const active = input.usageLevel === level;
-                  return (
-                    <button
-                      key={level}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() =>
-                        setInput((prev) => ({ ...prev, usageLevel: level }))
-                      }
-                      className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition ${
-                        active
-                          ? "border-accent-border bg-accent-soft text-accent-text"
-                          : "border-line-subtle bg-surface-elevated text-ink-secondary hover:bg-surface-hover"
-                      }`}
-                    >
-                      {DIAGNOSIS_USAGE_LABELS[level]}
-                    </button>
-                  );
-                })}
+          {/* Step 2: 現在のタイプ・機種・使用状況 */}
+          <div className="space-y-4 border-t border-line-divider pt-4">
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1.2fr_1fr]">
+              <div>
+                <p className="mb-1.5 text-xs font-bold text-accent-text">
+                  STEP 2：現在のタイプ（方式）
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {typeOptions.map((opt) => {
+                    const active = input.currentTypeId === opt.id;
+                    return (
+                      <button
+                        key={opt.id}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setInput((prev) => ({
+                            ...prev,
+                            currentTypeId: opt.id,
+                            legacyModelId: null,
+                          }))
+                        }
+                        className={`rounded-full border px-2.5 py-1 text-xs font-semibold transition ${
+                          active
+                            ? "border-accent-border bg-accent-soft text-accent-text"
+                            : "border-line-subtle bg-surface-elevated text-ink-secondary hover:border-line-strong hover:bg-surface-hover hover:text-ink-primary"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-            </div>
 
-            <div>
-              <div className="flex items-center justify-between text-xs">
+              <div>
                 <label
-                  htmlFor="diag-age-slider"
-                  className="font-bold text-ink-secondary"
+                  htmlFor="diag-legacy-model"
+                  className="mb-1.5 block text-xs font-bold text-ink-secondary"
                 >
-                  現在の使用年数
+                  現在の機種を選ぶ（任意・該当なしでもOK）
                 </label>
-                <span className="font-bold text-accent-text tabular-nums">
-                  {input.currentAgeYears}年
-                </span>
-              </div>
-              <input
-                id="diag-age-slider"
-                type="range"
-                min={0}
-                max={12}
-                step={1}
-                value={input.currentAgeYears}
-                onChange={(e) =>
-                  setInput((prev) => ({
-                    ...prev,
-                    currentAgeYears: Number(e.target.value),
-                  }))
-                }
-                className="tco-slider mt-3"
-              />
-              <div className="mt-1 flex justify-between text-[10px] text-ink-faint tabular-nums">
-                <span>0年</span>
-                <span>5年</span>
-                <span>12年</span>
+                <select
+                  id="diag-legacy-model"
+                  value={input.legacyModelId ?? ""}
+                  onChange={(e) => {
+                    const selectedId = e.target.value || null;
+                    const found = selectedId
+                      ? legacyModels.find((m) => m.id === selectedId)
+                      : null;
+                    setInput((prev) => ({
+                      ...prev,
+                      legacyModelId: selectedId,
+                      currentTypeId: found ? found.typeId : prev.currentTypeId,
+                    }));
+                  }}
+                  className="w-full rounded-lg border border-line-strong bg-surface-inset px-3 py-1.5 text-xs font-semibold text-ink-primary focus:border-accent-border focus:outline-none sm:text-sm"
+                >
+                  <option value="">該当なし（方式の代表値で試算）</option>
+                  {legacyModels.map((model) => (
+                    <option key={model.id} value={model.id}>
+                      {model.maker} {model.modelName}（{model.seriesLabel}）
+                    </option>
+                  ))}
+                </select>
+                <p className="mt-1 text-[10px] text-ink-muted">
+                  選択すると該当モデルの方式・消費電力・維持費目安を反映します。
+                </p>
               </div>
             </div>
 
-            <div>
-              <label
-                htmlFor="diag-elec-rate"
-                className="block text-xs font-bold text-ink-secondary"
-              >
-                電気代単価（円/kWh）
-              </label>
-              <input
-                id="diag-elec-rate"
-                type="number"
-                min={10}
-                max={80}
-                step={1}
-                value={input.electricityRate}
-                onChange={(e) => {
-                  const val = Number(e.target.value);
-                  if (Number.isFinite(val)) {
-                    setInput((prev) => ({ ...prev, electricityRate: val }));
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div>
+                <p className="mb-1.5 text-xs font-bold text-ink-secondary">
+                  使用頻度
+                </p>
+                <div className="grid grid-cols-1 gap-1.5">
+                  {USAGE_LEVELS.map((level) => {
+                    const active = input.usageLevel === level;
+                    return (
+                      <button
+                        key={level}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setInput((prev) => ({ ...prev, usageLevel: level }))
+                        }
+                        className={`rounded-lg border px-3 py-2 text-left text-xs font-semibold transition ${
+                          active
+                            ? "border-accent-border bg-accent-soft text-accent-text"
+                            : "border-line-subtle bg-surface-elevated text-ink-secondary hover:bg-surface-hover"
+                        }`}
+                      >
+                        {DIAGNOSIS_USAGE_LABELS[level]}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs">
+                  <label
+                    htmlFor="diag-age-slider"
+                    className="font-bold text-ink-secondary"
+                  >
+                    現在の使用年数
+                  </label>
+                  <span className="font-bold text-accent-text tabular-nums">
+                    {input.currentAgeYears}年
+                  </span>
+                </div>
+                <input
+                  id="diag-age-slider"
+                  type="range"
+                  min={0}
+                  max={12}
+                  step={1}
+                  value={input.currentAgeYears}
+                  onChange={(e) =>
+                    setInput((prev) => ({
+                      ...prev,
+                      currentAgeYears: Number(e.target.value),
+                    }))
                   }
-                }}
-                className="mt-2 w-full rounded-lg border border-line-strong bg-surface-inset px-3 py-2 text-sm font-semibold text-ink-primary tabular-nums focus:border-accent-border focus:outline-none"
-              />
-              <p className="mt-1 text-[10px] text-ink-muted">
-                初期値：31円/kWh（全国目安）
-              </p>
+                  className="tco-slider mt-3"
+                />
+                <div className="mt-1 flex justify-between text-[10px] text-ink-faint tabular-nums">
+                  <span>0年</span>
+                  <span>5年</span>
+                  <span>12年</span>
+                </div>
+              </div>
+
+              <div>
+                <label
+                  htmlFor="diag-elec-rate"
+                  className="block text-xs font-bold text-ink-secondary"
+                >
+                  電気代単価（円/kWh）
+                </label>
+                <input
+                  id="diag-elec-rate"
+                  type="number"
+                  min={10}
+                  max={80}
+                  step={1}
+                  value={input.electricityRate}
+                  onChange={(e) => {
+                    const val = Number(e.target.value);
+                    if (Number.isFinite(val)) {
+                      setInput((prev) => ({ ...prev, electricityRate: val }));
+                    }
+                  }}
+                  className="mt-2 w-full rounded-lg border border-line-strong bg-surface-inset px-3 py-2 text-sm font-semibold text-ink-primary tabular-nums focus:border-accent-border focus:outline-none"
+                />
+                <p className="mt-1 text-[10px] text-ink-muted">
+                  初期値：31円/kWh（全国目安）
+                </p>
+              </div>
             </div>
           </div>
 
@@ -476,7 +562,9 @@ export function DiagnosisApp({
               aria-expanded={showAdvanced}
               className="flex w-full items-center justify-between rounded-lg border border-line-subtle bg-surface-elevated px-3 py-2 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
             >
-              <span>STEP 3（任意）：現在の年間維持費・本体価格を手動上書き</span>
+              <span>
+                STEP 3（任意）：ラベルの消費電力（W）・年間維持費・本体価格で補正
+              </span>
               {showAdvanced ? (
                 <ChevronUp className="h-4 w-4 shrink-0" />
               ) : (
@@ -485,7 +573,35 @@ export function DiagnosisApp({
             </button>
 
             {showAdvanced && (
-              <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-line-subtle bg-surface-inset p-3 sm:grid-cols-2">
+              <div className="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-line-subtle bg-surface-inset p-3 sm:grid-cols-3">
+                <div>
+                  <label
+                    htmlFor="diag-override-watts"
+                    className="block text-[11px] font-semibold text-ink-secondary"
+                  >
+                    消費電力（W）
+                  </label>
+                  <input
+                    id="diag-override-watts"
+                    type="number"
+                    min={0}
+                    max={3000}
+                    step={10}
+                    placeholder="例: 410"
+                    value={input.overridePowerWatts ?? ""}
+                    onChange={(e) =>
+                      setInput((prev) => ({
+                        ...prev,
+                        overridePowerWatts:
+                          e.target.value === "" ? null : Number(e.target.value),
+                      }))
+                    }
+                    className="mt-1 w-full rounded-lg border border-line-strong bg-surface px-3 py-1.5 text-sm text-ink-primary tabular-nums focus:border-accent-border focus:outline-none"
+                  />
+                  <p className="mt-1 text-[10px] text-ink-muted">
+                    本体裏ラベルに記載のW数
+                  </p>
+                </div>
                 <div>
                   <label
                     htmlFor="diag-override-annual"
@@ -570,18 +686,26 @@ export function DiagnosisApp({
                 あなたの隠れコスト診断
               </h2>
             </div>
-            <span
-              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold sm:text-sm ${verdictStyle}`}
-            >
-              {result.verdict === "replace" ? (
-                <CheckCircle2 className="h-4 w-4" />
-              ) : result.verdict === "consider" ? (
-                <Clock className="h-4 w-4" />
-              ) : (
-                <ShieldCheck className="h-4 w-4" />
-              )}
-              判定：{result.verdictLabel}
-            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                data-testid="baseline-badge"
+                className={`inline-flex items-center rounded-full border px-2.5 py-1 text-[11px] font-bold ${baselineBadgeStyle}`}
+              >
+                {result.baselineBadgeLabel}
+              </span>
+              <span
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 text-xs font-extrabold sm:text-sm ${verdictStyle}`}
+              >
+                {result.verdict === "replace" ? (
+                  <CheckCircle2 className="h-4 w-4" />
+                ) : result.verdict === "consider" ? (
+                  <Clock className="h-4 w-4" />
+                ) : (
+                  <ShieldCheck className="h-4 w-4" />
+                )}
+                判定：{result.verdictLabel}
+              </span>
+            </div>
           </div>
 
           <p className="text-xs leading-relaxed text-ink-secondary sm:text-sm">
@@ -656,7 +780,14 @@ export function DiagnosisApp({
           {/* 比較した代表モデル */}
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
             <div className="rounded-xl border border-line-subtle bg-surface-elevated p-3 text-xs">
-              <p className="font-bold text-ink-muted">現状の想定ベース</p>
+              <div className="flex flex-wrap items-center justify-between gap-1.5">
+                <p className="font-bold text-ink-muted">現状の想定ベース</p>
+                <span
+                  className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${baselineBadgeStyle}`}
+                >
+                  {result.baselineBadgeLabel}
+                </span>
+              </div>
               <p className="mt-1 font-bold text-ink-primary">
                 {result.currentModelNote}
               </p>
