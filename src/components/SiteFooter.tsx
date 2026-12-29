@@ -56,6 +56,9 @@ export function SiteFooter({ disclaimer, lastUpdated }: SiteFooterProps) {
           試算結果は{formatReferencePriceMonth(lastUpdated)}（データ基準日: {lastUpdated}
           ）の公開仕様に基づく目安値です。最新の販売価格・在庫・仕様・消耗品価格については、必ず各販売店およびメーカー公式サイトをご確認ください。当サイトの情報を利用したことにより生じた損害等について、運営者は一切の責任を負いかねます。
         </p>
+        <p className="mt-1.5 text-[11px] leading-relaxed text-ink-secondary sm:text-xs">
+          なお、選択肢が多すぎると比較が難しくなるため、各カテゴリの掲載機種は売れ筋上位モデルに絞って選定しています。
+        </p>
       </section>
 
       {/* 運営者情報・お問い合わせ先 + プライバシーポリシー */}
