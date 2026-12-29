@@ -165,3 +165,34 @@ export function buildVacuumXShareUrl({
   });
   return `https://twitter.com/intent/tweet?${query.toString()}`;
 }
+
+export interface AirconXShareInput {
+  params: import("@/types/aircon").AirconSimulationParams;
+  topBreakdown: import("@/types/aircon").AirconTcoBreakdown;
+  pageUrl: string;
+}
+
+export function buildAirconXShareText(
+  params: AirconXShareInput["params"],
+  topBreakdown: AirconXShareInput["topBreakdown"]
+): string {
+  return [
+    "【エアコン 実質コスパ試算】",
+    `条件：${topBreakdown.product.roomSizeTatami}畳用・${params.years}年間・頻度${params.usageFactor.toFixed(1)}倍・${params.electricityRate}円/kWh`,
+    `最安は ${topBreakdown.product.brand} ${topBreakdown.product.name} で実質総額 ${formatYen(topBreakdown.totalCost)}（本体${params.includeInstallFee ? "＋工事費" : ""}＋電気代）でした！`,
+    "#エアコン選び #TCO試算",
+  ].join("\n");
+}
+
+export function buildAirconXShareUrl({
+  params,
+  topBreakdown,
+  pageUrl,
+}: AirconXShareInput): string {
+  const text = buildAirconXShareText(params, topBreakdown);
+  const query = new URLSearchParams({
+    text,
+    url: pageUrl,
+  });
+  return `https://twitter.com/intent/tweet?${query.toString()}`;
+}

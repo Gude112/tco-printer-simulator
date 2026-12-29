@@ -10,6 +10,7 @@ import {
   LogOut,
   Microwave,
   Printer,
+  Snowflake,
   Wind,
 } from "lucide-react";
 import { formatReferencePriceMonth } from "@/lib/dateFormat";
@@ -19,7 +20,8 @@ export type SimulatorCategory =
   | "humidifiers"
   | "microwaves"
   | "earbuds"
-  | "vacuums";
+  | "vacuums"
+  | "aircons";
 
 interface HeaderProps {
   categoryName: string;
@@ -45,6 +47,7 @@ const CATEGORY_TABS: Array<{
   { id: "microwaves", href: "/microwaves", label: "電子レンジ" },
   { id: "earbuds", href: "/earbuds", label: "イヤホン" },
   { id: "vacuums", href: "/vacuums", label: "掃除機" },
+  { id: "aircons", href: "/aircons", label: "エアコン" },
 ];
 
 export function Header({
@@ -68,7 +71,9 @@ export function Header({
           ? Headphones
           : activeCategory === "vacuums"
             ? Wind
-            : Printer;
+            : activeCategory === "aircons"
+              ? Snowflake
+              : Printer;
 
   return (
     <header className="border-b border-line-subtle bg-header/90 backdrop-blur-md">
@@ -85,7 +90,7 @@ export function Header({
 
           <nav
             aria-label="比較カテゴリ切替"
-            className="grid grid-cols-2 items-center gap-1 rounded-xl border border-line-subtle bg-surface-elevated p-1 sm:flex sm:w-auto"
+            className="grid grid-cols-2 items-center gap-1 rounded-xl border border-line-subtle bg-surface-elevated p-1 sm:flex sm:w-auto sm:flex-wrap"
           >
             {CATEGORY_TABS.map((tab) => {
               const isActive = tab.id === activeCategory;
@@ -98,13 +103,15 @@ export function Header({
                       ? Headphones
                       : tab.id === "vacuums"
                         ? Wind
-                        : Printer;
+                        : tab.id === "aircons"
+                          ? Snowflake
+                          : Printer;
               return (
                 <Link
                   key={tab.id}
                   href={tab.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition last:col-span-2 sm:gap-1.5 sm:px-3 sm:text-sm sm:last:col-span-1 ${
+                  className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition sm:gap-1.5 sm:px-3 sm:text-sm ${
                     isActive
                       ? "bg-accent text-white shadow-sm"
                       : "text-ink-muted hover:text-ink-primary"

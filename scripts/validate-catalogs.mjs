@@ -57,6 +57,19 @@ const CATALOG_SPECS = [
       "annualConsumableCost",
     ],
   },
+  {
+    file: "aircons.json",
+    categorySlug: "aircons",
+    requiredProductFields: [
+      "roomSizeTatami",
+      "rankInSize",
+      "voltage",
+      "plugType",
+      "annualKwh",
+      "apf",
+      "energyAchievementPct",
+    ],
+  },
 ];
 
 function isValidIsoDate(value) {

@@ -9,6 +9,7 @@
 - `src/data/microwaves.json`（電子レンジ）
 - `src/data/earbuds.json`（ワイヤレスイヤホン）
 - `src/data/vacuums.json`（コードレス掃除機）
+- `src/data/aircons.json`（エアコン：6畳・10畳・14畳）
 - 連動チェック対象：`src/data/comparePages.json`（参照IDと `lastUpdated`）
 
 ---

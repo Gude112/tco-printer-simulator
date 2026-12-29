@@ -1,0 +1,1096 @@
+{
+  "category": "エアコン",
+  "categorySlug": "aircons",
+  "lastUpdated": "2026-12-28",
+  "defaultElectricityRate": 31,
+  "defaultSimulation": {
+    "years": 10,
+    "usageFactor": 1,
+    "includeInstallFee": true,
+    "installFeeAmount": 16500
+  },
+  "disclaimer": "掲載している本体価格・期間消費電力量・APF・仕様は、2026年12月時点のメーカー公開情報および価格.com売れ筋ランキング（6畳用・10畳用・14畳用 各上位10機種）を参考にした目安値です。電気代はJIS期間消費電力量×使用頻度係数×電気代単価で試算しており、標準取付工事費（初期値¥16,500）は配管延長・既存撤去・電圧切替等で変動します。",
+  "products": [
+    {
+      "id": "hitachi-ras-aj2226s",
+      "name": "白くまくん RAS-AJ2226S",
+      "brand": "日立",
+      "searchKeyword": "日立 RAS-AJ2226S",
+      "roomSizeTatami": 6,
+      "rankInSize": 1,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 46250,
+      "annualKwh": 717,
+      "apf": 5.8,
+      "energyAchievementPct": 87,
+      "hasAutoClean": false,
+      "bestFor": [
+        "初期費用を抑えて寝室・子供部屋に付けたい人",
+        "自動お掃除機構なしのシンプル機が好みの人"
+      ],
+      "cons": [
+        "自動フィルター掃除・人感センサー非搭載",
+        "省エネ基準（2027年度目標）は未達"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "コンパクトな室内機で狭い壁面にも設置しやすい",
+          "内部送風乾燥運転とソフト除湿を備えコスパが高い"
+        ],
+        "regretPoints": [
+          "フィルター掃除は手動で定期実施が必要",
+          "冬場の暖房を長時間使う部屋では上位省エネ機との電気代差が出る"
+        ],
+        "checkBeforeBuy": "設置場所の配管穴位置・ベランダの室外機スペースを事前確認してください。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com 6畳用1位（JIS期間717kWh・APF5.8）"
+    },
+    {
+      "id": "daikin-s226ates-w",
+      "name": "S226ATES-W",
+      "brand": "ダイキン",
+      "searchKeyword": "ダイキン S226ATES-W",
+      "roomSizeTatami": 6,
+      "rankInSize": 2,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 58500,
+      "annualKwh": 717,
+      "apf": 5.8,
+      "energyAchievementPct": 87,
+      "hasAutoClean": false,
+      "bestFor": [
+        "ダイキン品質・50℃外気温対応の安心感を重視する人",
+        "コンパクト室内機でシンプル運用したい人"
+      ],
+      "cons": [
+        "同クラスの最安モデルより本体が約¥12,000前後高い",
+        "期間消費電力量は標準機並み（717kWh）"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "猛暑・低温に強いスイングコンプレッサー搭載",
+          "結露水洗浄（水内部クリーン）で清潔性を保ちやすい"
+        ],
+        "regretPoints": [
+          "リモコン機能はシンプルでAI自動制御は非搭載",
+          "フィルター自動掃除は付いていない"
+        ],
+        "checkBeforeBuy": "量販店モデル（AN226AES）と同等仕様のため、価格差で選ぶと得です。"
+      },
+      "specSourceNote": "ダイキン公式仕様・価格.com 6畳用2位（JIS期間717kWh・APF5.8）"
+    },
+    {
+      "id": "mitsubishi-msz-gv2226-w",
+      "name": "霧ヶ峰 MSZ-GV2226-W",
+      "brand": "三菱電機",
+      "searchKeyword": "三菱電機 MSZ-GV2226-W",
+      "roomSizeTatami": 6,
+      "rankInSize": 3,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 53800,
+      "annualKwh": 717,
+      "apf": 5.8,
+      "energyAchievementPct": 87,
+      "hasAutoClean": false,
+      "bestFor": [
+        "国内定番の霧ヶ峰をリーズナブルに導入したい人",
+        "夏の外気温50℃対応で冷房の信頼性を重視する人"
+      ],
+      "cons": [
+        "自動お掃除機能・ムーブアイは上位機種限定",
+        "無線LAN接続は別売アダプターが必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "屋外温度50℃でも冷房が止まりにくいSTRONG冷房",
+          "前面パネルやフラップの拭き掃除がしやすいシンプル構造"
+        ],
+        "regretPoints": [
+          "暖房時の省エネ性能は上位Zシリーズと差がある",
+          "湿度制御はスタンダード機相応"
+        ],
+        "checkBeforeBuy": "スマホ操作を使いたい場合は別売アダプター費も見積もってください。"
+      },
+      "specSourceNote": "三菱電機公式仕様・価格.com 6畳用3位（JIS期間717kWh・APF5.8）"
+    },
+    {
+      "id": "panasonic-cs-226dfl-w",
+      "name": "エオリア CS-226DFL-W",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック CS-226DFL-W",
+      "roomSizeTatami": 6,
+      "rankInSize": 4,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 48699,
+      "annualKwh": 717,
+      "apf": 5.8,
+      "energyAchievementPct": 87,
+      "hasAutoClean": false,
+      "bestFor": [
+        "5万円以下でパナソニック標準機を買いたい人",
+        "寝室で直接風が当たりにくい気流が欲しい人"
+      ],
+      "cons": [
+        "ナノイーX・フィルター自動お掃除は非搭載",
+        "省エネ基準達成率は87%"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "天井シャワー気流で冷風が直接体に当たりにくい",
+          "4万円台後半と価格と基本性能のバランスが良い"
+        ],
+        "regretPoints": [
+          "内部クリーン運転中は室温がやや上がることがある",
+          "アプリ連携には別売アダプターが必要"
+        ],
+        "checkBeforeBuy": "ナノイーX必須なら上位のDJシリーズと比較してください。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com 6畳用上位（JIS期間717kWh・APF5.8）"
+    },
+    {
+      "id": "toshiba-ras-2216tl",
+      "name": "RAS-2216TL",
+      "brand": "東芝",
+      "searchKeyword": "東芝 RAS-2216TL",
+      "roomSizeTatami": 6,
+      "rankInSize": 5,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 44000,
+      "annualKwh": 717,
+      "apf": 5.8,
+      "energyAchievementPct": 87,
+      "hasAutoClean": false,
+      "bestFor": [
+        "国内大手メーカーで最安級の6畳用を探している人",
+        "賃貸・書斎向けのシンプル冷暖房機が欲しい人"
+      ],
+      "cons": [
+        "機能は最低限で空気清浄・自動掃除は非搭載",
+        "上位省エネ機より10年電気代が高め"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "4万円台前半で国内大手ブランドの安心感",
+          "コンパクト設計で設置スペースを選びにくい"
+        ],
+        "regretPoints": [
+          "細かな気流制御・センサー節電は非対応",
+          "定期的な手動フィルター掃除が必要"
+        ],
+        "checkBeforeBuy": "購入ショップにより標準取付工事費の条件が異なるため確認してください。"
+      },
+      "specSourceNote": "東芝公式仕様・価格.com 6畳用上位（JIS期間717kWh・APF5.8）"
+    },
+    {
+      "id": "aqua-aqa-js226a-w",
+      "name": "AQA-JS226A-W",
+      "brand": "AQUA",
+      "searchKeyword": "AQUA AQA-JS226A-W",
+      "roomSizeTatami": 6,
+      "rankInSize": 6,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 39800,
+      "annualKwh": 717,
+      "apf": 5.8,
+      "energyAchievementPct": 87,
+      "hasAutoClean": false,
+      "bestFor": [
+        "本体4万円未満で総額を極限まで抑えたい人",
+        "サブ部屋・使用頻度の低い洋室向け"
+      ],
+      "cons": [
+        "大手国内専業メーカーより口コミ・長期実績は少なめ",
+        "自動お掃除・高度センサーは非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "3万円台後半という圧倒的な本体コスパ",
+          "冷暖房の基本能力は6畳向けに必要十分"
+        ],
+        "regretPoints": [
+          "アフターサービスの店舗網は大手メーカーと確認推奨",
+          "静音性や質感はエントリー価格帯相応"
+        ],
+        "checkBeforeBuy": "延長保証の有無と取付対応エリアを事前に確認してください。"
+      },
+      "specSourceNote": "AQUA公式仕様・価格.com 6畳用上位（JIS期間717kWh・APF5.8）"
+    },
+    {
+      "id": "toshiba-ras-v221dx",
+      "name": "大清快 RAS-V221DX",
+      "brand": "東芝",
+      "searchKeyword": "東芝 RAS-V221DX",
+      "roomSizeTatami": 6,
+      "rankInSize": 7,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 71800,
+      "annualKwh": 676,
+      "apf": 6.1,
+      "energyAchievementPct": 92,
+      "hasAutoClean": true,
+      "bestFor": [
+        "フィルター自動お掃除と空気清浄を7万円台で欲しい人",
+        "無風感空調で寝室の冷風直撃を避けたい人"
+      ],
+      "cons": [
+        "室内機の奥行がスタンダード機より大きめ",
+        "本体価格は4万円台エントリー機より高い"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "自動お掃除＋楽ダストボックスで手入れが楽",
+          "標準機より期間消費電力量がやや低い（676kWh）"
+        ],
+        "regretPoints": [
+          "ダストボックスの掃除機吸引は定期実施が必要",
+          "見た目（厚み）は好みが分かれる"
+        ],
+        "checkBeforeBuy": "カーテンレールとの干渉や室内機の奥行寸法を必ず測定してください。"
+      },
+      "specSourceNote": "東芝公式仕様・価格.com 6畳用上位（JIS期間676kWh・APF6.1目安）"
+    },
+    {
+      "id": "hitachi-ras-aj2225s",
+      "name": "白くまくん RAS-AJ2225S",
+      "brand": "日立",
+      "searchKeyword": "日立 RAS-AJ2225S",
+      "roomSizeTatami": 6,
+      "rankInSize": 8,
+      "modelYear": 2025,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 45980,
+      "annualKwh": 717,
+      "apf": 5.8,
+      "energyAchievementPct": 87,
+      "hasAutoClean": false,
+      "bestFor": [
+        "実績豊富な2025年型落ちモデルを安く買いたい人",
+        "レビュー件数の多い定番機を選びたい人"
+      ],
+      "cons": [
+        "在庫限りで価格変動や完売リスクがある",
+        "2026年型（AJ2226S）との価格差はわずか"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "長年のベストセラーシリーズで評価が安定",
+          "基本機能とコンパクトサイズで設置しやすい"
+        ],
+        "regretPoints": [
+          "AJ2226Sとほぼ同価格のため在庫・送料含めて比較必須",
+          "自動掃除機能はなし"
+        ],
+        "checkBeforeBuy": "最新型RAS-AJ2226Sとの実売価格差を確認してから購入してください。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com 6畳用上位（2025年型・JIS期間717kWh・APF5.8）"
+    },
+    {
+      "id": "daikin-an226aes-w",
+      "name": "AN226AES-W",
+      "brand": "ダイキン",
+      "searchKeyword": "ダイキン AN226AES-W",
+      "roomSizeTatami": 6,
+      "rankInSize": 9,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 87780,
+      "annualKwh": 717,
+      "apf": 5.8,
+      "energyAchievementPct": 87,
+      "hasAutoClean": false,
+      "bestFor": [
+        "量販店流通モデルの安心・保証を重視するダイキン派",
+        "静穏性とシンプルな操作性を求める人"
+      ],
+      "cons": [
+        "同等仕様の住設モデル（S226ATES）より約¥29,000割高",
+        "自動お掃除機能は非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "量販店モデルならではの入手性とサポート",
+          "室内外機とも静かで扱いやすい"
+        ],
+        "regretPoints": [
+          "通販での最安値は住設モデルS226ATESの方が大幅に安い",
+          "価格差を電気代で回収することはできない"
+        ],
+        "checkBeforeBuy": "設置業者を自分で手配できるならS226ATESと比較するのがおすすめです。"
+      },
+      "specSourceNote": "ダイキン公式仕様・価格.com 6畳用上位（量販店モデル・JIS期間717kWh）"
+    },
+    {
+      "id": "panasonic-cs-ex226d-w",
+      "name": "エオリア CS-EX226D-W",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック CS-EX226D-W",
+      "roomSizeTatami": 6,
+      "rankInSize": 10,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 104720,
+      "annualKwh": 676,
+      "apf": 6.1,
+      "energyAchievementPct": 93,
+      "hasAutoClean": true,
+      "bestFor": [
+        "6畳でも自動お掃除・ナノイーX・奥行きコンパクトが欲しい人",
+        "スマホ連携を標準で使いたい人"
+      ],
+      "cons": [
+        "本体10万円超でエントリー機の2倍以上の価格",
+        "電気代差だけでは本体差を回収しにくい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "フィルター自動お掃除＋ナノイーX搭載の上位コンパクト機",
+          "無線LAN内蔵でアプリ操作が快適"
+        ],
+        "regretPoints": [
+          "6畳用の省エネ投資回収としては価格が高め",
+          "排気方式の工事制約を要確認"
+        ],
+        "checkBeforeBuy": "自動お掃除のダスト排出ホースを通せる壁穴か工事前に確認してください。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com 6畳用上位（自動掃除・無線LAN内蔵）"
+    },
+    {
+      "id": "hitachi-ras-aj2826s",
+      "name": "白くまくん RAS-AJ2826S",
+      "brand": "日立",
+      "searchKeyword": "日立 RAS-AJ2826S",
+      "roomSizeTatami": 10,
+      "rankInSize": 1,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 62500,
+      "annualKwh": 913,
+      "apf": 5.8,
+      "energyAchievementPct": 88,
+      "hasAutoClean": false,
+      "bestFor": [
+        "10畳用で初期費用を最安級に抑えたい人",
+        "シンプルな構造で長く使いたい人"
+      ],
+      "cons": [
+        "フィルター自動お掃除・センサー類は非搭載",
+        "省エネ基準（2027年目標）は未達"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "6万円台前半で国内大手の10畳用が導入できる",
+          "室内機がコンパクトで設置しやすい"
+        ],
+        "regretPoints": [
+          "フィルター掃除は手動管理が必要",
+          "長時間暖房の多い家庭では上位省エネ機との差が出る"
+        ],
+        "checkBeforeBuy": "100V平行型コンセントに対応しているか事前確認してください。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com 10畳用1位（JIS期間913kWh・APF5.8）"
+    },
+    {
+      "id": "daikin-s286ates-w",
+      "name": "S286ATES-W",
+      "brand": "ダイキン",
+      "searchKeyword": "ダイキン S286ATES-W",
+      "roomSizeTatami": 10,
+      "rankInSize": 2,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 76118,
+      "annualKwh": 913,
+      "apf": 5.8,
+      "energyAchievementPct": 88,
+      "hasAutoClean": false,
+      "bestFor": [
+        "ダイキンの耐久性とアフター体制を10畳部屋に欲しい人",
+        "自動お掃除なしの標準機を好む人"
+      ],
+      "cons": [
+        "白くまくんAJより約¥13,600高い",
+        "期間消費電力量はエントリー機と同じ913kWh"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "水内部クリーン・ストリーマ内部クリーンで清潔を維持",
+          "外気温50℃対応で真夏でも安心"
+        ],
+        "regretPoints": [
+          "多機能リモコンではなく基本操作中心",
+          "フィルターは手動掃除が必要"
+        ],
+        "checkBeforeBuy": "量販店モデル（AN286AES）との価格差を確認して選ぶと経済的です。"
+      },
+      "specSourceNote": "ダイキン公式仕様・価格.com 10畳用2位（JIS期間913kWh・APF5.8）"
+    },
+    {
+      "id": "mitsubishi-msz-gv2826-w",
+      "name": "霧ヶ峰 MSZ-GV2826-W",
+      "brand": "三菱電機",
+      "searchKeyword": "三菱電機 MSZ-GV2826-W",
+      "roomSizeTatami": 10,
+      "rankInSize": 3,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 68980,
+      "annualKwh": 913,
+      "apf": 5.8,
+      "energyAchievementPct": 88,
+      "hasAutoClean": false,
+      "bestFor": [
+        "6万円台で三菱電機の定番10畳機を買いたい人",
+        "リモコンの見やすさ・扱いやすさ重視の人"
+      ],
+      "cons": [
+        "ムーブアイ・フィルター自動掃除は非搭載",
+        "スマホ連携は別売パーツが必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "50℃対応STRONG冷房で酷暑日もパワフル",
+          "標準機らしいシンプルさで故障リスクが低い"
+        ],
+        "regretPoints": [
+          "高度な省エネ制御はない",
+          "内部クリーン設定を好みに合わせて調整が必要"
+        ],
+        "checkBeforeBuy": "暖房をメインに使う寒冷地ではズバ暖霧ヶ峰系も比較してください。"
+      },
+      "specSourceNote": "三菱電機公式仕様・価格.com 10畳用3位（JIS期間913kWh・APF5.8）"
+    },
+    {
+      "id": "panasonic-cs-286dfl-w",
+      "name": "エオリア CS-286DFL-W",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック CS-286DFL-W",
+      "roomSizeTatami": 10,
+      "rankInSize": 4,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 66400,
+      "annualKwh": 913,
+      "apf": 5.8,
+      "energyAchievementPct": 88,
+      "hasAutoClean": false,
+      "bestFor": [
+        "6万円台半ばでパナソニック10畳機を導入したい人",
+        "天井シャワー気流で直風を避けたい人"
+      ],
+      "cons": [
+        "ナノイーX・自動お掃除は上位機種限定",
+        "省エネ基準達成率は88%"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "100V標準機として価格と基本性能のバランスが良い",
+          "シンプルで清潔感のあるデザイン"
+        ],
+        "regretPoints": [
+          "無線LAN内蔵ではないためアプリ利用時は追加部品が必要",
+          "フィルター手入れは手動"
+        ],
+        "checkBeforeBuy": "スマホ操作やナノイーXが欲しいならCS-286DJと比較してください。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com 10畳用4位（JIS期間913kWh・APF5.8）"
+    },
+    {
+      "id": "panasonic-cs-286dj-w",
+      "name": "エオリア CS-286DJ-W",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック CS-286DJ-W",
+      "roomSizeTatami": 10,
+      "rankInSize": 5,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 74770,
+      "annualKwh": 913,
+      "apf": 5.8,
+      "energyAchievementPct": 88,
+      "hasAutoClean": false,
+      "bestFor": [
+        "7万円台でナノイーXと標準アプリ操作が欲しい人",
+        "分解して掃除しやすい設計を好む人"
+      ],
+      "cons": [
+        "フィルター自動お掃除は非搭載",
+        "DFLより約¥8,400高い"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "ナノイーX＋無線LAN内蔵で使い勝手が高い",
+          "シンプル機ながら機能面の満足度が高い"
+        ],
+        "regretPoints": [
+          "省エネ性能自体は標準Fシリーズと同等",
+          "ホコリの物理清掃は必要"
+        ],
+        "checkBeforeBuy": "アプリ外出先操作を使うならFシリーズ＋別売アダプターより割安です。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com 10畳用上位（ナノイーX・JIS期間913kWh）"
+    },
+    {
+      "id": "panasonic-cs-ex286d-w",
+      "name": "エオリア CS-EX286D-W",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック CS-EX286D-W",
+      "roomSizeTatami": 10,
+      "rankInSize": 6,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 133630,
+      "annualKwh": 870,
+      "apf": 6.1,
+      "energyAchievementPct": 93,
+      "hasAutoClean": true,
+      "bestFor": [
+        "10畳でフィルター自動お掃除＋ナノイーXを両立したい人",
+        "奥行きを抑えたすっきり設置を希望する人"
+      ],
+      "cons": [
+        "13万円超でエントリー機の2倍近い初期価格",
+        "電気代差は小さく、主に快適・手入れ性への投資"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "奥行きコンパクトで圧迫感が少ない自動掃除機",
+          "無線LAN標準搭載で遠隔操作が簡単"
+        ],
+        "regretPoints": [
+          "価格差を電気代で回収するのは難しい",
+          "排気方式の配管条件を要確認"
+        ],
+        "checkBeforeBuy": "2027年省エネ基準100%超を求めるなら上位Xシリーズも比較してください。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com 10畳用上位（自動掃除・JIS期間約870kWh）"
+    },
+    {
+      "id": "mitsubishi-msz-kxv2826-w",
+      "name": "ズバ暖霧ヶ峰 MSZ-KXV2826-W",
+      "brand": "三菱電機",
+      "searchKeyword": "三菱電機 MSZ-KXV2826-W",
+      "roomSizeTatami": 10,
+      "rankInSize": 7,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "アイエル型",
+      "upfrontPrice": 115200,
+      "annualKwh": 815,
+      "apf": 6.5,
+      "energyAchievementPct": 100,
+      "hasAutoClean": false,
+      "isColdClimate": true,
+      "bestFor": [
+        "寒冷地・冬の暖房性能と省エネ達成率100%を重視する人",
+        "自動お掃除なしの暖房強化モデルを探している人"
+      ],
+      "cons": [
+        "プラグ形状がアイエル型（100V 20A）のため要確認",
+        "一般標準機より本体価格が高め"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "低温時の暖房能力が高く省エネ性能も優秀",
+          "フィルター自動お掃除なしでメンテナンスが明快"
+        ],
+        "regretPoints": [
+          "通常の15A平行型コンセントだと交換工事が必要",
+          "室外機サイズが標準機より大きい"
+        ],
+        "checkBeforeBuy": "コンセント形状（アイエル型20A）と室外機スペースを必ず確認してください。"
+      },
+      "specSourceNote": "三菱電機公式仕様・価格.com 10畳用上位（寒冷地仕様・達成率100%・APF6.5）"
+    },
+    {
+      "id": "daikin-an286aes-w",
+      "name": "AN286AES-W",
+      "brand": "ダイキン",
+      "searchKeyword": "ダイキン AN286AES-W",
+      "roomSizeTatami": 10,
+      "rankInSize": 8,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 108000,
+      "annualKwh": 913,
+      "apf": 5.8,
+      "energyAchievementPct": 88,
+      "hasAutoClean": false,
+      "bestFor": [
+        "量販店流通のダイキン標準機を安心して買いたい人",
+        "長期保証とシンプルな運転機能を重視する人"
+      ],
+      "cons": [
+        "同等仕様の住設モデル（S286ATES）より約¥32,000割高",
+        "省エネ性能は標準機並み"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "ダイキンらしい安定した冷暖房性能",
+          "全国量販店で手配しやすい"
+        ],
+        "regretPoints": [
+          "ネット購入で総額を抑えるならS286ATESが有利",
+          "自動お掃除機能はない"
+        ],
+        "checkBeforeBuy": "工事費込みの総額でS286ATESと比較してください。"
+      },
+      "specSourceNote": "ダイキン公式仕様・価格.com 10畳用上位（量販店モデル・JIS期間913kWh）"
+    },
+    {
+      "id": "daikin-s286atcs-w",
+      "name": "S286ATCS-W",
+      "brand": "ダイキン",
+      "searchKeyword": "ダイキン S286ATCS-W",
+      "roomSizeTatami": 10,
+      "rankInSize": 9,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 94300,
+      "annualKwh": 913,
+      "apf": 5.8,
+      "energyAchievementPct": 88,
+      "hasAutoClean": true,
+      "bestFor": [
+        "ダイキンの自動フィルター掃除付きを10万円以下で買いたい人",
+        "コンパクト室内機で清潔機能も重視する人"
+      ],
+      "cons": [
+        "期間消費電力量は標準Eシリーズと同等（913kWh）",
+        "エントリー機より約¥32,000高い"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "天井気流（風ないス運転）＋フィルター自動掃除搭載",
+          "ダイキン中位クラスとして価格が手頃"
+        ],
+        "regretPoints": [
+          "省エネ達成率は88%で電気代は上位機より高め",
+          "定期的なダストボックス確認は必要"
+        ],
+        "checkBeforeBuy": "電気代を下げたいなら省エネ達成率100%以上の機種と比較してください。"
+      },
+      "specSourceNote": "ダイキン公式仕様・価格.com 10畳用上位（CXシリーズ・自動掃除付）"
+    },
+    {
+      "id": "toshiba-ras-2816tl",
+      "name": "RAS-2816TL",
+      "brand": "東芝",
+      "searchKeyword": "東芝 RAS-2816TL",
+      "roomSizeTatami": 10,
+      "rankInSize": 10,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "平行型",
+      "upfrontPrice": 63800,
+      "annualKwh": 913,
+      "apf": 5.8,
+      "energyAchievementPct": 88,
+      "hasAutoClean": false,
+      "bestFor": [
+        "東芝の低価格10畳用で初期費用を抑えたい人",
+        "基本冷暖房のみのシンプル機を求める人"
+      ],
+      "cons": [
+        "自動お掃除・高度センサーは非搭載",
+        "省エネ性能は標準クラス"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "白くまくんと並ぶ6万円台前半の手頃な本体価格",
+          "コンパクトサイズで設置しやすい"
+        ],
+        "regretPoints": [
+          "静音性や気流のきめ細かさは上位機と差がある",
+          "フィルターは手動掃除が必要"
+        ],
+        "checkBeforeBuy": "RAS-AJ2826Sと工事費込みの総額で比較してください。"
+      },
+      "specSourceNote": "東芝公式仕様・価格.com 10畳用上位（JIS期間913kWh・APF5.8）"
+    },
+    {
+      "id": "daikin-s406atep-w",
+      "name": "S406ATEP-W",
+      "brand": "ダイキン",
+      "searchKeyword": "ダイキン S406ATEP-W",
+      "roomSizeTatami": 14,
+      "rankInSize": 1,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "エルバー型",
+      "upfrontPrice": 106000,
+      "annualKwh": 1544,
+      "apf": 4.9,
+      "energyAchievementPct": 74,
+      "hasAutoClean": false,
+      "bestFor": [
+        "14畳200Vで信頼性の高いダイキン標準機を買いたい人",
+        "使用時間が短く初期費用を抑えたい人"
+      ],
+      "cons": [
+        "1,544kWh/年のため10年電気代が高くなりやすい",
+        "フィルター自動お掃除は非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "コンパクトな室内機と50℃対応の高いタフネス性",
+          "10万円台前半でダイキン200V機が導入できる"
+        ],
+        "regretPoints": [
+          "毎日長時間使うリビングでは省エネ上位機との10年差が逆転しやすい",
+          "200Vエルバー型コンセントが必要"
+        ],
+        "checkBeforeBuy": "リビングで長時間使う場合はMSZ-ZXV4026S・S406ATRPと10年総額で比べてください。"
+      },
+      "specSourceNote": "ダイキン公式仕様・価格.com 14畳用1位（JIS期間1,544kWh・APF4.9）"
+    },
+    {
+      "id": "hitachi-ras-aj4026d",
+      "name": "白くまくん RAS-AJ4026D",
+      "brand": "日立",
+      "searchKeyword": "日立 RAS-AJ4026D",
+      "roomSizeTatami": 14,
+      "rankInSize": 2,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "タンデム型",
+      "upfrontPrice": 85500,
+      "annualKwh": 1544,
+      "apf": 4.9,
+      "energyAchievementPct": 74,
+      "hasAutoClean": false,
+      "bestFor": [
+        "14畳200Vを8万円台で導入したい価格重視派",
+        "余計な機能なしのシンプル機が好みの人"
+      ],
+      "cons": [
+        "年間1,544kWhで長時間運用だと電気代がかさむ",
+        "自動お掃除・センサー類は非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "国内大手の14畳用200Vモデルで圧倒的な本体最安級",
+          "シンプルな構造で扱いやすい"
+        ],
+        "regretPoints": [
+          "200Vタンデム型プラグの適合確認が必須",
+          "省エネ上位機と10年総額で比べると電気代差が大きい"
+        ],
+        "checkBeforeBuy": "既存コンセントがタンデム型かエルバー型か確認してください。"
+      },
+      "specSourceNote": "日立公式仕様・価格.com 14畳用2位（JIS期間1,544kWh・APF4.9）"
+    },
+    {
+      "id": "mitsubishi-msz-zxv4026s-w",
+      "name": "霧ヶ峰 MSZ-ZXV4026S-W",
+      "brand": "三菱電機",
+      "searchKeyword": "三菱電機 MSZ-ZXV4026S-W",
+      "roomSizeTatami": 14,
+      "rankInSize": 3,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "エルバー型",
+      "upfrontPrice": 161000,
+      "annualKwh": 1146,
+      "apf": 6.6,
+      "energyAchievementPct": 100,
+      "hasAutoClean": true,
+      "bestFor": [
+        "10年総額で元が取れる高省エネ14畳リビング機が欲しい人",
+        "左右独立気流とムーブアイmirA.I.+で快適性を高めたい人"
+      ],
+      "cons": [
+        "初期費用は16万円台でエントリー機より約¥55,000〜¥75,000高い",
+        "室内機の奥行がやや大きい"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "年間1,146kWhと低く、標準機との差（年398kWh）で10年電気代が約12万円安くなる",
+          "フィルター自動お掃除・はずせるボディで清潔維持も優秀"
+        ],
+        "regretPoints": [
+          "購入時の初期出費は大きめ",
+          "設置スペース・耐荷重を事前チェック推奨"
+        ],
+        "checkBeforeBuy": "量販店モデルZW4026Sより約¥28,000安く、住設ルートで非常に人気です。"
+      },
+      "specSourceNote": "三菱電機公式仕様・価格.com 14畳用3位（JIS期間1,146kWh・達成率100%）"
+    },
+    {
+      "id": "mitsubishi-msz-gv4026s-w",
+      "name": "霧ヶ峰 MSZ-GV4026S-W",
+      "brand": "三菱電機",
+      "searchKeyword": "三菱電機 MSZ-GV4026S-W",
+      "roomSizeTatami": 14,
+      "rankInSize": 4,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "タンデム型",
+      "upfrontPrice": 94300,
+      "annualKwh": 1544,
+      "apf": 4.9,
+      "energyAchievementPct": 74,
+      "hasAutoClean": false,
+      "bestFor": [
+        "9万円台前半で霧ヶ峰14畳200Vを導入したい人",
+        "夏冬とも使用時間が短めな部屋向け"
+      ],
+      "cons": [
+        "期間消費電力量1,544kWh（達成率74%）のため電気代が高い",
+        "自動フィルター掃除は非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "50℃対応STRONG冷房で真夏のリビングも安心",
+          "コンパクトで10万円を切る価格が魅力"
+        ],
+        "regretPoints": [
+          "10年間の電気代が47万円超になり、ZXVやS406ATRPに総額で逆転されやすい",
+          "タンデム型コンセントが必要"
+        ],
+        "checkBeforeBuy": "1日8時間以上使うリビングでは10年TCOの差を必ずご確認ください。"
+      },
+      "specSourceNote": "三菱電機公式仕様・価格.com 14畳用4位（JIS期間1,544kWh・APF4.9・達成率74%）"
+    },
+    {
+      "id": "mitsubishi-msz-zw4026s-w",
+      "name": "霧ヶ峰 MSZ-ZW4026S-W",
+      "brand": "三菱電機",
+      "searchKeyword": "三菱電機 MSZ-ZW4026S-W",
+      "roomSizeTatami": 14,
+      "rankInSize": 5,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "エルバー型",
+      "upfrontPrice": 189680,
+      "annualKwh": 1146,
+      "apf": 6.6,
+      "energyAchievementPct": 100,
+      "hasAutoClean": true,
+      "bestFor": [
+        "量販店流通の最上位霧ヶ峰を長期保証付きで買いたい人",
+        "省エネ性と快適気流の両方を求めるリビング向け"
+      ],
+      "cons": [
+        "住設モデルZXV4026Sと基本省エネ性能は同じで約¥28,600割高",
+        "初期費用は約19万円"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "年間1,146kWhの高省エネで10年総額はエントリー機を下回る",
+          "量販店での購入・延長保証の付けやすさ"
+        ],
+        "regretPoints": [
+          "ネット購入ならZXV4026Sの方が総額でお得",
+          "室内機のサイズは大きめ"
+        ],
+        "checkBeforeBuy": "工事店を別途手配できるならMSZ-ZXV4026Sも比較してください。"
+      },
+      "specSourceNote": "三菱電機公式仕様・価格.com 14畳用5位（量販店モデル・JIS期間1,146kWh）"
+    },
+    {
+      "id": "daikin-s406atrp-w",
+      "name": "うるさらX S406ATRP-W",
+      "brand": "ダイキン",
+      "searchKeyword": "ダイキン S406ATRP-W",
+      "roomSizeTatami": 14,
+      "rankInSize": 6,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "エルバー型",
+      "upfrontPrice": 209800,
+      "annualKwh": 1036,
+      "apf": 7.3,
+      "energyAchievementPct": 110,
+      "hasAutoClean": true,
+      "bestFor": [
+        "10年総額の省エネ効率（APF7.3・1,036kWh）を最重視する人",
+        "無給水加湿・換気機能まで1台にまとめたいリビング向け"
+      ],
+      "cons": [
+        "初期費用が約21万円と高額",
+        "加湿ホースが太く設置条件（壁穴径・室外機スペース）に制約がある"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "14畳クラス屈指の省エネ性能（標準機比で年508kWh削減）",
+          "冬の無給水加湿とさらら除湿で通年快適"
+        ],
+        "regretPoints": [
+          "配管穴が小さい賃貸・マンションでは取付不可の場合あり",
+          "室内外機とも重量・サイズが大きい"
+        ],
+        "checkBeforeBuy": "壁穴径と加湿ホースの通し可否、追加工事費を必ず確認してください。"
+      },
+      "specSourceNote": "ダイキン公式仕様・価格.com 14畳用6位（JIS期間1,036kWh・APF7.3・達成率110%）"
+    },
+    {
+      "id": "daikin-s406atcp-w",
+      "name": "S406ATCP-W",
+      "brand": "ダイキン",
+      "searchKeyword": "ダイキン S406ATCP-W",
+      "roomSizeTatami": 14,
+      "rankInSize": 7,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "エルバー型",
+      "upfrontPrice": 112780,
+      "annualKwh": 1544,
+      "apf": 4.9,
+      "energyAchievementPct": 74,
+      "hasAutoClean": true,
+      "bestFor": [
+        "11万円台でダイキンの自動フィルター掃除付き14畳機が欲しい人",
+        "リビングでコンパクトな設置性を重視する人"
+      ],
+      "cons": [
+        "期間消費電力量は1,544kWh（達成率74%）で省エネ性は低め",
+        "長時間運転では高省エネ機との電気代差が大きくなる"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "S406ATEPに+¥6,780程度で自動お掃除・天井気流が付く高コスパ",
+          "ダイキンらしい安定した品質"
+        ],
+        "regretPoints": [
+          "省エネ投資回収を重視するならZXV4026Sの方が有利",
+          "エルバー型コンセント対応が必要"
+        ],
+        "checkBeforeBuy": "運転時間が短い部屋なら自動お掃除付きとして好バランスです。"
+      },
+      "specSourceNote": "ダイキン公式仕様・価格.com 14畳用7位（CXシリーズ・自動掃除付）"
+    },
+    {
+      "id": "panasonic-cs-406dj2-w",
+      "name": "エオリア CS-406DJ2-W",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック CS-406DJ2-W",
+      "roomSizeTatami": 14,
+      "rankInSize": 8,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "タンデム型",
+      "upfrontPrice": 93610,
+      "annualKwh": 1544,
+      "apf": 4.9,
+      "energyAchievementPct": 74,
+      "hasAutoClean": false,
+      "bestFor": [
+        "9万円台前半でナノイーX・無線LAN内蔵の14畳機が欲しい人",
+        "アプリ操作を重視しつつ本体価格を抑えたい人"
+      ],
+      "cons": [
+        "年間1,544kWhで省エネ性能はエントリークラス",
+        "フィルター自動お掃除は非搭載"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "10万円未満でナノイーXと標準スマホ連携を完備",
+          "シンプルで扱いやすいデザイン"
+        ],
+        "regretPoints": [
+          "10年総額は省エネ上位機より高くなりやすい",
+          "タンデム型コンセントの確認が必須"
+        ],
+        "checkBeforeBuy": "使用時間が長い部屋では高APFモデルとの10年差もご確認ください。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com 14畳用8位（ナノイーX・JIS期間1,544kWh）"
+    },
+    {
+      "id": "panasonic-cs-ex406d2-w",
+      "name": "エオリア CS-EX406D2-W",
+      "brand": "パナソニック",
+      "searchKeyword": "パナソニック CS-EX406D2-W",
+      "roomSizeTatami": 14,
+      "rankInSize": 9,
+      "modelYear": 2026,
+      "voltage": "200V",
+      "plugType": "エルバー型",
+      "upfrontPrice": 146000,
+      "annualKwh": 1376,
+      "apf": 5.5,
+      "energyAchievementPct": 83,
+      "hasAutoClean": true,
+      "bestFor": [
+        "自動お掃除・ナノイーX・奥行きコンパクトを中価格帯で欲しい人",
+        "標準機より少し電気代を抑えたい人"
+      ],
+      "cons": [
+        "ZXV4026S（1,146kWh）と比べると省エネ性能で差がある",
+        "本体価格は14万円台半ば"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "奥行が抑えられていてリビングに圧迫感が出にくい",
+          "無線LAN内蔵・自動お掃除の使い勝手が高い"
+        ],
+        "regretPoints": [
+          "10年総額ではMSZ-ZXV4026Sの方が逆転して安くなる",
+          "エルバー型コンセントが必要"
+        ],
+        "checkBeforeBuy": "設置奥行きが最優先でなければZXV4026Sとも比較してください。"
+      },
+      "specSourceNote": "パナソニック公式仕様・価格.com 14畳用9位（JIS期間1,376kWh・APF5.5）"
+    },
+    {
+      "id": "general-as-c406t",
+      "name": "ノクリア AS-C406T",
+      "brand": "ゼネラル",
+      "searchKeyword": "ノクリア AS-C406T",
+      "roomSizeTatami": 14,
+      "rankInSize": 10,
+      "modelYear": 2026,
+      "voltage": "100V",
+      "plugType": "アイエル型",
+      "upfrontPrice": 89800,
+      "annualKwh": 1544,
+      "apf": 4.9,
+      "energyAchievementPct": 74,
+      "hasAutoClean": false,
+      "bestFor": [
+        "200V工事をせずに100Vで14畳用を設置したい人",
+        "横幅728mmの超コンパクト室内機が必要な人"
+      ],
+      "cons": [
+        "期間消費電力量は1,544kWhと標準クラス",
+        "アイエル型（100V 20A）コンセント確認が必要"
+      ],
+      "buyerInsights": {
+        "praisePoints": [
+          "カーテンレール干渉を避けやすい業界最小クラスの幅728mm",
+          "8万円台で100V設置ができる希少な14畳機"
+        ],
+        "regretPoints": [
+          "長時間リビング運転では高省エネ機と電気代差が大きい",
+          "フィルター自動お掃除は非搭載"
+        ],
+        "checkBeforeBuy": "100V 20Aアイエル型コンセントの対応可否を事前に確認してください。"
+      },
+      "specSourceNote": "ゼネラル公式仕様・価格.com 14畳用10位（100V・幅728mm・JIS期間1,544kWh）"
+    }
+  ]
+}

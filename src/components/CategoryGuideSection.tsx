@@ -6,6 +6,55 @@ interface CategoryGuideSectionProps {
 }
 
 export function CategoryGuideSection({ category }: CategoryGuideSectionProps) {
+  if (category === "aircons") {
+    return (
+      <section
+        id="guide"
+        aria-labelledby="guide-heading"
+        className="rounded-2xl border border-line-subtle bg-surface p-4 shadow-card sm:p-6"
+      >
+        <div className="flex items-center gap-2">
+          <BookOpen className="h-4 w-4 shrink-0 text-accent-text" />
+          <h2
+            id="guide-heading"
+            className="text-base font-bold text-ink-primary sm:text-lg"
+          >
+            エアコンの選び方・畳数別の省エネ損益分岐ガイド
+          </h2>
+        </div>
+
+        <div className="mt-4 space-y-4 text-xs leading-relaxed text-ink-secondary sm:text-sm">
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              1. エアコン選びで外せない3つのポイント
+            </h3>
+            <p className="mt-1.5">
+              エアコンは10年以上使う大型家電のため、①設置する部屋の広さ（6畳・10畳・14畳）と気密性に合った冷暖房能力を選ぶこと、②本体価格だけでなく標準取付工事費と10年間の電気代（JIS期間消費電力量）を合算した実質総額で比較すること、③既存の電源電圧（100V／200V）とコンセント形状（平行・アイエル・タンデム・エルバー）を事前確認することの3点が重要です。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              2. 6畳用と14畳用で「省エネ投資」の結論は真逆になる
+            </h3>
+            <p className="mt-1.5">
+              寝室などの6畳用はスタンダード機種同士の期間消費電力量差が小さく、初期価格の安いモデル（RAS-AJ2226S等）が10年総額でも有利になりやすいです。一方、家族が集まるリビングの14畳用（200V）では、エントリー機（1,544kWh/年）と省エネ上位機（1,036〜1,146kWh/年）で年間約400〜500kWh（10年間で¥120,000〜¥157,000相当）の電気代差が生まれるため、本体が高くても省エネ達成率100%以上の機種（MSZ-ZXV4026S等）が10年総額で逆転しやすくなります。
+            </p>
+          </div>
+
+          <div>
+            <h3 className="font-bold text-ink-primary">
+              3. 当シミュレーターの計算前提条件
+            </h3>
+            <p className="mt-1.5">
+              各メーカー公式のJIS C 9612:2013「期間消費電力量（kWh/年）」に使用頻度係数と電気代単価（初期値31円/kWh）・使用年数を掛けて電気代総額を算出し、本体参考価格および標準取付工事費目安（ON/OFF切替可）と合算しています。電圧切替や配管延長などの追加工事費・既存機リサイクル料は含まれないため、購入前に見積もり条件とあわせてご確認ください。
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
   if (category === "vacuums") {
     return (
       <section

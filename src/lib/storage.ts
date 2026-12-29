@@ -146,3 +146,13 @@ export function buildVacuumComparisonId(
 ): string {
   return `vac_${productId}_${years}y_${minutesPerDay}m_${daysPerWeek}d_${electricityRate}r`;
 }
+
+export function buildAirconComparisonId(
+  productId: string,
+  years: number,
+  usageFactor: number,
+  electricityRate: number,
+  includeInstallFee: boolean
+): string {
+  return `ac_${productId}_${years}y_${usageFactor.toFixed(1)}x_${electricityRate}r_${includeInstallFee ? "in" : "ex"}`;
+}
