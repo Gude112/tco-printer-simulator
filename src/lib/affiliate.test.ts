@@ -199,4 +199,28 @@ describe("アフィリエイトリンク一括生成 (src/lib/affiliate.ts)", ()
     expect(links.yahoo).toContain("sid=1234567");
     expect(links.yahoo).toContain("pid=765432100");
   });
+
+  it("getRakutenAffiliateUrl とデフォルト設定で全プリンターの楽天リンクが直提携形式になる", async () => {
+    const { DEFAULT_RAKUTEN_AFFILIATE_ID, getRakutenAffiliateUrl } =
+      await import("@/config/affiliate");
+    const url = getRakutenAffiliateUrl("MFC-J7110CDW");
+    const expectedSearch =
+      "https://search.rakuten.co.jp/search/mall/MFC-J7110CDW/";
+    expect(url).toBe(
+      `https://hb.afl.rakuten.co.jp/hgc/${DEFAULT_RAKUTEN_AFFILIATE_ID}/?pc=${encodeURIComponent(expectedSearch)}`
+    );
+
+    const defaultCfg = getRuntimeAffiliateConfig({});
+    expect(defaultCfg.rakuten.mode).toBe("direct");
+    expect(defaultCfg.rakuten.affiliateId).toBe(
+      "5b9ec8d0.c365af34.5b9ec8d1.8d42e04b"
+    );
+
+    for (const product of catalog.products) {
+      const links = buildProductAffiliateLinks(product, defaultCfg);
+      expect(links.rakuten).toMatch(
+        /^https:\/\/hb\.afl\.rakuten\.co\.jp\/hgc\/5b9ec8d0\.c365af34\.5b9ec8d1\.8d42e04b\/\?pc=/
+      );
+    }
+  });
 });

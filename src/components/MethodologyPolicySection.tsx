@@ -13,6 +13,7 @@ import {
   getCategoryDefaultElectricityRate,
   getCategoryLastUpdated,
 } from "@/lib/compare";
+import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/config/disclosures";
 import type { CompareCategorySlug } from "@/types/compare";
 
 interface MethodologyPolicySectionProps {
@@ -166,11 +167,12 @@ export function MethodologyPolicySection({
                 当サイトはステルスマーケティングや案件レビューを根拠にせず、メーカー公開スペックと透明な計算式のみから実質総額を算出しています。
               </li>
               <li>
-                サイト内の「Amazonで確認」「楽天で確認」「Yahoo!で確認」リンクにはアフィリエイトプログラム（PR）が含まれており、適格販売により紹介料を得る場合があります。
+                {AMAZON_ASSOCIATE_DISCLOSURE}
+                「Amazonで確認」「楽天で確認」「Yahoo!で確認」リンクにはアフィリエイトプログラム（PR）が含まれています。
               </li>
               <li>
                 <span className="font-semibold text-ink-primary">
-                  広告・報酬の有無や料率は、計算結果・比較ロジック・ランキング順位に一切影響しません。
+                  適格販売により収入を得ていますが、広告・報酬の有無や料率は計算ロジック・比較結果・ランキング順位に一切影響しません。
                 </span>
               </li>
             </ul>

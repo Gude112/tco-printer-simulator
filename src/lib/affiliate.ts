@@ -1,5 +1,6 @@
 import {
   AFFILIATE_CONFIG,
+  getRakutenAffiliateUrl,
   type AffiliateConfig,
   type MoshimoMallConfig,
 } from "@/config/affiliate";
@@ -64,7 +65,7 @@ export function buildRakutenSearchUrl(
   if (config.rakuten.mode === "direct") {
     const affiliateId = config.rakuten.affiliateId.trim();
     if (affiliateId) {
-      return `https://hb.afl.rakuten.co.jp/hgc/${encodeURIComponent(affiliateId)}/?pc=${encodeURIComponent(baseSearchUrl)}`;
+      return getRakutenAffiliateUrl(trimmed, affiliateId);
     }
   }
 

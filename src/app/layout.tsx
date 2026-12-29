@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { A8LinkManager } from "@/components/A8LinkManager";
 import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import { getRuntimeAnalyticsConfig, getRuntimeSiteUrl } from "@/config/runtime";
 import "./globals.css";
@@ -77,6 +78,11 @@ export default function RootLayout({
 
   return (
     <html lang="ja">
+      <head>
+        {/* A8.net Link Manager */}
+        <A8LinkManager />
+        {/* ここに今後 NAINS AFFILIATE (LinkSwitch) のコードを追加予定 */}
+      </head>
       <body className="min-h-screen overflow-x-clip">
         {children}
         <GoogleAnalytics measurementId={gaMeasurementId} />

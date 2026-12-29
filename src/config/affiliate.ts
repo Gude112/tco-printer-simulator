@@ -57,6 +57,31 @@ function readDynamicEnv(
   return typeof value === "string" ? value.trim() : fallback;
 }
 
+export const DEFAULT_RAKUTEN_AFFILIATE_ID =
+  "5b9ec8d0.c365af34.5b9ec8d1.8d42e04b";
+
+export const RAKUTEN_AFFILIATE_ID = readDynamicEnv(
+  process.env,
+  "NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID",
+  DEFAULT_RAKUTEN_AFFILIATE_ID
+) || DEFAULT_RAKUTEN_AFFILIATE_ID;
+
+/**
+ * 楽天アフィリエイトの検索結果リンクを自動生成する。
+ * 1. 型番・キーワードを encodeURIComponent でエンコード
+ * 2. 楽天市場の検索結果URLを組み立てる
+ * 3. 検索結果URLを再エンコードして hb.afl.rakuten.co.jp/hgc/{ID}/?pc=... を返す
+ */
+export function getRakutenAffiliateUrl(
+  keyword: string,
+  affiliateId: string = RAKUTEN_AFFILIATE_ID
+): string {
+  const encodedKeyword = encodeURIComponent(keyword.trim());
+  const searchUrl = `https://search.rakuten.co.jp/search/mall/${encodedKeyword}/`;
+  const resolvedId = affiliateId.trim() || DEFAULT_RAKUTEN_AFFILIATE_ID;
+  return `https://hb.afl.rakuten.co.jp/hgc/${encodeURIComponent(resolvedId)}/?pc=${encodeURIComponent(searchUrl)}`;
+}
+
 /**
  * 実行時（Cloud Run環境変数）からアフィリエイト設定を読み取る。
  * Server Component から呼び出すことで、Docker再ビルドなしで環境変数変更を即時反映できる。
@@ -83,9 +108,11 @@ export function getRuntimeAffiliateConfig(
       mode: readMode(
         readDynamicEnv(env, "NEXT_PUBLIC_RAKUTEN_AFFILIATE_MODE"),
         ["moshimo", "direct", "search_only"] as const,
-        "moshimo"
+        "direct"
       ),
-      affiliateId: readDynamicEnv(env, "NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID"),
+      affiliateId:
+        readDynamicEnv(env, "NEXT_PUBLIC_RAKUTEN_AFFILIATE_ID") ||
+        DEFAULT_RAKUTEN_AFFILIATE_ID,
       moshimo: {
         a_id: readDynamicEnv(env, "NEXT_PUBLIC_MOSHIMO_RAKUTEN_A_ID"),
         p_id: readDynamicEnv(env, "NEXT_PUBLIC_MOSHIMO_RAKUTEN_P_ID", "54"),

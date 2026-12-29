@@ -1,4 +1,5 @@
 import { ExternalLink, ShieldCheck, UserRound } from "lucide-react";
+import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/config/disclosures";
 
 interface SiteFooterProps {
   disclaimer: string;
@@ -44,8 +45,11 @@ export function SiteFooter({ disclaimer, lastUpdated }: SiteFooterProps) {
         <p className="mt-1.5 text-[11px] leading-relaxed text-ink-secondary sm:text-xs">
           {disclaimer}
         </p>
-        <p className="mt-2 text-[11px] leading-relaxed text-ink-secondary sm:text-xs">
-          当サイトは、Amazonアソシエイト・もしもアフィリエイト・楽天アフィリエイト・バリューコマース等のアフィリエイトプログラム（PR）に参加しており、適格販売により紹介料を得る場合があります。なお、ランキングの並び順および試算金額はすべて公開スペックと計算式のみに基づいて自動算出しており、紹介料の有無や料率による順位操作は一切行っていません。
+        <p className="mt-2 text-[11px] font-semibold leading-relaxed text-ink-primary sm:text-xs">
+          {AMAZON_ASSOCIATE_DISCLOSURE}
+        </p>
+        <p className="mt-1.5 text-[11px] leading-relaxed text-ink-secondary sm:text-xs">
+          当サイトは、Amazonアソシエイト・もしもアフィリエイト・楽天アフィリエイト・バリューコマース等のアフィリエイトプログラム（PR）に参加しており、適格販売により収入を得ています。なお、ランキングの並び順および試算金額はすべて公開スペックと計算式のみに基づいて自動算出しており、広告・報酬の有無や料率は計算ロジックや比較結果に一切影響しません。
         </p>
         <p className="mt-1.5 text-[11px] leading-relaxed text-ink-secondary sm:text-xs">
           試算結果は調査時点（{lastUpdated}
