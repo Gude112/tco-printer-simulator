@@ -70,6 +70,20 @@ const CATALOG_SPECS = [
       "energyAchievementPct",
     ],
   },
+  {
+    file: "airPurifiers.json",
+    categorySlug: "air-purifiers",
+    requiredProductFields: [
+      "roomClass",
+      "rankInClass",
+      "maxAreaTatami",
+      "purifierType",
+      "powerWattsSilent",
+      "powerWattsStandard",
+      "powerWattsTurbo",
+      "annualConsumableCost",
+    ],
+  },
 ];
 
 function isValidIsoDate(value) {

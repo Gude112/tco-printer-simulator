@@ -4,6 +4,7 @@ import Link from "next/link";
 import {
   Bookmark,
   Droplets,
+  Fan,
   Headphones,
   Info,
   LogIn,
@@ -21,7 +22,8 @@ export type SimulatorCategory =
   | "microwaves"
   | "earbuds"
   | "vacuums"
-  | "aircons";
+  | "aircons"
+  | "air-purifiers";
 
 interface HeaderProps {
   categoryName: string;
@@ -48,6 +50,7 @@ const CATEGORY_TABS: Array<{
   { id: "earbuds", href: "/earbuds", label: "イヤホン" },
   { id: "vacuums", href: "/vacuums", label: "掃除機" },
   { id: "aircons", href: "/aircons", label: "エアコン" },
+  { id: "air-purifiers", href: "/air-purifiers", label: "空気清浄機" },
 ];
 
 export function Header({
@@ -73,7 +76,9 @@ export function Header({
             ? Wind
             : activeCategory === "aircons"
               ? Snowflake
-              : Printer;
+              : activeCategory === "air-purifiers"
+                ? Fan
+                : Printer;
 
   return (
     <header className="border-b border-line-subtle bg-header/90 backdrop-blur-md">
@@ -105,7 +110,9 @@ export function Header({
                         ? Wind
                         : tab.id === "aircons"
                           ? Snowflake
-                          : Printer;
+                          : tab.id === "air-purifiers"
+                            ? Fan
+                            : Printer;
               return (
                 <Link
                   key={tab.id}

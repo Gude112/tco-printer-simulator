@@ -1,0 +1,629 @@
+{
+  "category": "空気清浄機",
+  "categorySlug": "air-purifiers",
+  "lastUpdated": "2026-12-28",
+  "defaultElectricityRate": 31,
+  "defaultSimulation": {
+    "years": 5,
+    "mode": "standard",
+    "dailyHours": 16
+  },
+  "disclaimer": "試算結果は価格.com売れ筋ランキング（2026年12月時点）および各メーカー公開仕様に基づく参考値です。2026年に適用床面積の新基準（JEM1467:2026）へ移行したモデルと旧基準モデルが混在しており、新基準モデルは同じ能力でも畳数表記が小さめになる場合があります。フィルター寿命は1日8時間・タバコ5本等の標準試験条件に基づく目安で、実使用環境や加湿機能の併用状況により交換時期・電気代は変動します。",
+  "products": [
+    {
+      "id": "dyson-hp10-ww",
+      "name": "Purifier Hot+Cool Gen1 HP10 WW",
+      "brand": "Dyson",
+      "searchKeyword": "Dyson Purifier Hot Cool Gen1 HP10 WW",
+      "roomClass": "compact",
+      "rankInClass": 1,
+      "maxAreaTatami": 8,
+      "areaStandardNote": "8畳（30分）",
+      "purifierType": "fan_heater",
+      "filterTypeLabel": "HEPA・活性炭一体型",
+      "filterLifeYears": 5,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2024,
+      "upfrontPrice": 39600,
+      "powerWattsSilent": 4,
+      "powerWattsStandard": 18,
+      "powerWattsTurbo": 50,
+      "annualConsumableCost": 1540,
+      "consumableNote": "純正一体型フィルター(965432-01) ¥7,700 ÷ 交換目安5年",
+      "bestFor": [
+        "1台3役（空気清浄・扇風機・ヒーター）で省スペースにしたい",
+        "PM0.1レベルの微細粒子対応モデルが欲しい"
+      ],
+      "cons": [
+        "温風ヒーター使用時（最大1,400W）は電気代が大きく増加する（本試算は空気清浄/涼風モードのみ）",
+        "強運転時は運転音がやや大きめ"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋1位（2026年12月） / ダイソン公式仕様（涼風2〜50W・純正フィルター¥7,700）"
+    },
+    {
+      "id": "daikin-mc557a-w",
+      "name": "ストリーマ空気清浄機 MC557A-W",
+      "brand": "DAIKIN",
+      "searchKeyword": "MC557A-W",
+      "roomClass": "compact",
+      "rankInClass": 2,
+      "maxAreaTatami": 16,
+      "areaStandardNote": "新基準JEM1467:2026",
+      "purifierType": "standard",
+      "filterTypeLabel": "TAFU（静電HEPA）",
+      "filterLifeYears": 10,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2026,
+      "upfrontPrice": 41547,
+      "powerWattsSilent": 6,
+      "powerWattsStandard": 16,
+      "powerWattsTurbo": 49,
+      "annualConsumableCost": 0,
+      "consumableNote": "TAFUフィルター10年交換不要目安（環境により早期交換あり）",
+      "bestFor": [
+        "加湿の水入れ・手入れが不要なコンパクト機を選びたい",
+        "脱臭・花粉対策とフィルター長寿命を重視したい"
+      ],
+      "cons": [
+        "加湿機能は非搭載",
+        "新基準表記のため畳数だけ見ると旧機種より小さく見える"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋2位（2026年12月） / ダイキン公式仕様（しずか6W・標準16W・ターボ49W）"
+    },
+    {
+      "id": "sharp-kc-40th7-w",
+      "name": "加湿空気清浄機 KC-40TH7-W",
+      "brand": "SHARP",
+      "searchKeyword": "KC-40TH7-W",
+      "roomClass": "compact",
+      "rankInClass": 3,
+      "maxAreaTatami": 18,
+      "areaStandardNote": "旧基準",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "集じん・脱臭一体型",
+      "filterLifeYears": 2,
+      "hasHumidifier": true,
+      "tankCapacityL": 2.5,
+      "releaseYear": 2022,
+      "upfrontPrice": 16828,
+      "powerWattsSilent": 3,
+      "powerWattsStandard": 11,
+      "powerWattsTurbo": 27,
+      "annualConsumableCost": 1100,
+      "consumableNote": "集じん・脱臭一体型フィルター交換目安（環境差あり・年額目安）",
+      "bestFor": [
+        "本体価格を抑えて寝室・子ども部屋に加湿付きで置きたい",
+        "静音性と低消費電力を両立したい"
+      ],
+      "cons": [
+        "加湿タンクは2.5Lで乾燥時は給水回数が増えやすい",
+        "上位機と比べるとセンサー精度・脱臭力はシンプル"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋10位（2026年12月） / シャープ公式仕様目安（静音3W・中11W・強27W）"
+    },
+    {
+      "id": "airdog-x1d",
+      "name": "Airdog X1D",
+      "brand": "Airdog",
+      "searchKeyword": "Airdog X1D",
+      "roomClass": "compact",
+      "rankInClass": 4,
+      "maxAreaTatami": 7,
+      "areaStandardNote": "約7畳（30分）",
+      "purifierType": "standard",
+      "filterTypeLabel": "TPA（水洗い式）",
+      "filterLifeYears": null,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2024,
+      "upfrontPrice": 77000,
+      "powerWattsSilent": 6.7,
+      "powerWattsStandard": 10.5,
+      "powerWattsTurbo": 20,
+      "annualConsumableCost": 0,
+      "consumableNote": "フィルター交換不要（定期水洗いメンテナンスが必要）",
+      "bestFor": [
+        "フィルター交換費用ゼロ＆省スペースでデスク横・寝室に置きたい",
+        "0.0146μm微細粒子対応・数値モニター付きを好む"
+      ],
+      "cons": [
+        "本体価格が同畳数クラスで突出して高い",
+        "TPAフィルターの水洗い乾燥の手間がかかる"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋20位（2026年12月） / Airdog公式仕様（Sleep 6.7W・L2 10.51W・L4 20W）"
+    },
+    {
+      "id": "panasonic-f-ml4000b",
+      "name": "ジアイーノ F-ML4000B",
+      "brand": "Panasonic",
+      "searchKeyword": "F-ML4000B ジアイーノ",
+      "roomClass": "compact",
+      "rankInClass": 5,
+      "maxAreaTatami": 18,
+      "areaStandardNote": "除菌・脱臭適用18畳",
+      "purifierType": "deodorizer",
+      "filterTypeLabel": "保護エレメント（HEPA）・塩タブレット",
+      "filterLifeYears": 3.5,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2024,
+      "upfrontPrice": 60000,
+      "powerWattsSilent": 6,
+      "powerWattsStandard": 15,
+      "powerWattsTurbo": 35,
+      "annualConsumableCost": 2500,
+      "consumableNote": "塩タブレット＋保護エレメント（寿命3.5年）の年間目安",
+      "bestFor": [
+        "ペット臭・玄関臭・介護臭など強力な空間除菌脱臭を重視したい",
+        "A4サイズ程度の省スペースで置きたい"
+      ],
+      "cons": [
+        "本体価格が高く、定期的な水入れ・トレー洗浄が必要",
+        "塩タブレット等の継続消耗品コストが発生する"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋23位（2026年12月） / パナソニック公開情報ベース目安"
+    },
+    {
+      "id": "daikin-mck557a",
+      "name": "加湿ストリーマ MCK557A",
+      "brand": "DAIKIN",
+      "searchKeyword": "MCK557A",
+      "roomClass": "compact",
+      "rankInClass": 6,
+      "maxAreaTatami": 16,
+      "areaStandardNote": "新基準JEM1467:2026",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "TAFU（静電HEPA）",
+      "filterLifeYears": 10,
+      "hasHumidifier": true,
+      "tankCapacityL": 2.7,
+      "releaseYear": 2026,
+      "upfrontPrice": 50440,
+      "powerWattsSilent": 6,
+      "powerWattsStandard": 16,
+      "powerWattsTurbo": 72,
+      "annualConsumableCost": 0,
+      "consumableNote": "TAFU・抗菌加湿フィルターとも10年交換不要目安",
+      "bestFor": [
+        "スリムタワー型で加湿しながらも清浄力を落としたくない",
+        "10年交換不要フィルターでランニング費を抑えたい"
+      ],
+      "cons": [
+        "ターボ運転時は消費電力が大きめ",
+        "本体価格はシャープの同サイズ帯より高め"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋24位（2026年12月） / ダイキン公式仕様目安（新基準16畳）"
+    },
+    {
+      "id": "sharp-fu-u40",
+      "name": "Purefit FU-U40",
+      "brand": "SHARP",
+      "searchKeyword": "FU-U40",
+      "roomClass": "compact",
+      "rankInClass": 7,
+      "maxAreaTatami": 18,
+      "areaStandardNote": "旧基準",
+      "purifierType": "standard",
+      "filterTypeLabel": "HEPA（ダブルフィルター）",
+      "filterLifeYears": 2,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2025,
+      "upfrontPrice": 25559,
+      "powerWattsSilent": 3,
+      "powerWattsStandard": 12,
+      "powerWattsTurbo": 29,
+      "annualConsumableCost": 2200,
+      "consumableNote": "交換目安2年の専用フィルター代（年間換算目安）",
+      "bestFor": [
+        "両側吸引のコンパクトデザインを寝室・個室に置きたい",
+        "加湿器を別持ちしていて純粋な空気清浄機が欲しい"
+      ],
+      "cons": [
+        "フィルター交換目安が2年と短く維持費がかかりやすい",
+        "加湿機能は非搭載"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋25位（2026年12月） / シャープ公式公開情報目安"
+    },
+    {
+      "id": "sharp-kc-w50-w",
+      "name": "加湿空気清浄機 KC-W50-W",
+      "brand": "SHARP",
+      "searchKeyword": "KC-W50-W",
+      "roomClass": "compact",
+      "rankInClass": 8,
+      "maxAreaTatami": 13,
+      "areaStandardNote": "新基準JEM1467:2026",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "HEPAフィルター",
+      "filterLifeYears": 10,
+      "hasHumidifier": true,
+      "tankCapacityL": 2.0,
+      "releaseYear": 2026,
+      "upfrontPrice": 37504,
+      "powerWattsSilent": 3,
+      "powerWattsStandard": 13,
+      "powerWattsTurbo": 50,
+      "annualConsumableCost": 540,
+      "consumableNote": "10年目安HEPAフィルター代を年額換算した参考値",
+      "bestFor": [
+        "最新の2026年モデルで加湿付きの定番シリーズを選びたい",
+        "10年寿命フィルターで長期維持費を抑えたい"
+      ],
+      "cons": [
+        "タンク容量が2.0Lでやや小さめ",
+        "発売直後のため旧モデル（KC-T50等）より割高"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋26位（2026年12月） / シャープ公式公開情報目安"
+    },
+    {
+      "id": "panasonic-f-px55d",
+      "name": "空気清浄機 F-PX55D",
+      "brand": "Panasonic",
+      "searchKeyword": "F-PX55D",
+      "roomClass": "compact",
+      "rankInClass": 9,
+      "maxAreaTatami": 15,
+      "areaStandardNote": "新基準JEM1467:2026",
+      "purifierType": "standard",
+      "filterTypeLabel": "HEPAフィルター",
+      "filterLifeYears": 2,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2026,
+      "upfrontPrice": 34008,
+      "powerWattsSilent": 5,
+      "powerWattsStandard": 13,
+      "powerWattsTurbo": 45,
+      "annualConsumableCost": 2500,
+      "consumableNote": "交換目安2年の専用フィルター代（年間換算目安）",
+      "bestFor": [
+        "ナノイー搭載の加湿なしモデルで花粉・ハウスダスト対策をしたい",
+        "前面メンテナンス対応の省スペース機が欲しい"
+      ],
+      "cons": [
+        "フィルター交換目安が2年と短く長期では消耗品費が積み上がる"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋29位（2026年12月） / パナソニック公式公開情報目安"
+    },
+    {
+      "id": "daikin-acm557a-w",
+      "name": "ストリーマ空気清浄機 ACM557A-W",
+      "brand": "DAIKIN",
+      "searchKeyword": "ACM557A-W",
+      "roomClass": "compact",
+      "rankInClass": 10,
+      "maxAreaTatami": 16,
+      "areaStandardNote": "新基準JEM1467:2026",
+      "purifierType": "standard",
+      "filterTypeLabel": "TAFU（静電HEPA）",
+      "filterLifeYears": 10,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2026,
+      "upfrontPrice": 36999,
+      "powerWattsSilent": 6,
+      "powerWattsStandard": 16,
+      "powerWattsTurbo": 49,
+      "annualConsumableCost": 0,
+      "consumableNote": "TAFUフィルター10年交換不要目安（住宅設備店流通モデル）",
+      "bestFor": [
+        "MC557Aと同等性能を少しでも安く購入したい",
+        "10年交換不要フィルターの省メンテ機を選びたい"
+      ],
+      "cons": [
+        "住宅設備ルート品のため流通在庫によって価格が変動しやすい",
+        "加湿機能は非搭載"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋30位（2026年12月） / ダイキン公式仕様（定格49W・標準16W・しずか6W）"
+    },
+    {
+      "id": "sharp-kc-t50-w",
+      "name": "加湿空気清浄機 KC-T50-W",
+      "brand": "SHARP",
+      "searchKeyword": "KC-T50-W",
+      "roomClass": "large",
+      "rankInClass": 1,
+      "maxAreaTatami": 23,
+      "areaStandardNote": "旧基準",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "静電HEPAフィルター",
+      "filterLifeYears": 10,
+      "hasHumidifier": true,
+      "tankCapacityL": 2.5,
+      "releaseYear": 2024,
+      "upfrontPrice": 21980,
+      "powerWattsSilent": 3,
+      "powerWattsStandard": 13,
+      "powerWattsTurbo": 54,
+      "annualConsumableCost": 540,
+      "consumableNote": "FZ-D50HF等（参考¥5,388）÷ 交換目安10年",
+      "bestFor": [
+        "リビング向けの加湿空気清浄機をコスパ最優先で選びたい",
+        "本体価格2万円台前半と10年フィルターを両立したい"
+      ],
+      "cons": [
+        "タンク容量2.5Lのため広いリビングの冬場は給水頻度が高め",
+        "プラズマクラスター7000のエントリー機"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋3位（2026年12月） / シャープ公式公開仕様目安"
+    },
+    {
+      "id": "daikin-mc757a-w",
+      "name": "ストリーマ空気清浄機 MC757A-W",
+      "brand": "DAIKIN",
+      "searchKeyword": "MC757A-W",
+      "roomClass": "large",
+      "rankInClass": 2,
+      "maxAreaTatami": 22,
+      "areaStandardNote": "新基準JEM1467:2026",
+      "purifierType": "standard",
+      "filterTypeLabel": "TAFU（静電HEPA）",
+      "filterLifeYears": 10,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2026,
+      "upfrontPrice": 53480,
+      "powerWattsSilent": 8,
+      "powerWattsStandard": 20,
+      "powerWattsTurbo": 70,
+      "annualConsumableCost": 0,
+      "consumableNote": "TAFUフィルター10年交換不要目安",
+      "bestFor": [
+        "加湿不要でリビングに大風量の空気清浄機を置きたい",
+        "ニオイ分解力・タフネスと省スペース性を重視したい"
+      ],
+      "cons": [
+        "本体価格が5万円超とやや高め",
+        "加湿機能は非搭載"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋4位（2026年12月） / ダイキン公式仕様目安（新基準22畳）"
+    },
+    {
+      "id": "airdog-x5d",
+      "name": "Airdog X5D",
+      "brand": "Airdog",
+      "searchKeyword": "Airdog X5D",
+      "roomClass": "large",
+      "rankInClass": 3,
+      "maxAreaTatami": 24,
+      "areaStandardNote": "24畳（30分）",
+      "purifierType": "standard",
+      "filterTypeLabel": "TPA（水洗い式）",
+      "filterLifeYears": null,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2022,
+      "upfrontPrice": 149600,
+      "powerWattsSilent": 12,
+      "powerWattsStandard": 18,
+      "powerWattsTurbo": 55,
+      "annualConsumableCost": 0,
+      "consumableNote": "フィルター交換不要（定期水洗いメンテナンスが必要）",
+      "bestFor": [
+        "CO2センサー付き＆フィルター買い替え不要のフラッグシップ機が欲しい",
+        "リビングやオフィスで長期使用したい"
+      ],
+      "cons": [
+        "初期費用が約15万円と非常に高く、TCO回収には長期が必要",
+        "電極・フィルターの水洗い清掃に手間がかかる"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋5位（2026年12月） / Airdog公式仕様（Sleep 12W・L2 18W）"
+    },
+    {
+      "id": "sharp-kc-u50-w",
+      "name": "加湿空気清浄機 KC-U50-W",
+      "brand": "SHARP",
+      "searchKeyword": "KC-U50-W",
+      "roomClass": "large",
+      "rankInClass": 4,
+      "maxAreaTatami": 23,
+      "areaStandardNote": "旧基準",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "静電HEPAフィルター",
+      "filterLifeYears": 10,
+      "hasHumidifier": true,
+      "tankCapacityL": 2.5,
+      "releaseYear": 2025,
+      "upfrontPrice": 23800,
+      "powerWattsSilent": 3,
+      "powerWattsStandard": 13,
+      "powerWattsTurbo": 54,
+      "annualConsumableCost": 540,
+      "consumableNote": "FZ-D50HF等（参考¥5,388）÷ 交換目安10年",
+      "bestFor": [
+        "2025年発売の定番薄型モデルで手頃にリビング対応したい",
+        "KC-T50と在庫・価格を見比べて新しい型を選びたい"
+      ],
+      "cons": [
+        "加湿タンク容量2.5Lは広めのLDKではこまめな給水が必要"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋6位（2026年12月） / シャープ公式公開仕様目安"
+    },
+    {
+      "id": "sharp-ki-ux75",
+      "name": "加湿空気清浄機 KI-UX75",
+      "brand": "SHARP",
+      "searchKeyword": "KI-UX75",
+      "roomClass": "large",
+      "rankInClass": 5,
+      "maxAreaTatami": 34,
+      "areaStandardNote": "旧基準",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "静電HEPAフィルター",
+      "filterLifeYears": 10,
+      "hasHumidifier": true,
+      "tankCapacityL": 3.2,
+      "releaseYear": 2025,
+      "upfrontPrice": 54800,
+      "powerWattsSilent": 6,
+      "powerWattsStandard": 25,
+      "powerWattsTurbo": 80,
+      "annualConsumableCost": 700,
+      "consumableNote": "10年目安HEPA・脱臭フィルター等の年額換算参考値",
+      "bestFor": [
+        "プラズマクラスターNEXT搭載のハイグレード機をLDKに置きたい",
+        "加湿量900mL/h級のパワフル加湿とAI自動運転を重視したい"
+      ],
+      "cons": [
+        "本体サイズ・重量が大きめ",
+        "標準運転の消費電力は23畳機よりやや高い"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋7位（2026年12月） / シャープ公式公開仕様目安"
+    },
+    {
+      "id": "daikin-mck505a-w",
+      "name": "加湿ストリーマ MCK505A-W",
+      "brand": "DAIKIN",
+      "searchKeyword": "MCK505A-W",
+      "roomClass": "large",
+      "rankInClass": 6,
+      "maxAreaTatami": 22,
+      "areaStandardNote": "旧基準（新基準15畳相当）",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "静電HEPAフィルター",
+      "filterLifeYears": 10,
+      "hasHumidifier": true,
+      "tankCapacityL": 2.7,
+      "releaseYear": 2024,
+      "upfrontPrice": 29007,
+      "powerWattsSilent": 6,
+      "powerWattsStandard": 16,
+      "powerWattsTurbo": 57,
+      "annualConsumableCost": 0,
+      "consumableNote": "集じん・抗菌加湿フィルター10年交換不要目安",
+      "bestFor": [
+        "ダイキンのスリムタワー型加湿ストリーマを3万円以下で導入したい",
+        "壁際設置しやすいL字プラグ・省スペース設計を重視したい"
+      ],
+      "cons": [
+        "新基準では15畳相当のため超大型LDKには風量不足の可能性"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋8位（2026年12月） / ダイキン公式仕様目安（最大57W）"
+    },
+    {
+      "id": "panasonic-f-px60c-w",
+      "name": "空気清浄機 F-PX60C-W",
+      "brand": "Panasonic",
+      "searchKeyword": "F-PX60C-W",
+      "roomClass": "large",
+      "rankInClass": 7,
+      "maxAreaTatami": 27,
+      "areaStandardNote": "旧基準",
+      "purifierType": "standard",
+      "filterTypeLabel": "静電HEPAフィルター",
+      "filterLifeYears": 10,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2025,
+      "upfrontPrice": 25690,
+      "powerWattsSilent": 5,
+      "powerWattsStandard": 14,
+      "powerWattsTurbo": 49,
+      "annualConsumableCost": 0,
+      "consumableNote": "静電HEPA・脱臭フィルター10年交換不要目安",
+      "bestFor": [
+        "加湿なし・27畳対応で2万円台半ばの高コスパ機を探している",
+        "床上吸引で花粉・ハウスダスト対策と前面お手入れを重視したい"
+      ],
+      "cons": [
+        "加湿機能は非搭載",
+        "上位ナノイーXではなく標準ナノイー搭載"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋9位（2026年12月） / パナソニック公式公開情報目安"
+    },
+    {
+      "id": "daikin-mck556a",
+      "name": "加湿ストリーマ MCK556A",
+      "brand": "DAIKIN",
+      "searchKeyword": "MCK556A",
+      "roomClass": "large",
+      "rankInClass": 8,
+      "maxAreaTatami": 25,
+      "areaStandardNote": "旧基準",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "TAFU（静電HEPA）",
+      "filterLifeYears": 10,
+      "hasHumidifier": true,
+      "tankCapacityL": 2.7,
+      "releaseYear": 2025,
+      "upfrontPrice": 47800,
+      "powerWattsSilent": 6,
+      "powerWattsStandard": 17,
+      "powerWattsTurbo": 70,
+      "annualConsumableCost": 0,
+      "consumableNote": "TAFU・抗菌加湿フィルター10年交換不要目安",
+      "bestFor": [
+        "スリムタワー型で加湿500mL/時＆25畳対応の定番機を選びたい",
+        "給水タンクが上部配置で取り外しやすい機種を好む"
+      ],
+      "cons": [
+        "旧モデルMCK505AやシャープKC-T50と比べると初期費用は高め"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋10位（2026年12月） / ダイキン公式仕様目安"
+    },
+    {
+      "id": "sharp-ki-us50",
+      "name": "加湿空気清浄機 KI-US50",
+      "brand": "SHARP",
+      "searchKeyword": "KI-US50",
+      "roomClass": "large",
+      "rankInClass": 9,
+      "maxAreaTatami": 23,
+      "areaStandardNote": "旧基準",
+      "purifierType": "humidifying",
+      "filterTypeLabel": "静電HEPA・ダブル脱臭",
+      "filterLifeYears": 10,
+      "hasHumidifier": true,
+      "tankCapacityL": 2.7,
+      "releaseYear": 2025,
+      "upfrontPrice": 32992,
+      "powerWattsSilent": 4,
+      "powerWattsStandard": 14,
+      "powerWattsTurbo": 55,
+      "annualConsumableCost": 540,
+      "consumableNote": "10年目安HEPAフィルター代を年額換算した参考値",
+      "bestFor": [
+        "プラズマクラスター25000搭載の薄型スリム機を3万円台で買いたい",
+        "加湿内部洗浄で手入れの手間を減らしたい"
+      ],
+      "cons": [
+        "KC-U50より本体価格が約9千円高い"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋12位（2026年12月） / シャープ公式公開仕様目安"
+    },
+    {
+      "id": "sharp-fp-w70-w",
+      "name": "Purefit FP-W70-W",
+      "brand": "SHARP",
+      "searchKeyword": "FP-W70-W",
+      "roomClass": "large",
+      "rankInClass": 10,
+      "maxAreaTatami": 21,
+      "areaStandardNote": "新基準JEM1467:2026",
+      "purifierType": "standard",
+      "filterTypeLabel": "HEPAフィルター",
+      "filterLifeYears": 10,
+      "hasHumidifier": false,
+      "tankCapacityL": null,
+      "releaseYear": 2026,
+      "upfrontPrice": 44000,
+      "powerWattsSilent": 4,
+      "powerWattsStandard": 18,
+      "powerWattsTurbo": 55,
+      "annualConsumableCost": 0,
+      "consumableNote": "10年交換不要フィルター目安",
+      "bestFor": [
+        "2026年発売のスタイリッシュな加湿なしリビング機を選びたい",
+        "水タンク管理なしで10年フィルターを使いたい"
+      ],
+      "cons": [
+        "加湿機能は非搭載",
+        "発売直後のため旧基準のF-PX60C等より割高"
+      ],
+      "specSourceNote": "価格.com空気清浄機売れ筋13位（2026年12月） / シャープ公式公開情報目安（新基準21畳）"
+    }
+  ]
+}
