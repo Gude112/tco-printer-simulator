@@ -14,6 +14,8 @@ import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
+import { CategoryFaqSection } from "@/components/CategoryFaqSection";
+import { CrossCategoryLinks } from "@/components/CrossCategoryLinks";
 import { SiteFooter } from "@/components/SiteFooter";
 import type { AffiliateConfig } from "@/config/affiliate";
 import type { FirebasePublicConfig } from "@/config/runtime";
@@ -371,6 +373,13 @@ export function AirPurifierSimulatorApp({
         </section>
 
         <MethodologyPolicySection />
+
+        {/* よくある質問（FAQ＋JSON-LD） */}
+        <CategoryFaqSection category="air-purifiers" />
+
+        {/* 他ジャンル回遊リンク */}
+        <CrossCategoryLinks currentCategory="air-purifiers" />
+
         <SiteFooter
           disclaimer={catalog.disclaimer}
           lastUpdated={catalog.lastUpdated}

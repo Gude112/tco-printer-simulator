@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 const catalog = vacuumsCatalogJson as VacuumCatalog;
 
 const pageTitle =
-  "コードレス掃除機 実質トータルコスト（TCO）シミュレーター｜1万円以上15機種・1万円未満5機種を比較";
+  "掃除機の実質コスト（TCO）比較シミュレーター｜本体＋バッテリー・紙パック代を試算｜家電TCO検証ラボ";
 const pageDescription =
-  "価格.com上位の1万円以上コードレス掃除機15機種と1万円未満の定番5機種（計20機種）を、本体価格＋紙パック等の消耗品費＋充電電気代で比較できる無料シミュレーター。";
+  "コードレス・キャニスター掃除機を本体価格＋バッテリー交換・紙パック等の維持費まで含めた実質総額（TCO）で比較。掃除頻度に合わせて維持費の安い機種がわかります。";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();
@@ -32,7 +32,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: "ja_JP",
-      siteName: "実質トータルコスト（TCO）シミュレーター",
+      siteName: "家電TCO検証ラボ",
       title: pageTitle,
       description: pageDescription,
       url: "/vacuums",
@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: "コードレス掃除機 実質トータルコスト（TCO）シミュレーター",
+          alt: pageTitle,
         },
       ],
     },

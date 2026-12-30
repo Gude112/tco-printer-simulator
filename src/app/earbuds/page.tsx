@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 const catalog = earbudsCatalogJson as EarbudsCatalog;
 
 const pageTitle =
-  "ワイヤレスイヤホン 実質トータルコスト（TCO）シミュレーター｜1万円以上・1万円未満の人気各10機種を比較";
+  "ワイヤレスイヤホン実質コスト（TCO）比較｜バッテリー劣化・買い替え費も試算｜家電TCO検証ラボ";
 const pageDescription =
-  "価格.com売れ筋（1万円以上トップ10＋1万円未満トップ10）の完全ワイヤレスイヤホン20機種を、本体価格とバッテリー劣化による買い替え想定コストで比較できる無料シミュレーター。";
+  "人気ワイヤレスイヤホンを本体価格＋バッテリー寿命による買い替え想定費用で比較。1日の再生時間や使用予定年数から実質総額（TCO）を自動計算します。";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();
@@ -32,7 +32,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: "ja_JP",
-      siteName: "実質トータルコスト（TCO）シミュレーター",
+      siteName: "家電TCO検証ラボ",
       title: pageTitle,
       description: pageDescription,
       url: "/earbuds",
@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: "ワイヤレスイヤホン 実質トータルコスト（TCO）シミュレーター",
+          alt: pageTitle,
         },
       ],
     },

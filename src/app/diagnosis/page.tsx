@@ -14,9 +14,9 @@ const VALID_CATEGORIES = new Set<CompareCategorySlug>([
 ]);
 
 const pageTitle =
-  "隠れコスト＆買い替え損益分岐診断（30秒）｜家電TCO検証ラボ";
+  "家電TCOかんたん診断｜使い方に合う実質最安家電をチェック｜家電TCO検証ラボ";
 const pageDescription =
-  "今使っているプリンター・加湿器・電子レンジ・イヤホン・掃除機の維持費（電気代・消耗品・電池劣化）と、買い替えた場合の損益分岐点（回収予定年月）を30秒で診断できます。";
+  "家族構成や使用頻度から、本体価格だけでなく電気代・消耗品費まで含めて本当にコスパの良い家電を診断します。";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();

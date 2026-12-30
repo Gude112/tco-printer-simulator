@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 const catalog = microwaveCatalogJson as MicrowaveCatalog;
 
 const pageTitle =
-  "電子レンジ・オーブンレンジ 実質トータルコスト（TCO）シミュレーター｜単機能・オーブン・スチームを比較";
+  "電子レンジ・オーブンレンジ実質コスト（TCO）比較｜本体＋電気代を試算｜家電TCO検証ラボ";
 const pageDescription =
-  "価格.com売れ筋トップ15機種の本体価格と年間消費電力量ベースの電気代を合算し、単機能・オーブン・スチームや容量別（〜20L / 21〜27L / 30L〜）に実質コスパを比較できる無料シミュレーター。";
+  "単機能レンジからオーブンレンジまで、本体価格と年間の電気代を合算した実質トータルコスト（TCO）で比較。温め頻度に合わせて長期的に得する機種を探せます。";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();
@@ -32,7 +32,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: "ja_JP",
-      siteName: "実質トータルコスト（TCO）シミュレーター",
+      siteName: "家電TCO検証ラボ",
       title: pageTitle,
       description: pageDescription,
       url: "/microwaves",
@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: "電子レンジ・オーブンレンジ 実質トータルコスト（TCO）シミュレーター",
+          alt: pageTitle,
         },
       ],
     },

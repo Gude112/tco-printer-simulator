@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 const catalog = airPurifiersCatalogJson as AirPurifierCatalog;
 
 const pageTitle =
-  "空気清浄機 実質トータルコスト（TCO）シミュレーター｜〜20畳・21畳〜の人気各10機種を比較";
+  "空気清浄機の実質コスト（TCO）比較シミュレーター｜本体＋電気代・フィルター交換費を試算｜家電TCO検証ラボ";
 const pageDescription =
-  "価格.com売れ筋（〜20畳の寝室・個室向け10機種／21畳〜のリビング向け10機種・計20機種）の空気清浄機を、本体参考価格＋フィルター等消耗品費＋電気代で比較できる無料シミュレーター。";
+  "空気清浄機・加湿空気清浄機を、本体価格＋24時間運転の電気代＋集じん・脱臭・加湿フィルター交換費の実質総額（TCO）で比較。長く使うほどお得な機種がわかります。";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();
@@ -32,7 +32,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: "ja_JP",
-      siteName: "実質トータルコスト（TCO）シミュレーター",
+      siteName: "家電TCO検証ラボ",
       title: pageTitle,
       description: pageDescription,
       url: "/air-purifiers",
@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: "空気清浄機 実質トータルコスト（TCO）シミュレーター",
+          alt: pageTitle,
         },
       ],
     },

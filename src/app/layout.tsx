@@ -7,9 +7,9 @@ import "./globals.css";
 export const dynamic = "force-dynamic";
 
 const siteTitle =
-  "実質トータルコスト（TCO）シミュレーター｜家庭用・SOHOプリンター複合機";
+  "プリンター実質コスト（TCO）比較シミュレーター｜本体＋インク代・電気代を試算｜家電TCO検証ラボ";
 const siteDescription =
-  "本体価格だけでなく、使用年数に応じたインク代・電気代を合算して実質コスパの良いプリンター複合機を透明な計算根拠とともに比較できる無料シミュレーター。";
+  "家庭用・SOHO向けプリンター複合機を、本体価格だけでなくインク代・電気代まで含めた実質総額（TCO）で自動比較。印刷枚数や使用年数に合わせて本当に安い1台がわかります。";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();
@@ -42,7 +42,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: "ja_JP",
-      siteName: "実質トータルコスト（TCO）シミュレーター",
+      siteName: "家電TCO検証ラボ",
       title: siteTitle,
       description: siteDescription,
       url: "/",
@@ -51,7 +51,7 @@ export function generateMetadata(): Metadata {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: "実質トータルコスト（TCO）シミュレーター — 本体価格＋インク代＋電気代を合算比較",
+          alt: siteTitle,
         },
       ],
     },

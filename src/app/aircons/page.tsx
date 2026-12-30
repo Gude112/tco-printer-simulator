@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 const catalog = airconsCatalogJson as AirconCatalog;
 
 const pageTitle =
-  "エアコン 実質トータルコスト（TCO）シミュレーター｜6畳・10畳・14畳の人気各10機種を比較";
+  "エアコン実質コスト（TCO）比較シミュレーター｜本体＋10年分の冷暖房電気代を試算｜家電TCO検証ラボ";
 const pageDescription =
-  "価格.com売れ筋（6畳用・10畳用・14畳用 各トップ10・計30機種）のエアコンを、本体価格＋標準取付工事費＋10年間のJIS期間電気代で比較できる無料シミュレーター。";
+  "省エネ上位機とスタンダード機のエアコンを、本体価格＋長期の冷暖房電気代を含めた実質総額（TCO）で比較。稼働時間や畳数に合わせて元が取れる1台を自動試算します。";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();
@@ -32,7 +32,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: "ja_JP",
-      siteName: "実質トータルコスト（TCO）シミュレーター",
+      siteName: "家電TCO検証ラボ",
       title: pageTitle,
       description: pageDescription,
       url: "/aircons",
@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: "エアコン 実質トータルコスト（TCO）シミュレーター",
+          alt: pageTitle,
         },
       ],
     },

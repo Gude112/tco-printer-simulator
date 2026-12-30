@@ -9,9 +9,9 @@ export const dynamic = "force-dynamic";
 const catalog = humidifierCatalogJson as HumidifierCatalog;
 
 const pageTitle =
-  "加湿器 実質トータルコスト（TCO）シミュレーター｜スチーム・ハイブリッド・気化・超音波を比較";
+  "加湿器の実質コスト（TCO）比較シミュレーター｜本体＋電気代・フィルター代を試算｜家電TCO検証ラボ";
 const pageDescription =
-  "本体価格だけでなく、使用年数・稼働時間に応じた電気代とフィルター等の消耗品費を合算して実質コスパの良い加湿器を比較できる無料シミュレーター。";
+  "スチーム式・ハイブリッド式・気化式などの人気加湿器を、本体価格＋電気代＋消耗品費の実質総額（TCO）で比較。運転時間や使い方に合うコスパ最強機を自動試算します。";
 
 export function generateMetadata(): Metadata {
   const siteUrl = getRuntimeSiteUrl();
@@ -32,7 +32,7 @@ export function generateMetadata(): Metadata {
     openGraph: {
       type: "website",
       locale: "ja_JP",
-      siteName: "実質トータルコスト（TCO）シミュレーター",
+      siteName: "家電TCO検証ラボ",
       title: pageTitle,
       description: pageDescription,
       url: "/humidifiers",
@@ -41,7 +41,7 @@ export function generateMetadata(): Metadata {
           url: "/og-image.png",
           width: 1200,
           height: 630,
-          alt: "加湿器 実質トータルコスト（TCO）シミュレーター",
+          alt: pageTitle,
         },
       ],
     },
