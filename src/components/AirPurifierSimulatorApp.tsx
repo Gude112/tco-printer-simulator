@@ -28,15 +28,16 @@ import {
 } from "@/lib/airPurifierTco";
 import { trackShareXClick } from "@/lib/analytics";
 import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
+import { buildAirPurifierXShareUrl } from "@/lib/share";
 import {
   deleteComparisonItem,
   loadSavedComparisons,
   saveComparisonItem,
 } from "@/lib/storage";
-import { formatYen } from "@/lib/tco";
 import type {
   AirPurifierCatalog,
   AirPurifierFilters,
+  AirPurifierRoomClassFilter,
   AirPurifierSimulationParams,
   AirPurifierTcoBreakdown,
 } from "@/types/airPurifier";
@@ -47,6 +48,8 @@ interface AirPurifierSimulatorAppProps {
   siteUrl: string;
   affiliateConfig: AffiliateConfig;
   firebaseConfig: FirebasePublicConfig | null;
+  initialParams?: AirPurifierSimulationParams;
+  initialRoomClass?: AirPurifierRoomClassFilter;
 }
 
 export function AirPurifierSimulatorApp({
@@ -54,6 +57,8 @@ export function AirPurifierSimulatorApp({
   siteUrl,
   affiliateConfig,
   firebaseConfig,
+  initialParams,
+  initialRoomClass,
 }: AirPurifierSimulatorAppProps) {
   const firebaseEnabled = isFirebaseConfigValid(firebaseConfig);
   const defaultParams = useMemo<AirPurifierSimulationParams>(
@@ -66,11 +71,13 @@ export function AirPurifierSimulatorApp({
     [catalog]
   );
 
-  const [params, setParams] =
-    useState<AirPurifierSimulationParams>(defaultParams);
-  const [filters, setFilters] = useState<AirPurifierFilters>(
-    DEFAULT_AIR_PURIFIER_FILTERS
+  const [params, setParams] = useState<AirPurifierSimulationParams>(
+    () => initialParams ?? defaultParams
   );
+  const [filters, setFilters] = useState<AirPurifierFilters>(() => ({
+    ...DEFAULT_AIR_PURIFIER_FILTERS,
+    ...(initialRoomClass !== undefined ? { roomClass: initialRoomClass } : {}),
+  }));
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -163,10 +170,13 @@ export function AirPurifierSimulatorApp({
 
   const xShareUrl = useMemo(() => {
     if (ranked.length === 0) return null;
-    const top = ranked[0];
-    const text = `空気清浄機TCO検証（${conditionSummary}）で最安は「${top.product.brand} ${top.product.name}」（実質総額 ${formatYen(top.totalCost)}）でした！ #家電TCO検証ラボ`;
-    return `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(sharePageUrl)}`;
-  }, [ranked, conditionSummary, sharePageUrl]);
+    return buildAirPurifierXShareUrl({
+      params,
+      topBreakdown: ranked[0],
+      pageUrl: sharePageUrl,
+      roomClass: filters.roomClass,
+    });
+  }, [params, filters.roomClass, ranked, sharePageUrl]);
 
   const savedIdSet = useMemo(
     () => new Set(savedItems.map((item) => item.id)),

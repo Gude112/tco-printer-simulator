@@ -47,6 +47,7 @@ export function generateMetadata({
   }
 
   const canonicalPath = `/compare/${entry.slug}`;
+  const ogImageUrl = `/og?category=${encodeURIComponent(entry.category)}&title=${encodeURIComponent(entry.metaTitle)}`;
   return {
     metadataBase,
     title: entry.metaTitle,
@@ -61,13 +62,15 @@ export function generateMetadata({
       title: entry.metaTitle,
       description: entry.metaDescription,
       url: canonicalPath,
-      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+      images: [
+        { url: ogImageUrl, width: 1200, height: 630, alt: entry.metaTitle },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: entry.metaTitle,
       description: entry.metaDescription,
-      images: ["/og-image.png"],
+      images: [ogImageUrl],
     },
   };
 }

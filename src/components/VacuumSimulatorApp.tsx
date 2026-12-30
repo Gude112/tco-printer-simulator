@@ -46,6 +46,7 @@ interface VacuumSimulatorAppProps {
   siteUrl: string;
   affiliateConfig: AffiliateConfig;
   firebaseConfig: FirebasePublicConfig | null;
+  initialParams?: VacuumSimulationParams;
 }
 
 export function VacuumSimulatorApp({
@@ -53,6 +54,7 @@ export function VacuumSimulatorApp({
   siteUrl,
   affiliateConfig,
   firebaseConfig,
+  initialParams,
 }: VacuumSimulatorAppProps) {
   const firebaseEnabled = isFirebaseConfigValid(firebaseConfig);
   const defaultParams = useMemo<VacuumSimulationParams>(
@@ -65,7 +67,9 @@ export function VacuumSimulatorApp({
     [catalog]
   );
 
-  const [params, setParams] = useState<VacuumSimulationParams>(defaultParams);
+  const [params, setParams] = useState<VacuumSimulationParams>(
+    () => initialParams ?? defaultParams
+  );
   const [filters, setFilters] = useState<VacuumFilters>(DEFAULT_VACUUM_FILTERS);
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);

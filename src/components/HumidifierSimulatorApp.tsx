@@ -51,6 +51,7 @@ interface HumidifierSimulatorAppProps {
   siteUrl: string;
   affiliateConfig: AffiliateConfig;
   firebaseConfig: FirebasePublicConfig | null;
+  initialParams?: HumidifierSimulationParams;
 }
 
 export function HumidifierSimulatorApp({
@@ -58,6 +59,7 @@ export function HumidifierSimulatorApp({
   siteUrl,
   affiliateConfig,
   firebaseConfig,
+  initialParams,
 }: HumidifierSimulatorAppProps) {
   const firebaseEnabled = isFirebaseConfigValid(firebaseConfig);
   const defaultParams = useMemo<HumidifierSimulationParams>(
@@ -71,8 +73,9 @@ export function HumidifierSimulatorApp({
     [catalog]
   );
 
-  const [params, setParams] =
-    useState<HumidifierSimulationParams>(defaultParams);
+  const [params, setParams] = useState<HumidifierSimulationParams>(
+    () => initialParams ?? defaultParams
+  );
   const [filters, setFilters] = useState<HumidifierFilters>(
     INITIAL_HUMIDIFIER_FILTERS
   );

@@ -41,6 +41,7 @@ interface TcoSimulatorAppProps {
   siteUrl: string;
   affiliateConfig: AffiliateConfig;
   firebaseConfig: FirebasePublicConfig | null;
+  initialParams?: SimulationParams;
 }
 
 export function TcoSimulatorApp({
@@ -48,6 +49,7 @@ export function TcoSimulatorApp({
   siteUrl,
   affiliateConfig,
   firebaseConfig,
+  initialParams,
 }: TcoSimulatorAppProps) {
   const firebaseEnabled = isFirebaseConfigValid(firebaseConfig);
   const defaultParams = useMemo<SimulationParams>(
@@ -60,7 +62,9 @@ export function TcoSimulatorApp({
     [catalog]
   );
 
-  const [params, setParams] = useState<SimulationParams>(defaultParams);
+  const [params, setParams] = useState<SimulationParams>(
+    () => initialParams ?? defaultParams
+  );
   const [filters, setFilters] = useState<ProductFilters>(DEFAULT_FILTERS);
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);

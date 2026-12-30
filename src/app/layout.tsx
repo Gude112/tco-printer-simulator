@@ -48,7 +48,7 @@ export function generateMetadata(): Metadata {
       url: "/",
       images: [
         {
-          url: "/og-image.png",
+          url: "/og?category=printers",
           width: 1200,
           height: 630,
           alt: siteTitle,
@@ -59,7 +59,7 @@ export function generateMetadata(): Metadata {
       card: "summary_large_image",
       title: siteTitle,
       description: siteDescription,
-      images: ["/og-image.png"],
+      images: ["/og?category=printers"],
     },
   };
 }

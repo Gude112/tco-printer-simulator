@@ -34,6 +34,7 @@ import {
 import type {
   AirconCatalog,
   AirconFilters,
+  AirconRoomSizeFilter,
   AirconSimulationParams,
   AirconTcoBreakdown,
 } from "@/types/aircon";
@@ -44,6 +45,8 @@ interface AirconSimulatorAppProps {
   siteUrl: string;
   affiliateConfig: AffiliateConfig;
   firebaseConfig: FirebasePublicConfig | null;
+  initialParams?: AirconSimulationParams;
+  initialRoomSize?: AirconRoomSizeFilter;
 }
 
 export function AirconSimulatorApp({
@@ -51,6 +54,8 @@ export function AirconSimulatorApp({
   siteUrl,
   affiliateConfig,
   firebaseConfig,
+  initialParams,
+  initialRoomSize,
 }: AirconSimulatorAppProps) {
   const firebaseEnabled = isFirebaseConfigValid(firebaseConfig);
   const defaultParams = useMemo<AirconSimulationParams>(
@@ -64,8 +69,13 @@ export function AirconSimulatorApp({
     [catalog]
   );
 
-  const [params, setParams] = useState<AirconSimulationParams>(defaultParams);
-  const [filters, setFilters] = useState<AirconFilters>(DEFAULT_AIRCON_FILTERS);
+  const [params, setParams] = useState<AirconSimulationParams>(
+    () => initialParams ?? defaultParams
+  );
+  const [filters, setFilters] = useState<AirconFilters>(() => ({
+    ...DEFAULT_AIRCON_FILTERS,
+    ...(initialRoomSize !== undefined ? { roomSize: initialRoomSize } : {}),
+  }));
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -160,8 +170,9 @@ export function AirconSimulatorApp({
       params,
       topBreakdown: ranked[0],
       pageUrl: sharePageUrl,
+      roomSize: filters.roomSize,
     });
-  }, [params, ranked, sharePageUrl]);
+  }, [params, filters.roomSize, ranked, sharePageUrl]);
 
   const savedIdSet = useMemo(
     () => new Set(savedItems.map((item) => item.id)),

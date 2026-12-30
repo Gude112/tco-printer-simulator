@@ -2,7 +2,22 @@ import type { Metadata } from "next";
 import airPurifiersCatalogJson from "@/data/airPurifiers.json";
 import { getRuntimeSiteUrl, getServerRuntimeConfig } from "@/config/runtime";
 import { AirPurifierSimulatorApp } from "@/components/AirPurifierSimulatorApp";
-import type { AirPurifierCatalog } from "@/types/airPurifier";
+import {
+  AIR_PURIFIER_MODE_LABELS,
+  AIR_PURIFIER_ROOM_CLASS_LABELS,
+  DEFAULT_AIR_PURIFIER_FILTERS,
+  rankAirPurifiersByTco,
+} from "@/lib/airPurifierTco";
+import {
+  buildOgImagePath,
+  parseAirPurifierSearchParams,
+  type RawSearchParams,
+} from "@/lib/shareQuery";
+import { formatYen } from "@/lib/tco";
+import type {
+  AirPurifierCatalog,
+  AirPurifierSimulationParams,
+} from "@/types/airPurifier";
 
 export const dynamic = "force-dynamic";
 
@@ -13,13 +28,58 @@ const pageTitle =
 const pageDescription =
   "空気清浄機・加湿空気清浄機を、本体価格＋24時間運転の電気代＋集じん・脱臭・加湿フィルター交換費の実質総額（TCO）で比較。長く使うほどお得な機種がわかります。";
 
-export function generateMetadata(): Metadata {
+function getDefaultParams(): AirPurifierSimulationParams {
+  return {
+    years: catalog.defaultSimulation.years,
+    mode: catalog.defaultSimulation.mode,
+    dailyHours: catalog.defaultSimulation.dailyHours,
+    electricityRate: catalog.defaultElectricityRate,
+  };
+}
+
+interface AirPurifiersPageProps {
+  searchParams?: RawSearchParams;
+}
+
+export function generateMetadata({
+  searchParams,
+}: AirPurifiersPageProps): Metadata {
   const siteUrl = getRuntimeSiteUrl();
   let metadataBase: URL;
   try {
     metadataBase = new URL(siteUrl);
   } catch {
     metadataBase = new URL("http://localhost:3000");
+  }
+
+  const { params, roomClass, hasQuery } = parseAirPurifierSearchParams(
+    searchParams,
+    getDefaultParams(),
+    DEFAULT_AIR_PURIFIER_FILTERS.roomClass
+  );
+
+  let ogImage = buildOgImagePath("air-purifiers");
+  let ogTitle = pageTitle;
+  let ogDescription = pageDescription;
+
+  if (hasQuery) {
+    const [top] = rankAirPurifiersByTco(catalog.products, params, {
+      ...DEFAULT_AIR_PURIFIER_FILTERS,
+      roomClass,
+    });
+    if (top) {
+      const modeLabel = AIR_PURIFIER_MODE_LABELS[params.mode];
+      const cond = `条件：${AIR_PURIFIER_ROOM_CLASS_LABELS[roomClass]}・1日${params.dailyHours}時間・${modeLabel}・${params.years}年間`;
+      const total = `約${formatYen(top.totalCost)}`;
+      ogImage = buildOgImagePath("air-purifiers", {
+        cond,
+        top: `${top.product.brand} ${top.product.name}`,
+        total,
+        sub: "本体＋電気代＋フィルター費",
+      });
+      ogTitle = `最安は「${top.product.brand} ${top.product.name}」${total}（${params.years}年間）｜家電TCO検証ラボ`;
+      ogDescription = `${cond}の試算結果：最安は${top.product.brand} ${top.product.name}（実質総額${total}）。${pageDescription}`;
+    }
   }
 
   return {
@@ -33,29 +93,36 @@ export function generateMetadata(): Metadata {
       type: "website",
       locale: "ja_JP",
       siteName: "家電TCO検証ラボ",
-      title: pageTitle,
-      description: pageDescription,
+      title: ogTitle,
+      description: ogDescription,
       url: "/air-purifiers",
       images: [
         {
-          url: "/og-image.png",
+          url: ogImage,
           width: 1200,
           height: 630,
-          alt: pageTitle,
+          alt: ogTitle,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: pageTitle,
-      description: pageDescription,
-      images: ["/og-image.png"],
+      title: ogTitle,
+      description: ogDescription,
+      images: [ogImage],
     },
   };
 }
 
-export default function AirPurifiersPage() {
+export default function AirPurifiersPage({
+  searchParams,
+}: AirPurifiersPageProps) {
   const runtimeConfig = getServerRuntimeConfig();
+  const { params, roomClass, hasQuery } = parseAirPurifierSearchParams(
+    searchParams,
+    getDefaultParams(),
+    DEFAULT_AIR_PURIFIER_FILTERS.roomClass
+  );
 
   return (
     <AirPurifierSimulatorApp
@@ -63,6 +130,8 @@ export default function AirPurifiersPage() {
       siteUrl={runtimeConfig.siteUrl}
       affiliateConfig={runtimeConfig.affiliateConfig}
       firebaseConfig={runtimeConfig.firebaseConfig}
+      initialParams={hasQuery ? params : undefined}
+      initialRoomClass={hasQuery ? roomClass : undefined}
     />
   );
 }

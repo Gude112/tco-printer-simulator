@@ -41,13 +41,20 @@ export function generateMetadata(): Metadata {
       title: pageTitle,
       description: pageDescription,
       url: "/diagnosis",
-      images: [{ url: "/og-image.png", width: 1200, height: 630 }],
+      images: [
+        {
+          url: "/og?category=diagnosis",
+          width: 1200,
+          height: 630,
+          alt: pageTitle,
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: pageTitle,
       description: pageDescription,
-      images: ["/og-image.png"],
+      images: ["/og?category=diagnosis"],
     },
   };
 }

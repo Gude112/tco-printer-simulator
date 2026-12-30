@@ -46,6 +46,7 @@ interface EarbudsSimulatorAppProps {
   siteUrl: string;
   affiliateConfig: AffiliateConfig;
   firebaseConfig: FirebasePublicConfig | null;
+  initialParams?: EarbudsSimulationParams;
 }
 
 export function EarbudsSimulatorApp({
@@ -53,6 +54,7 @@ export function EarbudsSimulatorApp({
   siteUrl,
   affiliateConfig,
   firebaseConfig,
+  initialParams,
 }: EarbudsSimulatorAppProps) {
   const firebaseEnabled = isFirebaseConfigValid(firebaseConfig);
   const defaultParams = useMemo<EarbudsSimulationParams>(
@@ -64,7 +66,9 @@ export function EarbudsSimulatorApp({
     [catalog]
   );
 
-  const [params, setParams] = useState<EarbudsSimulationParams>(defaultParams);
+  const [params, setParams] = useState<EarbudsSimulationParams>(
+    () => initialParams ?? defaultParams
+  );
   const [filters, setFilters] = useState<EarbudsFilters>(
     DEFAULT_EARBUDS_FILTERS
   );

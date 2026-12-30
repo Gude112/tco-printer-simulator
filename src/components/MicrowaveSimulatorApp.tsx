@@ -49,6 +49,7 @@ interface MicrowaveSimulatorAppProps {
   siteUrl: string;
   affiliateConfig: AffiliateConfig;
   firebaseConfig: FirebasePublicConfig | null;
+  initialParams?: MicrowaveSimulationParams;
 }
 
 export function MicrowaveSimulatorApp({
@@ -56,6 +57,7 @@ export function MicrowaveSimulatorApp({
   siteUrl,
   affiliateConfig,
   firebaseConfig,
+  initialParams,
 }: MicrowaveSimulatorAppProps) {
   const firebaseEnabled = isFirebaseConfigValid(firebaseConfig);
   const defaultParams = useMemo<MicrowaveSimulationParams>(
@@ -67,8 +69,9 @@ export function MicrowaveSimulatorApp({
     [catalog]
   );
 
-  const [params, setParams] =
-    useState<MicrowaveSimulationParams>(defaultParams);
+  const [params, setParams] = useState<MicrowaveSimulationParams>(
+    () => initialParams ?? defaultParams
+  );
   const [filters, setFilters] = useState<MicrowaveFilters>(
     DEFAULT_MICROWAVE_FILTERS
   );
