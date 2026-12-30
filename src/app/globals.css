@@ -3,6 +3,94 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+
+  /* Canvas & Surfaces (Clean Editorial Light Theme) */
+  --bg-canvas: 248 250 252;          /* #F8FAFC */
+  --bg-header: 255 255 255;          /* #FFFFFF */
+  --bg-surface: 255 255 255;         /* #FFFFFF */
+  --bg-surface-elevated: 241 245 249;/* #F1F5F9 */
+  --bg-surface-hover: 226 232 240;   /* #E2E8F0 */
+  --bg-surface-inset: 248 250 252;   /* #F8FAFC */
+
+  /* Borders & Dividers */
+  --border-subtle: 226 232 240;      /* #E2E8F0 */
+  --border-strong: 203 213 225;      /* #CBD5E1 */
+  --border-divider: 226 232 240;     /* #E2E8F0 */
+
+  /* Text Hierarchy (High-Contrast Slate / Navy on Light) */
+  --text-primary: 15 23 42;          /* #0F172A */
+  --text-secondary: 51 65 85;        /* #334155 */
+  --text-muted: 100 116 139;         /* #64748B */
+  --text-faint: 148 163 184;         /* #94A3B8 */
+
+  /* Primary Accent (Trustworthy Deep Teal-Blue / Navy) */
+  --accent: 15 118 110;              /* #0F766E */
+  --accent-hover: 17 94 89;          /* #115E59 */
+  --accent-soft: 240 253 250;        /* #F0FDFA */
+  --accent-border: 13 148 136;       /* #0D9488 */
+  --accent-text: 15 118 110;         /* #0F766E */
+
+  /* Rank Badges (Gold / Silver / Bronze) */
+  --rank-gold: 217 119 6;            /* #D97706 */
+  --rank-gold-ink: 255 255 255;
+  --rank-silver: 100 116 139;        /* #64748B */
+  --rank-silver-ink: 255 255 255;
+  --rank-bronze: 180 83 9;           /* #B45309 */
+  --rank-bronze-ink: 255 255 255;
+
+  /* PR Notice Banner (Warm Subtle Cream) */
+  --pr-bg: 255 251 235;              /* #FFFBEB */
+  --pr-border: 253 230 138;          /* #FDE68A */
+  --pr-badge-bg: 254 243 199;        /* #FEF3C7 */
+  --pr-badge-text: 146 64 14;        /* #92400E */
+  --pr-text: 120 53 15;              /* #78350F */
+
+  /* Cost Breakdown Palette (Distinct & Readable on Light) */
+  --cost-upfront: 30 64 175;         /* #1E40AF Deep Blue */
+  --cost-upfront-bg: 239 246 255;    /* #EFF6FF */
+  --cost-upfront-border: 191 219 254;/* #BFDBFE */
+  --cost-upfront-text: 30 58 138;    /* #1E3A8A */
+
+  --cost-consumable: 217 119 6;      /* #D97706 Warm Amber */
+  --cost-consumable-bg: 255 251 235; /* #FFFBEB */
+  --cost-consumable-border: 253 230 138;/* #FDE68A */
+  --cost-consumable-text: 146 64 14; /* #92400E */
+
+  --cost-electricity: 13 148 136;    /* #0D9488 Teal */
+  --cost-electricity-bg: 240 253 250;/* #F0FDFA */
+  --cost-electricity-border: 153 246 228;/* #99F6E4 */
+  --cost-electricity-text: 17 94 89; /* #115E59 */
+
+  /* Semantic Positive / Negative / Warning Tinted Panels */
+  --tone-pos-bg: 240 253 250;        /* #F0FDFA */
+  --tone-pos-border: 153 246 228;    /* #99F6E4 */
+  --tone-pos-text: 15 118 110;       /* #0F766E */
+
+  --tone-neg-bg: 255 251 235;        /* #FFFBEB (Amber for cautions) */
+  --tone-neg-border: 253 230 138;    /* #FDE68A */
+  --tone-neg-text: 180 83 9;         /* #B45309 */
+
+  --tone-warn-text: 180 83 9;
+
+  /* 3 Major Mall CTA Buttons (High-Contrast Distinct Colors) */
+  --btn-amazon: 245 158 11;          /* #F59E0B Amber */
+  --btn-amazon-hover: 217 119 6;     /* #D97706 */
+  --btn-amazon-ink: 15 23 42;        /* #0F172A Deep Navy Ink */
+
+  --btn-rakuten: 191 0 0;            /* #BF0000 Rakuten Crimson */
+  --btn-rakuten-hover: 163 0 0;      /* #A30000 */
+
+  --btn-yahoo: 79 70 229;            /* #4F46E5 Indigo (Distinct from Rakuten) */
+  --btn-yahoo-hover: 67 56 202;      /* #4338CA */
+
+  /* Card Shadows & Canvas Glow */
+  --shadow-card: 0 2px 10px -2px rgba(15, 23, 42, 0.06), 0 1px 2px 0 rgba(15, 23, 42, 0.04);
+  --shadow-card-top: 0 8px 24px -6px rgba(15, 118, 110, 0.14), 0 0 0 1.5px rgba(13, 148, 136, 0.35);
+  --bg-glow: rgba(13, 148, 136, 0.05);
+}
+
+html.dark {
   color-scheme: dark;
 
   /* Canvas & Surfaces (Deep Navy / Slate Dark Theme) */
@@ -24,16 +112,20 @@
   --text-muted: 148 163 184;
   --text-faint: 116 134 159;
 
-  /* Primary Accent (Refined Cobalt) */
+  /* Primary Accent (Refined Cobalt / Teal-Blue) */
   --accent: 47 111 237;
   --accent-hover: 66 130 245;
   --accent-soft: 25 46 84;
   --accent-border: 59 130 246;
   --accent-text: 125 180 255;
 
-  /* Top Rank Badge (Muted Gold) */
+  /* Rank Badges */
   --rank-gold: 234 179 68;
   --rank-gold-ink: 15 23 42;
+  --rank-silver: 148 163 184;
+  --rank-silver-ink: 15 23 42;
+  --rank-bronze: 217 119 6;
+  --rank-bronze-ink: 255 255 255;
 
   /* PR Notice Banner (Muted Charcoal-Amber) */
   --pr-bg: 36 33 27;
@@ -58,22 +150,32 @@
   --cost-electricity-border: 36 92 80;
   --cost-electricity-text: 110 231 183;
 
-  /* Semantic Positive / Negative Tinted Panels */
+  /* Semantic Positive / Negative / Warning Tinted Panels */
   --tone-pos-bg: 17 44 41;
   --tone-pos-border: 34 84 74;
   --tone-pos-text: 74 222 178;
 
-  --tone-neg-bg: 46 24 33;
-  --tone-neg-border: 97 44 59;
-  --tone-neg-text: 251 132 149;
+  --tone-neg-bg: 48 36 18;
+  --tone-neg-border: 113 84 34;
+  --tone-neg-text: 251 191 36;
 
-  /* Affiliate CTA Buttons (Sophisticated Muted Tones) */
-  --btn-amazon: 35 47 68;
-  --btn-amazon-hover: 46 61 87;
-  --btn-rakuten: 148 42 58;
-  --btn-rakuten-hover: 171 50 68;
-  --btn-yahoo: 28 96 143;
-  --btn-yahoo-hover: 34 114 168;
+  --tone-warn-text: 251 191 36;
+
+  /* 3 Major Mall CTA Buttons (Dark Mode Calibrated) */
+  --btn-amazon: 245 158 11;
+  --btn-amazon-hover: 251 191 36;
+  --btn-amazon-ink: 15 23 42;
+
+  --btn-rakuten: 185 28 28;
+  --btn-rakuten-hover: 220 38 38;
+
+  --btn-yahoo: 99 102 241;
+  --btn-yahoo-hover: 129 140 248;
+
+  /* Card Shadows & Canvas Glow */
+  --shadow-card: 0 10px 30px -12px rgba(2, 6, 23, 0.72), 0 1px 0 0 rgba(148, 163, 184, 0.06) inset;
+  --shadow-card-top: 0 14px 36px -12px rgba(2, 6, 23, 0.8), 0 0 0 1px rgba(59, 130, 246, 0.35), 0 1px 0 0 rgba(147, 197, 253, 0.1) inset;
+  --bg-glow: rgba(37, 99, 235, 0.1);
 }
 
 @layer base {
@@ -87,7 +189,7 @@
     background-color: rgb(var(--bg-canvas));
     background-image: radial-gradient(
       ellipse 80% 45% at 50% 0%,
-      rgba(37, 99, 235, 0.1),
+      var(--bg-glow),
       transparent 70%
     );
     color: rgb(var(--text-primary));
@@ -95,10 +197,19 @@
   }
 }
 
+/* 横スクロールカテゴリタブのスクロールバー非表示 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* モバイルでも操作しやすいレンジスライダー */
 input[type="range"].tco-slider {
   @apply h-2 w-full cursor-pointer appearance-none rounded-lg;
-  background-color: rgb(var(--border-subtle));
+  background-color: rgb(var(--border-strong));
   accent-color: rgb(var(--accent));
 }
 
@@ -108,23 +219,23 @@ input[type="range"].tco-slider::-webkit-slider-thumb {
   height: 18px;
   width: 18px;
   border-radius: 9999px;
-  background-color: rgb(var(--accent-hover));
-  border: 2px solid rgb(var(--text-primary));
-  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.65);
+  background-color: rgb(var(--accent));
+  border: 2px solid rgb(var(--bg-surface));
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.35);
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
 input[type="range"].tco-slider::-webkit-slider-thumb:hover {
   transform: scale(1.08);
-  background-color: rgb(var(--accent-text));
+  background-color: rgb(var(--accent-hover));
 }
 
 input[type="range"].tco-slider::-moz-range-thumb {
   height: 18px;
   width: 18px;
   border-radius: 9999px;
-  background-color: rgb(var(--accent-hover));
-  border: 2px solid rgb(var(--text-primary));
-  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.65);
+  background-color: rgb(var(--accent));
+  border: 2px solid rgb(var(--bg-surface));
+  box-shadow: 0 1px 5px rgba(15, 23, 42, 0.35);
   transition: transform 0.12s ease, background-color 0.12s ease;
 }

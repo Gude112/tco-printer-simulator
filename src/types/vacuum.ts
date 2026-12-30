@@ -9,6 +9,7 @@ export interface VacuumProduct {
   name: string;
   brand: string;
   searchKeyword?: string;
+  imageUrl?: string;
   priceTier: "over10k" | "under10k";
   rankInTier: number;
   collectionType: VacuumCollectionType;

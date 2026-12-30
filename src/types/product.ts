@@ -32,6 +32,7 @@ export interface PrinterProduct {
   name: string;
   brand: string;
   searchKeyword?: string;
+  imageUrl?: string;
   inkSystem: InkSystem;
   inkModel: string;
   maxPaperSize: string;

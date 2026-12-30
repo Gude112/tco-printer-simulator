@@ -9,6 +9,7 @@ export interface EarbudsProduct {
   name: string;
   brand: string;
   searchKeyword?: string;
+  imageUrl?: string;
   priceTier: "over10k" | "under10k";
   rankInTier: number;
   formFactor: EarbudsFormFactor;

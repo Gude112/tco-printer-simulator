@@ -287,7 +287,7 @@ export function SavedComparisonsModal({
                                 mall: "amazon",
                               })
                             }
-                            className="inline-flex items-center justify-center gap-0.5 rounded-lg border border-line-strong bg-cta-amazon px-1.5 py-1.5 text-[10px] font-bold text-white transition hover:bg-cta-amazon-hover"
+                            className="inline-flex items-center justify-center gap-0.5 rounded-lg border border-cta-amazon-hover/50 bg-cta-amazon px-1.5 py-1.5 text-[10px] font-bold text-cta-amazon-ink transition hover:bg-cta-amazon-hover"
                           >
                             <span>Amazon</span>
                             <ExternalLink className="h-2.5 w-2.5 shrink-0" />

@@ -4,23 +4,23 @@ import { useState } from "react";
 import Link from "next/link";
 import {
   AlertTriangle,
-  ArrowRight,
   Bookmark,
   BookmarkCheck,
   Calculator,
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  ExternalLink,
   ShieldCheck,
 } from "lucide-react";
+import { MallAffiliateButtons } from "@/components/MallAffiliateButtons";
+import { ProductThumbnailSlot } from "@/components/ProductThumbnailSlot";
+import { RankBadge } from "@/components/RankBadge";
 import type { AffiliateConfig } from "@/config/affiliate";
 import { buildProductAffiliateLinks } from "@/lib/affiliate";
 import {
   AIR_PURIFIER_ROOM_CLASS_LABELS,
   AIR_PURIFIER_TYPE_LABELS,
 } from "@/lib/airPurifierTco";
-import { trackAffiliateClick } from "@/lib/analytics";
 import { formatYen } from "@/lib/tco";
 import type { AirPurifierTcoBreakdown } from "@/types/airPurifier";
 
@@ -85,62 +85,70 @@ export function AirPurifierCard({
             : "border-line-subtle hover:border-line-strong"
       }`}
     >
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
-                isTopRank
-                  ? "bg-rank-gold text-rank-gold-ink shadow-sm"
-                  : "border border-line-subtle bg-surface-elevated text-ink-secondary"
-              }`}
-            >
-              {rank}位{isTopRank ? "・条件内で最安" : ""}
-            </span>
-            {isCustom && (
-              <span className="rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
-                カスタム追加
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex min-w-0 flex-1 items-start gap-3">
+          <ProductThumbnailSlot
+            imageUrl={product.imageUrl}
+            alt={`${product.brand} ${product.name}`}
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <RankBadge rank={rank} />
+              {isCustom && (
+                <span className="rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
+                  カスタム追加
+                </span>
+              )}
+              <span className="rounded-md border border-accent-border/30 bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-text">
+                {AIR_PURIFIER_ROOM_CLASS_LABELS[product.roomClass]}
               </span>
-            )}
-            <span className="rounded-md border border-accent-border/30 bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-text">
-              {AIR_PURIFIER_ROOM_CLASS_LABELS[product.roomClass]}
-            </span>
-            <span className="rounded-md border border-line-subtle bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
-              {AIR_PURIFIER_TYPE_LABELS[product.purifierType]}
-            </span>
-            <span className="rounded-md border border-tone-pos-border bg-tone-pos-bg px-2 py-0.5 text-[11px] font-semibold text-tone-pos-text">
-              {filterBadge}
-            </span>
-          </div>
+              <span className="rounded-md border border-line-subtle bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
+                {AIR_PURIFIER_TYPE_LABELS[product.purifierType]}
+              </span>
+              <span className="rounded-md border border-tone-pos-border bg-tone-pos-bg px-2 py-0.5 text-[11px] font-semibold text-tone-pos-text">
+                {filterBadge}
+              </span>
+            </div>
 
-          <p className="mt-1.5 text-[11px] font-semibold text-ink-muted">
-            {product.brand} ／ 最大{product.maxAreaTatami}畳
-            {product.areaStandardNote ? `（${product.areaStandardNote}）` : ""}
-            {product.hasHumidifier && product.tankCapacityL
-              ? ` ／ 加湿${product.tankCapacityL}L`
-              : ""}
-          </p>
-          <h3 className="mt-0.5 text-base font-bold leading-snug text-ink-primary sm:text-lg">
-            {isCustom ? (
-              product.name
-            ) : (
+            <p className="mt-1.5 text-[11px] font-semibold text-ink-muted">
+              {product.brand} ／ 最大{product.maxAreaTatami}畳
+              {product.areaStandardNote ? `（${product.areaStandardNote}）` : ""}
+              {product.hasHumidifier && product.tankCapacityL
+                ? ` ／ 加湿${product.tankCapacityL}L`
+                : ""}
+            </p>
+            <h3 className="mt-0.5 text-base font-bold leading-snug text-ink-primary sm:text-lg">
+              {isCustom ? (
+                product.name
+              ) : (
+                <Link
+                  href={`/air-purifiers/${product.id}`}
+                  className="transition hover:text-accent-text hover:underline"
+                >
+                  {product.name}
+                </Link>
+              )}
+            </h3>
+            {!isCustom && (
               <Link
                 href={`/air-purifiers/${product.id}`}
-                className="transition hover:text-accent-text hover:underline"
+                className="mt-0.5 inline-block text-[11px] font-semibold text-accent-text transition hover:underline"
               >
-                {product.name}
+                詳細・年数別試算とライバル比較を見る →
               </Link>
             )}
-          </h3>
+          </div>
         </div>
 
-        <div className="shrink-0 text-right">
-          <p className="text-[11px] font-semibold text-ink-muted">
-            {years}年間の実質総額
-          </p>
-          <p className="text-2xl font-extrabold tracking-tight text-ink-primary tabular-nums">
-            {formatYen(breakdown.totalCost)}
-          </p>
+        <div className="flex flex-col gap-1 rounded-xl border border-line-divider bg-surface-inset px-3 py-2 sm:shrink-0 sm:items-end sm:border-0 sm:bg-transparent sm:p-0 sm:text-right">
+          <div className="flex items-baseline justify-between gap-2 sm:flex-col sm:items-end sm:gap-0">
+            <p className="text-[11px] font-semibold text-ink-muted">
+              {years}年間の実質総額（目安）
+            </p>
+            <p className="text-2xl font-extrabold tracking-tight text-ink-primary tabular-nums sm:text-3xl">
+              {formatYen(breakdown.totalCost)}
+            </p>
+          </div>
           <p className="text-[11px] font-medium text-ink-secondary tabular-nums">
             年あたり {formatYen(breakdown.annualAverageCost)}（{years * 12}
             ヶ月換算 月{formatYen(breakdown.monthlyAverageCost)}）
@@ -334,93 +342,23 @@ export function AirPurifierCard({
         )}
       </div>
 
-      {/* 個別詳細ページリンク */}
-      {!isCustom && (
-        <div className="mt-3">
-          <Link
-            href={`/air-purifiers/${product.id}`}
-            className="inline-flex items-center gap-1 text-xs font-bold text-accent-text transition hover:underline"
-          >
-            <span>詳細・年数別試算とライバル比較を見る</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
-      )}
-
       {/* アクションエリア：PRアフィリエイトリンク ＋ お気に入り比較に保存 */}
       {!isCustom && (
-        <div className="mt-3.5 space-y-2 border-t border-line-divider pt-3.5">
-          <div className="flex items-center gap-1.5 text-[11px] text-ink-muted">
-            <span className="rounded bg-pr-badge-bg px-1.5 py-0.5 text-[10px] font-bold text-pr-badge-text">
-              PR
-            </span>
-            <span>最新の実売価格を確認（外部サイト）</span>
-          </div>
-
-          <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
-            <a
-              href={links.amazon}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              onClick={() =>
-                trackAffiliateClick({
-                  category: "air-purifiers",
-                  productId: product.id,
-                  mall: "amazon",
-                })
-              }
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-line-strong bg-cta-amazon px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-amazon-hover sm:gap-1.5 sm:px-3 sm:text-sm"
-            >
-              <span className="sm:hidden">Amazon</span>
-              <span className="hidden sm:inline">Amazonで確認</span>
-              <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-            </a>
-
-            <a
-              href={links.rakuten}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              onClick={() =>
-                trackAffiliateClick({
-                  category: "air-purifiers",
-                  productId: product.id,
-                  mall: "rakuten",
-                })
-              }
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-cta-rakuten-hover/60 bg-cta-rakuten px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-rakuten-hover sm:gap-1.5 sm:px-3 sm:text-sm"
-            >
-              <span className="sm:hidden">楽天</span>
-              <span className="hidden sm:inline">楽天で確認</span>
-              <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-            </a>
-
-            <a
-              href={links.yahoo}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              onClick={() =>
-                trackAffiliateClick({
-                  category: "air-purifiers",
-                  productId: product.id,
-                  mall: "yahoo",
-                })
-              }
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-cta-yahoo-hover/60 bg-cta-yahoo px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-yahoo-hover sm:gap-1.5 sm:px-3 sm:text-sm"
-            >
-              <span className="sm:hidden">Yahoo!</span>
-              <span className="hidden sm:inline">Yahoo!で確認</span>
-              <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-            </a>
-          </div>
+        <div className="mt-3.5 space-y-2.5 border-t border-line-divider pt-3.5">
+          <MallAffiliateButtons
+            links={links}
+            category="air-purifiers"
+            productId={product.id}
+          />
 
           <button
             type="button"
             disabled={isSaving}
             onClick={() => onSave(breakdown)}
-            className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
+            className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
               isSaved
                 ? "border-accent-border bg-accent-soft text-accent-text"
-                : "border-line-strong bg-surface-elevated text-ink-primary hover:bg-surface-hover"
+                : "border-line-subtle bg-transparent text-ink-secondary hover:border-line-strong hover:bg-surface-elevated hover:text-ink-primary"
             }`}
           >
             {isSaved ? (

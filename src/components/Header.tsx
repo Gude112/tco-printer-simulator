@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import Link from "next/link";
 import {
   Bookmark,
@@ -14,6 +15,7 @@ import {
   Snowflake,
   Wind,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { formatReferencePriceMonth } from "@/lib/dateFormat";
 
 export type SimulatorCategory =
@@ -84,6 +86,16 @@ export function Header({
   heading,
   subtitle = "本体＋インク代＋電気代を合算し、使い方に合う本当のコスパを比較",
 }: HeaderProps) {
+  const activeTabRef = useRef<HTMLAnchorElement | null>(null);
+
+  useEffect(() => {
+    activeTabRef.current?.scrollIntoView({
+      inline: "center",
+      block: "nearest",
+      behavior: "auto",
+    });
+  }, [activeCategory]);
+
   const resolvedHeading = heading ?? DEFAULT_CATEGORY_HEADINGS[activeCategory];
   const CategoryIcon =
     activeCategory === "humidifiers"
@@ -101,63 +113,67 @@ export function Header({
                 : Printer;
 
   return (
-    <header className="border-b border-line-subtle bg-header/90 backdrop-blur-md">
+    <header className="border-b border-line-subtle bg-header/95 backdrop-blur-md">
       <div className="mx-auto max-w-4xl px-3 py-3 sm:px-6 sm:py-4 lg:max-w-6xl">
-        {/* サイト共通ブランド名 ＋ カテゴリ切替タブ */}
-        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        {/* 最上段：ブランド名 ＋ ダーク/ライト切替トグル */}
+        <div className="mb-2.5 flex items-center justify-between gap-2">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wide text-ink-secondary transition hover:text-accent-text"
+            className="inline-flex items-center gap-1.5 text-xs font-extrabold tracking-wide text-ink-primary transition hover:text-accent-text sm:text-sm"
           >
-            <span className="inline-block h-2 w-2 rounded-full bg-accent-border shadow-[0_0_8px_rgba(59,130,246,0.75)]" />
+            <span className="inline-block h-2.5 w-2.5 rounded-full bg-accent shadow-sm" />
             <span>家電TCO検証ラボ</span>
           </Link>
 
-          <nav
-            aria-label="比較カテゴリ切替"
-            className="grid grid-cols-2 items-center gap-1 rounded-xl border border-line-subtle bg-surface-elevated p-1 sm:flex sm:w-auto sm:flex-wrap"
-          >
-            {CATEGORY_TABS.map((tab) => {
-              const isActive = tab.id === activeCategory;
-              const TabIcon =
-                tab.id === "humidifiers"
-                  ? Droplets
-                  : tab.id === "microwaves"
-                    ? Microwave
-                    : tab.id === "earbuds"
-                      ? Headphones
-                      : tab.id === "vacuums"
-                        ? Wind
-                        : tab.id === "aircons"
-                          ? Snowflake
-                          : tab.id === "air-purifiers"
-                            ? Fan
-                            : Printer;
-              return (
-                <Link
-                  key={tab.id}
-                  href={tab.href}
-                  aria-current={isActive ? "page" : undefined}
-                  className={`inline-flex items-center justify-center gap-1 whitespace-nowrap rounded-lg px-2 py-1.5 text-xs font-bold transition sm:gap-1.5 sm:px-3 sm:text-sm ${
-                    isActive
-                      ? "bg-accent text-white shadow-sm"
-                      : "text-ink-muted hover:text-ink-primary"
-                  }`}
-                >
-                  <TabIcon className="h-3.5 w-3.5 shrink-0" />
-                  {tab.shortLabel ? (
-                    <>
-                      <span className="sm:hidden">{tab.shortLabel}</span>
-                      <span className="hidden sm:inline">{tab.label}</span>
-                    </>
-                  ) : (
-                    <span>{tab.label}</span>
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
+          <ThemeToggle />
         </div>
+
+        {/* カテゴリ切替タブ（スマホは横スクロール＋アクティブ自動中央揃え） */}
+        <nav
+          aria-label="比較カテゴリ切替"
+          className="no-scrollbar -mx-3 mb-3 flex items-center gap-1.5 overflow-x-auto px-3 pb-0.5 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:rounded-xl sm:border sm:border-line-subtle sm:bg-surface-elevated sm:p-1"
+        >
+          {CATEGORY_TABS.map((tab) => {
+            const isActive = tab.id === activeCategory;
+            const TabIcon =
+              tab.id === "humidifiers"
+                ? Droplets
+                : tab.id === "microwaves"
+                  ? Microwave
+                  : tab.id === "earbuds"
+                    ? Headphones
+                    : tab.id === "vacuums"
+                      ? Wind
+                      : tab.id === "aircons"
+                        ? Snowflake
+                        : tab.id === "air-purifiers"
+                          ? Fan
+                          : Printer;
+            return (
+              <Link
+                key={tab.id}
+                ref={isActive ? activeTabRef : null}
+                href={tab.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-xs font-bold transition sm:rounded-lg sm:border-0 sm:px-3 sm:text-sm ${
+                  isActive
+                    ? "border-accent bg-accent text-white shadow-sm"
+                    : "border-line-subtle bg-surface-elevated text-ink-secondary hover:bg-surface-hover hover:text-ink-primary sm:bg-transparent sm:text-ink-muted"
+                }`}
+              >
+                <TabIcon className="h-3.5 w-3.5 shrink-0" />
+                {tab.shortLabel ? (
+                  <>
+                    <span className="sm:hidden">{tab.shortLabel}</span>
+                    <span className="hidden sm:inline">{tab.label}</span>
+                  </>
+                ) : (
+                  <span>{tab.label}</span>
+                )}
+              </Link>
+            );
+          })}
+        </nav>
 
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">

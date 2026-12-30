@@ -13,6 +13,7 @@ export interface HumidifierProduct {
   name: string;
   brand: string;
   searchKeyword?: string;
+  imageUrl?: string;
   humidifierType: HumidifierType;
   humidificationMlPerHour: number;
   tankCapacityL: number;

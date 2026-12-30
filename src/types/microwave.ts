@@ -9,6 +9,7 @@ export interface MicrowaveProduct {
   name: string;
   brand: string;
   searchKeyword?: string;
+  imageUrl?: string;
   microwaveType: MicrowaveType;
   capacityL: number;
   isTwoTier: boolean;

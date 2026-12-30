@@ -20,6 +20,7 @@ import { MethodologyPolicySection } from "@/components/MethodologyPolicySection"
 import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
 import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
 import { QuickSummaryBox } from "@/components/QuickSummaryBox";
+import { TcoConceptBanner } from "@/components/TcoConceptBanner";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { CategoryFaqSection } from "@/components/CategoryFaqSection";
@@ -345,6 +346,8 @@ export function AirPurifierSimulatorApp({
           </MobileConditionDrawer>
 
           <section aria-label="空気清浄機の実質総額ランキング" className="space-y-3.5">
+            <TcoConceptBanner category="air-purifiers" years={params.years} />
+
             {ranked.length > 0 && (
               <QuickSummaryBox
                 years={params.years}
@@ -372,9 +375,9 @@ export function AirPurifierSimulatorApp({
 
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line-subtle bg-surface px-3.5 py-2.5 shadow-card">
               <div>
-                <p className="text-xs font-bold text-ink-primary sm:text-sm">
-                  実質総額ランキング（{ranked.length}機種表示中）
-                </p>
+                <h2 className="text-base font-bold text-ink-primary sm:text-lg">
+                  実質総額が安い順ランキング（{ranked.length}機種）
+                </h2>
                 <p className="text-[11px] text-ink-muted">{conditionSummary}</p>
               </div>
               {xShareUrl && (

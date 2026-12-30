@@ -21,6 +21,7 @@ import { MethodologyPolicySection } from "@/components/MethodologyPolicySection"
 import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
 import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
 import { QuickSummaryBox } from "@/components/QuickSummaryBox";
+import { TcoConceptBanner } from "@/components/TcoConceptBanner";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { CategoryFaqSection } from "@/components/CategoryFaqSection";
@@ -358,6 +359,8 @@ export function AirconSimulatorApp({
             aria-label="エアコン実質総額ランキング結果"
             className="space-y-3.5"
           >
+            <TcoConceptBanner category="aircons" years={params.years} />
+
             {ranked.length > 0 && (
               <QuickSummaryBox
                 years={params.years}

@@ -9,6 +9,7 @@ export interface AirconProduct {
   name: string;
   brand: string;
   searchKeyword?: string;
+  imageUrl?: string;
   roomSizeTatami: AirconRoomSize;
   rankInSize: number;
   modelYear: number;

@@ -14,6 +14,7 @@ import {
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { getRuntimeSiteUrl, getServerRuntimeConfig } from "@/config/runtime";
 import {
   COMPARE_CATEGORY_PATHS,
@@ -143,26 +144,29 @@ export default function CompareDetailPage({ params }: CompareDetailPageProps) {
 
       <header className="border-b border-line-subtle bg-header/90 backdrop-blur-md">
         <div className="mx-auto max-w-4xl px-3 py-3 sm:px-6 sm:py-4 lg:max-w-5xl">
-          {/* パンくず */}
-          <nav
-            aria-label="パンくずリスト"
-            className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-muted"
-          >
-            <Link href="/" className="hover:text-accent-text hover:underline">
-              ホーム
-            </Link>
-            <span>/</span>
-            <Link
-              href="/compare"
-              className="hover:text-accent-text hover:underline"
+          <div className="flex items-center justify-between gap-2">
+            {/* パンくず */}
+            <nav
+              aria-label="パンくずリスト"
+              className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-muted"
             >
-              条件別比較一覧
-            </Link>
-            <span>/</span>
-            <span className="truncate font-semibold text-ink-secondary">
-              {entry.badgeLabel}
-            </span>
-          </nav>
+              <Link href="/" className="hover:text-accent-text hover:underline">
+                ホーム
+              </Link>
+              <span>/</span>
+              <Link
+                href="/compare"
+                className="hover:text-accent-text hover:underline"
+              >
+                条件別比較一覧
+              </Link>
+              <span>/</span>
+              <span className="truncate font-semibold text-ink-secondary">
+                {entry.badgeLabel}
+              </span>
+            </nav>
+            <ThemeToggle compact />
+          </div>
 
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -385,7 +389,7 @@ export default function CompareDetailPage({ params }: CompareDetailPageProps) {
                             href={row.amazonUrl}
                             target="_blank"
                             rel="noopener noreferrer sponsored"
-                            className="inline-flex items-center gap-0.5 rounded-md bg-cta-amazon px-2 py-1 text-[10px] font-bold text-white hover:bg-cta-amazon-hover"
+                            className="inline-flex items-center gap-0.5 rounded-md bg-cta-amazon px-2 py-1 text-[10px] font-bold text-cta-amazon-ink hover:bg-cta-amazon-hover"
                           >
                             Amazon
                             <ExternalLink className="h-2.5 w-2.5" />

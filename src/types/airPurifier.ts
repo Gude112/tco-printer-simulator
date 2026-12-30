@@ -17,6 +17,7 @@ export interface AirPurifierProduct {
   name: string;
   brand: string;
   searchKeyword?: string;
+  imageUrl?: string;
   roomClass: AirPurifierRoomClass;
   rankInClass: number;
   maxAreaTatami: number;

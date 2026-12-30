@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, FileBarChart2, Info } from "lucide-react";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { getRuntimeSiteUrl } from "@/config/runtime";
 import {
   COMPARE_CATEGORY_LABELS,
@@ -110,13 +111,16 @@ export default function CompareIndexPage() {
               <span className="inline-block h-2 w-2 rounded-full bg-accent-border shadow-[0_0_8px_rgba(59,130,246,0.75)]" />
               <span>家電TCO検証ラボ</span>
             </Link>
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1 rounded-lg border border-line-subtle bg-surface-elevated px-2.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>シミュレーターへ戻る</span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1 rounded-lg border border-line-subtle bg-surface-elevated px-2.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>シミュレーターへ戻る</span>
+              </Link>
+              <ThemeToggle compact />
+            </div>
           </div>
 
           <div className="mt-3">

@@ -9,11 +9,12 @@ import {
   CheckCircle2,
   ChevronDown,
   ChevronUp,
-  ExternalLink,
 } from "lucide-react";
+import { MallAffiliateButtons } from "@/components/MallAffiliateButtons";
+import { ProductThumbnailSlot } from "@/components/ProductThumbnailSlot";
+import { RankBadge } from "@/components/RankBadge";
 import type { AffiliateConfig } from "@/config/affiliate";
 import { buildProductAffiliateLinks } from "@/lib/affiliate";
-import { trackAffiliateClick } from "@/lib/analytics";
 import { formatYen, INK_SYSTEM_LABELS } from "@/lib/tco";
 import type { SimulationParams, TcoBreakdown } from "@/types/product";
 
@@ -71,70 +72,68 @@ export function ProductCard({
     >
       {/* 上部：順位・製品名・実質総額 */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span
-              className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold tabular-nums ${
-                isTopRank
-                  ? "bg-rank-gold text-rank-gold-ink shadow-sm"
-                  : "border border-line-subtle bg-surface-elevated text-ink-secondary"
-              }`}
-            >
-              {rank}位{isTopRank ? "・条件内で最安" : ""}
-            </span>
-            <span className="rounded-md border border-line-subtle bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
-              {INK_SYSTEM_LABELS[product.inkSystem]}
-            </span>
-            <span className="text-xs font-semibold text-ink-muted">
-              {product.brand}
-            </span>
-          </div>
-
-          <h3 className="mt-1.5 flex flex-wrap items-center gap-1.5 text-base font-bold text-ink-primary sm:text-lg">
-            {isCustom && (
-              <span className="rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
-                カスタム追加
+        <div className="flex min-w-0 items-start gap-3">
+          <ProductThumbnailSlot
+            imageUrl={product.imageUrl}
+            alt={`${product.brand} ${product.name}`}
+          />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <RankBadge rank={rank} />
+              <span className="rounded-md border border-line-subtle bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
+                {INK_SYSTEM_LABELS[product.inkSystem]}
               </span>
-            )}
-            {isCustom ? (
-              <span>{product.name}</span>
-            ) : (
+              <span className="text-xs font-semibold text-ink-muted">
+                {product.brand}
+              </span>
+            </div>
+
+            <h3 className="mt-1.5 flex flex-wrap items-center gap-1.5 text-base font-bold text-ink-primary sm:text-lg">
+              {isCustom && (
+                <span className="rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
+                  カスタム追加
+                </span>
+              )}
+              {isCustom ? (
+                <span>{product.name}</span>
+              ) : (
+                <Link
+                  href={`/printers/${product.id}`}
+                  className="transition hover:text-accent-text hover:underline"
+                >
+                  {product.name}
+                </Link>
+              )}
+            </h3>
+            {!isCustom && (
               <Link
                 href={`/printers/${product.id}`}
-                className="transition hover:text-accent-text hover:underline"
+                className="mt-0.5 inline-block text-[11px] font-semibold text-accent-text transition hover:underline"
               >
-                {product.name}
+                詳細・年数別試算とライバル比較を見る →
               </Link>
             )}
-          </h3>
-          {!isCustom && (
-            <Link
-              href={`/printers/${product.id}`}
-              className="mt-0.5 inline-block text-[11px] font-semibold text-accent-text transition hover:underline"
-            >
-              詳細・年数別試算とライバル比較を見る →
-            </Link>
-          )}
 
-          {/* スペックバッジ */}
-          <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] text-ink-muted">
-            <span className="rounded border border-line-subtle bg-surface-inset px-1.5 py-0.5">
-              最大 {product.maxPaperSize}
-            </span>
-            {product.autoDuplex && (
+            {/* スペックバッジ */}
+            <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] text-ink-muted">
               <span className="rounded border border-line-subtle bg-surface-inset px-1.5 py-0.5">
-                自動両面
+                最大 {product.maxPaperSize}
               </span>
-            )}
-            {product.hasAdf && (
-              <span className="rounded border border-line-subtle bg-surface-inset px-1.5 py-0.5">
-                ADF搭載
+              {product.autoDuplex && (
+                <span className="rounded border border-line-subtle bg-surface-inset px-1.5 py-0.5">
+                  自動両面
+                </span>
+              )}
+              {product.hasAdf && (
+                <span className="rounded border border-line-subtle bg-surface-inset px-1.5 py-0.5">
+                  ADF搭載
+                </span>
+              )}
+              <span className="rounded border border-line-subtle bg-surface-inset px-1.5 py-0.5 tabular-nums">
+                モノクロ{product.monoCostPerPage}円 / カラー
+                {product.colorCostPerPage}円
               </span>
-            )}
-            <span className="rounded border border-line-subtle bg-surface-inset px-1.5 py-0.5 tabular-nums">
-              モノクロ{product.monoCostPerPage}円 / カラー
-              {product.colorCostPerPage}円
-            </span>
+            </div>
           </div>
         </div>
 
@@ -403,93 +402,38 @@ export function ProductCard({
       )}
 
       {/* アクションエリア：PRアフィリエイトリンク ＋ お気に入り比較に保存 */}
-      <div className="mt-3.5 space-y-2 border-t border-line-divider pt-3.5">
-        <div className="flex items-center gap-1.5 text-[11px] text-ink-muted">
-          <span className="rounded bg-pr-badge-bg px-1.5 py-0.5 text-[10px] font-bold text-pr-badge-text">
-            PR
-          </span>
-          <span>最新の実売価格を確認（外部サイト）</span>
+      {!isCustom && (
+        <div className="mt-3.5 space-y-2.5 border-t border-line-divider pt-3.5">
+          <MallAffiliateButtons
+            links={affiliateLinks}
+            category="printers"
+            productId={product.id}
+          />
+
+          <button
+            type="button"
+            disabled={isSaving}
+            onClick={() => onSave(breakdown)}
+            className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition ${
+              isSaved
+                ? "border-accent-border bg-accent-soft text-accent-text"
+                : "border-line-subtle bg-transparent text-ink-secondary hover:border-line-strong hover:bg-surface-elevated hover:text-ink-primary"
+            }`}
+          >
+            {isSaved ? (
+              <>
+                <BookmarkCheck className="h-4 w-4 shrink-0 text-accent-text" />
+                <span>比較に保存済み</span>
+              </>
+            ) : (
+              <>
+                <Bookmark className="h-4 w-4 shrink-0 text-ink-muted" />
+                <span>お気に入り比較に保存</span>
+              </>
+            )}
+          </button>
         </div>
-
-        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
-          <a
-            href={affiliateLinks.amazon}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            onClick={() =>
-              trackAffiliateClick({
-                category: "printers",
-                productId: product.id,
-                mall: "amazon",
-              })
-            }
-            className="inline-flex items-center justify-center gap-1 rounded-xl border border-line-strong bg-cta-amazon px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-amazon-hover sm:gap-1.5 sm:px-3 sm:text-sm"
-          >
-            <span className="sm:hidden">Amazon</span>
-            <span className="hidden sm:inline">Amazonで確認</span>
-            <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-          </a>
-
-          <a
-            href={affiliateLinks.rakuten}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            onClick={() =>
-              trackAffiliateClick({
-                category: "printers",
-                productId: product.id,
-                mall: "rakuten",
-              })
-            }
-            className="inline-flex items-center justify-center gap-1 rounded-xl border border-cta-rakuten-hover/60 bg-cta-rakuten px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-rakuten-hover sm:gap-1.5 sm:px-3 sm:text-sm"
-          >
-            <span className="sm:hidden">楽天</span>
-            <span className="hidden sm:inline">楽天で確認</span>
-            <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-          </a>
-
-          <a
-            href={affiliateLinks.yahoo}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            onClick={() =>
-              trackAffiliateClick({
-                category: "printers",
-                productId: product.id,
-                mall: "yahoo",
-              })
-            }
-            className="inline-flex items-center justify-center gap-1 rounded-xl border border-cta-yahoo-hover/60 bg-cta-yahoo px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-yahoo-hover sm:gap-1.5 sm:px-3 sm:text-sm"
-          >
-            <span className="sm:hidden">Yahoo!</span>
-            <span className="hidden sm:inline">Yahoo!で確認</span>
-            <ExternalLink className="h-3 w-3 shrink-0 sm:h-3.5 sm:w-3.5" />
-          </a>
-        </div>
-
-        <button
-          type="button"
-          disabled={isSaving}
-          onClick={() => onSave(breakdown)}
-          className={`inline-flex w-full items-center justify-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-bold transition sm:text-sm ${
-            isSaved
-              ? "border-accent-border bg-accent-soft text-accent-text"
-              : "border-line-strong bg-surface-elevated text-ink-primary hover:bg-surface-hover"
-          }`}
-        >
-          {isSaved ? (
-            <>
-              <BookmarkCheck className="h-4 w-4 shrink-0 text-accent-text" />
-              <span>比較に保存済み</span>
-            </>
-          ) : (
-            <>
-              <Bookmark className="h-4 w-4 shrink-0 text-ink-muted" />
-              <span>お気に入り比較に保存</span>
-            </>
-          )}
-        </button>
-      </div>
+      )}
     </article>
   );
 }

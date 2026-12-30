@@ -12,8 +12,10 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { CrossCategoryLinks } from "@/components/CrossCategoryLinks";
+import { MallAffiliateButtons } from "@/components/MallAffiliateButtons";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
 import { SiteFooter } from "@/components/SiteFooter";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { getRuntimeSiteUrl, getServerRuntimeConfig } from "@/config/runtime";
 import {
   getProductDetailData,
@@ -148,13 +150,16 @@ export default function ModelDetailPage({ params }: ModelDetailPageProps) {
               <span className="inline-block h-2 w-2 rounded-full bg-accent-border shadow-[0_0_8px_rgba(59,130,246,0.75)]" />
               <span>家電TCO検証ラボ</span>
             </Link>
-            <Link
-              href={detail.simulatorHref}
-              className="inline-flex items-center gap-1 rounded-lg border border-line-subtle bg-surface-elevated px-2.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>{detail.categoryLabel}一覧へ戻る</span>
-            </Link>
+            <div className="flex items-center gap-2">
+              <Link
+                href={detail.simulatorHref}
+                className="inline-flex items-center gap-1 rounded-lg border border-line-subtle bg-surface-elevated px-2.5 py-1.5 text-xs font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>{detail.categoryLabel}一覧へ戻る</span>
+              </Link>
+              <ThemeToggle compact />
+            </div>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-1.5">
@@ -241,34 +246,12 @@ export default function ModelDetailPage({ params }: ModelDetailPageProps) {
           </div>
 
           {/* PRアフィリエイトリンク */}
-          <div className="mt-4 grid grid-cols-3 gap-2">
-            <a
-              href={detail.affiliateLinks.amazon}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-line-strong bg-cta-amazon px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-amazon-hover sm:text-sm"
-            >
-              <span>Amazonで確認</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            </a>
-            <a
-              href={detail.affiliateLinks.rakuten}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-cta-rakuten-hover/60 bg-cta-rakuten px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-rakuten-hover sm:text-sm"
-            >
-              <span>楽天で確認</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            </a>
-            <a
-              href={detail.affiliateLinks.yahoo}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              className="inline-flex items-center justify-center gap-1 rounded-xl border border-cta-yahoo-hover/60 bg-cta-yahoo px-2 py-2.5 text-xs font-bold text-white transition hover:bg-cta-yahoo-hover sm:text-sm"
-            >
-              <span>Yahoo!で確認</span>
-              <ExternalLink className="h-3.5 w-3.5 shrink-0" />
-            </a>
+          <div className="mt-4">
+            <MallAffiliateButtons
+              links={detail.affiliateLinks}
+              category={detail.category}
+              productId={detail.id}
+            />
           </div>
         </section>
 

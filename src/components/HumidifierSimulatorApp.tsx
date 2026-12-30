@@ -22,6 +22,7 @@ import { MethodologyPolicySection } from "@/components/MethodologyPolicySection"
 import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
 import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
 import { QuickSummaryBox } from "@/components/QuickSummaryBox";
+import { TcoConceptBanner } from "@/components/TcoConceptBanner";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
@@ -361,6 +362,8 @@ export function HumidifierSimulatorApp({
 
           {/* ランキング結果ヘッダー */}
           <section aria-label="加湿器実質総額ランキング結果" className="space-y-3.5">
+            <TcoConceptBanner category="humidifiers" years={params.years} />
+
             {ranked.length > 0 && (
               <QuickSummaryBox
                 years={params.years}

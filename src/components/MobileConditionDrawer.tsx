@@ -21,18 +21,18 @@ export function MobileConditionDrawer({
   return (
     <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-0.5">
       {/* スマホ用：上部追従コンパクトサマリーバー */}
-      <div className="sticky top-0 z-30 -mx-3 mb-2 border-b border-line-subtle bg-header/95 px-3 py-2 backdrop-blur-md md:hidden">
+      <div className="sticky top-0 z-30 -mx-3 mb-2 border-b border-line-subtle bg-header/90 px-3 py-2 shadow-sm backdrop-blur-md md:hidden">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex w-full items-center justify-between gap-2 rounded-xl border border-line-strong bg-surface-elevated px-3 py-2 text-left text-xs font-bold text-ink-primary shadow-sm"
+          className="flex w-full items-center justify-between gap-2 rounded-xl border border-line-strong bg-surface/95 px-3 py-2 text-left text-xs font-bold text-ink-primary shadow-sm transition hover:bg-surface-hover"
         >
           <span className="flex min-w-0 items-center gap-1.5">
             <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-accent-text" />
             <span className="truncate">{summaryText}</span>
           </span>
-          <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-bold text-accent-text">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-md bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
             <span>{open ? "閉じる" : "条件を変更"}</span>
             {open ? (
               <ChevronUp className="h-3.5 w-3.5" />

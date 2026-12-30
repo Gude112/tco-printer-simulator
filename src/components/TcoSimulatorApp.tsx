@@ -17,6 +17,7 @@ import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
 import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
 import { ProductCard } from "@/components/ProductCard";
 import { QuickSummaryBox } from "@/components/QuickSummaryBox";
+import { TcoConceptBanner } from "@/components/TcoConceptBanner";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
@@ -346,6 +347,8 @@ export function TcoSimulatorApp({
 
           {/* ランキング結果ヘッダー */}
           <section aria-label="実質総額ランキング結果" className="space-y-3.5">
+            <TcoConceptBanner category="printers" years={params.years} />
+
             {ranked.length > 0 && (
               <QuickSummaryBox
                 years={params.years}

@@ -3,6 +3,7 @@ import type { Config } from "tailwindcss";
 const withOpacity = (variable: string) => `rgb(var(${variable}) / <alpha-value>)`;
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -40,6 +41,10 @@ const config: Config = {
         rank: {
           gold: withOpacity("--rank-gold"),
           "gold-ink": withOpacity("--rank-gold-ink"),
+          silver: withOpacity("--rank-silver"),
+          "silver-ink": withOpacity("--rank-silver-ink"),
+          bronze: withOpacity("--rank-bronze"),
+          "bronze-ink": withOpacity("--rank-bronze-ink"),
         },
         pr: {
           bg: withOpacity("--pr-bg"),
@@ -69,10 +74,12 @@ const config: Config = {
           "neg-bg": withOpacity("--tone-neg-bg"),
           "neg-border": withOpacity("--tone-neg-border"),
           "neg-text": withOpacity("--tone-neg-text"),
+          "warn-text": withOpacity("--tone-warn-text"),
         },
         cta: {
           amazon: withOpacity("--btn-amazon"),
           "amazon-hover": withOpacity("--btn-amazon-hover"),
+          "amazon-ink": withOpacity("--btn-amazon-ink"),
           rakuten: withOpacity("--btn-rakuten"),
           "rakuten-hover": withOpacity("--btn-rakuten-hover"),
           yahoo: withOpacity("--btn-yahoo"),
@@ -80,9 +87,8 @@ const config: Config = {
         },
       },
       boxShadow: {
-        card: "0 10px 30px -12px rgba(2, 6, 23, 0.72), 0 1px 0 0 rgba(148, 163, 184, 0.06) inset",
-        "card-top":
-          "0 14px 36px -12px rgba(2, 6, 23, 0.8), 0 0 0 1px rgba(59, 130, 246, 0.35), 0 1px 0 0 rgba(147, 197, 253, 0.1) inset",
+        card: "var(--shadow-card)",
+        "card-top": "var(--shadow-card-top)",
       },
     },
   },

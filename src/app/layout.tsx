@@ -76,9 +76,12 @@ export default function RootLayout({
 }>) {
   const { gaMeasurementId } = getRuntimeAnalyticsConfig();
 
+  const themeInitScript = `(function(){try{if(localStorage.getItem("tco-theme")==="dark"){document.documentElement.classList.add("dark");}}catch(e){}})();`;
+
   return (
-    <html lang="ja">
+    <html lang="ja" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/* A8.net Link Manager */}
         <A8LinkManager />
         {/* ここに今後 NAINS AFFILIATE (LinkSwitch) のコードを追加予定 */}
