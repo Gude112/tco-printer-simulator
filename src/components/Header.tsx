@@ -35,8 +35,26 @@ interface HeaderProps {
   onSignIn: () => void;
   onSignOut: () => void;
   activeCategory?: SimulatorCategory;
+  heading?: string;
   subtitle?: string;
 }
+
+const DEFAULT_CATEGORY_HEADINGS: Record<SimulatorCategory, string> = {
+  printers:
+    "【2026年最新】プリンター20機種の3年実質総額・インク代・電気代比較（TCO試算）",
+  humidifiers:
+    "【2026年最新】加湿器20機種の3年実質総額・電気代・消耗品込み比較（TCO試算）",
+  microwaves:
+    "【2026年最新】電子レンジ15機種の7年実質総額・電気代比較（TCO試算）",
+  earbuds:
+    "【2026年最新】ワイヤレスイヤホン20機種の4年実質総額・買い替え費込み比較（TCO試算）",
+  vacuums:
+    "【2026年最新】コードレス掃除機20機種の5年実質総額・消耗品・電気代比較（TCO試算）",
+  aircons:
+    "【2026年最新】エアコン30機種の10年実質総額・冷暖房電気代比較（TCO試算）",
+  "air-purifiers":
+    "【2026年最新】空気清浄機20機種の5年実質総額・電気代・フィルター代込み比較（TCO試算）",
+};
 
 const CATEGORY_TABS: Array<{
   id: SimulatorCategory;
@@ -63,8 +81,10 @@ export function Header({
   onSignIn,
   onSignOut,
   activeCategory = "printers",
+  heading,
   subtitle = "本体＋インク代＋電気代を合算し、使い方に合う本当のコスパを比較",
 }: HeaderProps) {
+  const resolvedHeading = heading ?? DEFAULT_CATEGORY_HEADINGS[activeCategory];
   const CategoryIcon =
     activeCategory === "humidifiers"
       ? Droplets
@@ -146,12 +166,17 @@ export function Header({
                 <CategoryIcon className="h-3.5 w-3.5 shrink-0" />
                 {categoryName}
               </span>
+              <span className="rounded-full border border-line-subtle bg-surface-elevated px-2 py-0.5 text-[10px] font-semibold text-ink-secondary">
+                {userEmail
+                  ? "ログイン中（クラウド同期）"
+                  : "ログイン不要・ブラウザ内保存OK"}
+              </span>
               <span className="text-[11px] text-ink-muted">
                 {formatReferencePriceMonth(lastUpdated)}（更新: {lastUpdated}）
               </span>
             </div>
-            <h1 className="mt-1.5 text-lg font-bold tracking-tight text-ink-primary sm:text-2xl">
-              実質トータルコスト（TCO）試算
+            <h1 className="mt-1.5 text-base font-bold leading-snug tracking-tight text-ink-primary sm:text-xl">
+              {resolvedHeading}
             </h1>
             <p className="mt-0.5 text-xs text-ink-muted sm:text-sm">
               {subtitle}

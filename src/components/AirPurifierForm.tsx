@@ -22,6 +22,7 @@ interface AirPurifierFormProps {
   filters: AirPurifierFilters;
   onChangeFilters: (next: AirPurifierFilters) => void;
   onReset: () => void;
+  isSignedIn?: boolean;
 }
 
 const ROOM_CLASS_OPTIONS: AirPurifierRoomClassFilter[] = [
@@ -46,6 +47,7 @@ export function AirPurifierForm({
   filters,
   onChangeFilters,
   onReset,
+  isSignedIn = false,
 }: AirPurifierFormProps) {
   const [mobileSlidersOpen, setMobileSlidersOpen] = useState(false);
 
@@ -56,16 +58,20 @@ export function AirPurifierForm({
     >
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
-          <SlidersHorizontal className="h-4 w-4 text-accent-text" />
-          <h2 className="text-sm font-bold text-ink-primary">比較条件の設定</h2>
+          <SlidersHorizontal className="h-4 w-4 shrink-0 text-accent-text" />
+          <h2 className="text-sm font-bold text-ink-primary">
+            {isSignedIn
+              ? "あなたの使い方で試算（ログイン中）"
+              : "あなたの使い方で試算（ログイン不要）"}
+          </h2>
         </div>
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-1 rounded-lg border border-line-subtle bg-surface-elevated px-2 py-1 text-[11px] font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
+          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-line-subtle bg-surface-elevated px-2 py-1 text-[11px] font-semibold text-ink-secondary transition hover:bg-surface-hover hover:text-ink-primary"
         >
           <RotateCcw className="h-3 w-3" />
-          <span>リセット</span>
+          <span>初期値に戻す</span>
         </button>
       </div>
 

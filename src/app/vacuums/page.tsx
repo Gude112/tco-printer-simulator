@@ -16,9 +16,9 @@ export const dynamic = "force-dynamic";
 const catalog = vacuumsCatalogJson as VacuumCatalog;
 
 const pageTitle =
-  "掃除機の実質コスト（TCO）比較シミュレーター｜本体＋バッテリー・紙パック代を試算｜家電TCO検証ラボ";
+  "【2026年最新】コードレス掃除機20機種の5年実質総額・消耗品・電気代比較（TCO試算）｜家電TCO検証ラボ";
 const pageDescription =
-  "コードレス・キャニスター掃除機を本体価格＋バッテリー交換・紙パック等の維持費まで含めた実質総額（TCO）で比較。掃除頻度に合わせて維持費の安い機種がわかります。";
+  "サイクロン式・紙パック式・自動ゴミ収集ドック付きコードレス掃除機20機種を、本体価格＋紙パック等消耗品・電気代込みの5年実質総額（TCO）で比較。掃除頻度に合う最安機種がわかります。";
 
 function getDefaultParams(): VacuumSimulationParams {
   return {

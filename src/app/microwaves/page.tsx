@@ -19,9 +19,9 @@ export const dynamic = "force-dynamic";
 const catalog = microwaveCatalogJson as MicrowaveCatalog;
 
 const pageTitle =
-  "電子レンジ・オーブンレンジ実質コスト（TCO）比較｜本体＋電気代を試算｜家電TCO検証ラボ";
+  "【2026年最新】電子レンジ・オーブンレンジ15機種の7年実質総額・電気代比較（TCO試算）｜家電TCO検証ラボ";
 const pageDescription =
-  "単機能レンジからオーブンレンジまで、本体価格と年間の電気代を合算した実質トータルコスト（TCO）で比較。温め頻度に合わせて長期的に得する機種を探せます。";
+  "単機能レンジからスチームオーブンレンジまで人気15機種を、本体価格＋7年・10年分の電気代込み実質総額（TCO）で比較。温め頻度と庫内容量に合わせて本当にお得な1台を探せます。";
 
 function getDefaultParams(): MicrowaveSimulationParams {
   return {

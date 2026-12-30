@@ -24,9 +24,9 @@ export const dynamic = "force-dynamic";
 const catalog = airPurifiersCatalogJson as AirPurifierCatalog;
 
 const pageTitle =
-  "空気清浄機の実質コスト（TCO）比較シミュレーター｜本体＋電気代・フィルター交換費を試算｜家電TCO検証ラボ";
+  "【2026年最新】空気清浄機20機種の5年実質総額・電気代・フィルター代込み比較（TCO試算）｜家電TCO検証ラボ";
 const pageDescription =
-  "空気清浄機・加湿空気清浄機を、本体価格＋24時間運転の電気代＋集じん・脱臭・加湿フィルター交換費の実質総額（TCO）で比較。長く使うほどお得な機種がわかります。";
+  "〜20畳・21畳〜の人気空気清浄機・加湿空気清浄機20機種を、本体価格＋24時間電気代＋フィルター交換費込みの5年実質総額（TCO）で自動比較。長く使うほどお得な1台がわかります。";
 
 function getDefaultParams(): AirPurifierSimulationParams {
   return {

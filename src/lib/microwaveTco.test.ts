@@ -32,7 +32,7 @@ const testAffiliateConfig: AffiliateConfig = {
 };
 
 describe("電子レンジTCO計算ロジック (microwaveTco)", () => {
-  it("価格.com上位15機種が重複なく登録され、buyerInsights・アフィリエイトリンクが揃っている", () => {
+  it("人気定番15機種が重複なく登録され、buyerInsights・アフィリエイトリンクが揃っている", () => {
     expect(catalog.products).toHaveLength(15);
     const ids = new Set<string>();
     for (const product of catalog.products) {

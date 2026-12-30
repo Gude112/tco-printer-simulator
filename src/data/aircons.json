@@ -9,7 +9,7 @@
     "includeInstallFee": true,
     "installFeeAmount": 16500
   },
-  "disclaimer": "掲載している本体価格・期間消費電力量・APF・仕様は、2026年12月時点のメーカー公開情報および価格.com売れ筋ランキング（6畳用・10畳用・14畳用 各上位10機種）を参考にした目安値です。電気代はJIS期間消費電力量×使用頻度係数×電気代単価で試算しており、標準取付工事費（初期値¥16,500）は配管延長・既存撤去・電圧切替等で変動します。",
+  "disclaimer": "掲載している本体価格・期間消費電力量・APF・仕様は、2026年12月時点のメーカー公開情報および主要ECサイト実売参考価格・市場人気モデル（6畳用・10畳用・14畳用 各上位10機種）を参考にした目安値です。電気代はJIS期間消費電力量×使用頻度係数×電気代単価で試算しており、標準取付工事費（初期値¥16,500）は配管延長・既存撤去・電圧切替等で変動します。",
   "products": [
     {
       "id": "hitachi-ras-aj2226s",
@@ -45,7 +45,7 @@
         ],
         "checkBeforeBuy": "設置場所の配管穴位置・ベランダの室外機スペースを事前確認してください。"
       },
-      "specSourceNote": "日立公式仕様・価格.com 6畳用1位（JIS期間717kWh・APF5.8）"
+      "specSourceNote": "日立公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間717kWh・APF5.8）"
     },
     {
       "id": "daikin-s226ates-w",
@@ -81,7 +81,7 @@
         ],
         "checkBeforeBuy": "量販店モデル（AN226AES）と同等仕様のため、価格差で選ぶと得です。"
       },
-      "specSourceNote": "ダイキン公式仕様・価格.com 6畳用2位（JIS期間717kWh・APF5.8）"
+      "specSourceNote": "ダイキン公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間717kWh・APF5.8）"
     },
     {
       "id": "mitsubishi-msz-gv2226-w",
@@ -117,7 +117,7 @@
         ],
         "checkBeforeBuy": "スマホ操作を使いたい場合は別売アダプター費も見積もってください。"
       },
-      "specSourceNote": "三菱電機公式仕様・価格.com 6畳用3位（JIS期間717kWh・APF5.8）"
+      "specSourceNote": "三菱電機公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間717kWh・APF5.8）"
     },
     {
       "id": "panasonic-cs-226dfl-w",
@@ -153,7 +153,7 @@
         ],
         "checkBeforeBuy": "ナノイーX必須なら上位のDJシリーズと比較してください。"
       },
-      "specSourceNote": "パナソニック公式仕様・価格.com 6畳用上位（JIS期間717kWh・APF5.8）"
+      "specSourceNote": "パナソニック公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間717kWh・APF5.8）"
     },
     {
       "id": "toshiba-ras-2216tl",
@@ -189,7 +189,7 @@
         ],
         "checkBeforeBuy": "購入ショップにより標準取付工事費の条件が異なるため確認してください。"
       },
-      "specSourceNote": "東芝公式仕様・価格.com 6畳用上位（JIS期間717kWh・APF5.8）"
+      "specSourceNote": "東芝公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間717kWh・APF5.8）"
     },
     {
       "id": "aqua-aqa-js226a-w",
@@ -225,7 +225,7 @@
         ],
         "checkBeforeBuy": "延長保証の有無と取付対応エリアを事前に確認してください。"
       },
-      "specSourceNote": "AQUA公式仕様・価格.com 6畳用上位（JIS期間717kWh・APF5.8）"
+      "specSourceNote": "AQUA公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間717kWh・APF5.8）"
     },
     {
       "id": "toshiba-ras-v221dx",
@@ -261,7 +261,7 @@
         ],
         "checkBeforeBuy": "カーテンレールとの干渉や室内機の奥行寸法を必ず測定してください。"
       },
-      "specSourceNote": "東芝公式仕様・価格.com 6畳用上位（JIS期間676kWh・APF6.1目安）"
+      "specSourceNote": "東芝公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間676kWh・APF6.1目安）"
     },
     {
       "id": "hitachi-ras-aj2225s",
@@ -297,7 +297,7 @@
         ],
         "checkBeforeBuy": "最新型RAS-AJ2226Sとの実売価格差を確認してから購入してください。"
       },
-      "specSourceNote": "日立公式仕様・価格.com 6畳用上位（2025年型・JIS期間717kWh・APF5.8）"
+      "specSourceNote": "日立公式仕様・主要ECサイト実売参考価格（2026年12月調査）（2025年型・JIS期間717kWh・APF5.8）"
     },
     {
       "id": "daikin-an226aes-w",
@@ -333,7 +333,7 @@
         ],
         "checkBeforeBuy": "設置業者を自分で手配できるならS226ATESと比較するのがおすすめです。"
       },
-      "specSourceNote": "ダイキン公式仕様・価格.com 6畳用上位（量販店モデル・JIS期間717kWh）"
+      "specSourceNote": "ダイキン公式仕様・主要ECサイト実売参考価格（2026年12月調査）（量販店モデル・JIS期間717kWh）"
     },
     {
       "id": "panasonic-cs-ex226d-w",
@@ -369,7 +369,7 @@
         ],
         "checkBeforeBuy": "自動お掃除のダスト排出ホースを通せる壁穴か工事前に確認してください。"
       },
-      "specSourceNote": "パナソニック公式仕様・価格.com 6畳用上位（自動掃除・無線LAN内蔵）"
+      "specSourceNote": "パナソニック公式仕様・主要ECサイト実売参考価格（2026年12月調査）（自動掃除・無線LAN内蔵）"
     },
     {
       "id": "hitachi-ras-aj2826s",
@@ -405,7 +405,7 @@
         ],
         "checkBeforeBuy": "100V平行型コンセントに対応しているか事前確認してください。"
       },
-      "specSourceNote": "日立公式仕様・価格.com 10畳用1位（JIS期間913kWh・APF5.8）"
+      "specSourceNote": "日立公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間913kWh・APF5.8）"
     },
     {
       "id": "daikin-s286ates-w",
@@ -441,7 +441,7 @@
         ],
         "checkBeforeBuy": "量販店モデル（AN286AES）との価格差を確認して選ぶと経済的です。"
       },
-      "specSourceNote": "ダイキン公式仕様・価格.com 10畳用2位（JIS期間913kWh・APF5.8）"
+      "specSourceNote": "ダイキン公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間913kWh・APF5.8）"
     },
     {
       "id": "mitsubishi-msz-gv2826-w",
@@ -477,7 +477,7 @@
         ],
         "checkBeforeBuy": "暖房をメインに使う寒冷地ではズバ暖霧ヶ峰系も比較してください。"
       },
-      "specSourceNote": "三菱電機公式仕様・価格.com 10畳用3位（JIS期間913kWh・APF5.8）"
+      "specSourceNote": "三菱電機公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間913kWh・APF5.8）"
     },
     {
       "id": "panasonic-cs-286dfl-w",
@@ -513,7 +513,7 @@
         ],
         "checkBeforeBuy": "スマホ操作やナノイーXが欲しいならCS-286DJと比較してください。"
       },
-      "specSourceNote": "パナソニック公式仕様・価格.com 10畳用4位（JIS期間913kWh・APF5.8）"
+      "specSourceNote": "パナソニック公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間913kWh・APF5.8）"
     },
     {
       "id": "panasonic-cs-286dj-w",
@@ -549,7 +549,7 @@
         ],
         "checkBeforeBuy": "アプリ外出先操作を使うならFシリーズ＋別売アダプターより割安です。"
       },
-      "specSourceNote": "パナソニック公式仕様・価格.com 10畳用上位（ナノイーX・JIS期間913kWh）"
+      "specSourceNote": "パナソニック公式仕様・主要ECサイト実売参考価格（2026年12月調査）（ナノイーX・JIS期間913kWh）"
     },
     {
       "id": "panasonic-cs-ex286d-w",
@@ -585,7 +585,7 @@
         ],
         "checkBeforeBuy": "2027年省エネ基準100%超を求めるなら上位Xシリーズも比較してください。"
       },
-      "specSourceNote": "パナソニック公式仕様・価格.com 10畳用上位（自動掃除・JIS期間約870kWh）"
+      "specSourceNote": "パナソニック公式仕様・主要ECサイト実売参考価格（2026年12月調査）（自動掃除・JIS期間約870kWh）"
     },
     {
       "id": "mitsubishi-msz-kxv2826-w",
@@ -622,7 +622,7 @@
         ],
         "checkBeforeBuy": "コンセント形状（アイエル型20A）と室外機スペースを必ず確認してください。"
       },
-      "specSourceNote": "三菱電機公式仕様・価格.com 10畳用上位（寒冷地仕様・達成率100%・APF6.5）"
+      "specSourceNote": "三菱電機公式仕様・主要ECサイト実売参考価格（2026年12月調査）（寒冷地仕様・達成率100%・APF6.5）"
     },
     {
       "id": "daikin-an286aes-w",
@@ -658,7 +658,7 @@
         ],
         "checkBeforeBuy": "工事費込みの総額でS286ATESと比較してください。"
       },
-      "specSourceNote": "ダイキン公式仕様・価格.com 10畳用上位（量販店モデル・JIS期間913kWh）"
+      "specSourceNote": "ダイキン公式仕様・主要ECサイト実売参考価格（2026年12月調査）（量販店モデル・JIS期間913kWh）"
     },
     {
       "id": "daikin-s286atcs-w",
@@ -694,7 +694,7 @@
         ],
         "checkBeforeBuy": "電気代を下げたいなら省エネ達成率100%以上の機種と比較してください。"
       },
-      "specSourceNote": "ダイキン公式仕様・価格.com 10畳用上位（CXシリーズ・自動掃除付）"
+      "specSourceNote": "ダイキン公式仕様・主要ECサイト実売参考価格（2026年12月調査）（CXシリーズ・自動掃除付）"
     },
     {
       "id": "toshiba-ras-2816tl",
@@ -730,7 +730,7 @@
         ],
         "checkBeforeBuy": "RAS-AJ2826Sと工事費込みの総額で比較してください。"
       },
-      "specSourceNote": "東芝公式仕様・価格.com 10畳用上位（JIS期間913kWh・APF5.8）"
+      "specSourceNote": "東芝公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間913kWh・APF5.8）"
     },
     {
       "id": "daikin-s406atep-w",
@@ -766,7 +766,7 @@
         ],
         "checkBeforeBuy": "リビングで長時間使う場合はMSZ-ZXV4026S・S406ATRPと10年総額で比べてください。"
       },
-      "specSourceNote": "ダイキン公式仕様・価格.com 14畳用1位（JIS期間1,544kWh・APF4.9）"
+      "specSourceNote": "ダイキン公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間1,544kWh・APF4.9）"
     },
     {
       "id": "hitachi-ras-aj4026d",
@@ -802,7 +802,7 @@
         ],
         "checkBeforeBuy": "既存コンセントがタンデム型かエルバー型か確認してください。"
       },
-      "specSourceNote": "日立公式仕様・価格.com 14畳用2位（JIS期間1,544kWh・APF4.9）"
+      "specSourceNote": "日立公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間1,544kWh・APF4.9）"
     },
     {
       "id": "mitsubishi-msz-zxv4026s-w",
@@ -838,7 +838,7 @@
         ],
         "checkBeforeBuy": "量販店モデルZW4026Sより約¥28,000安く、住設ルートで非常に人気です。"
       },
-      "specSourceNote": "三菱電機公式仕様・価格.com 14畳用3位（JIS期間1,146kWh・達成率100%）"
+      "specSourceNote": "三菱電機公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間1,146kWh・達成率100%）"
     },
     {
       "id": "mitsubishi-msz-gv4026s-w",
@@ -874,7 +874,7 @@
         ],
         "checkBeforeBuy": "1日8時間以上使うリビングでは10年TCOの差を必ずご確認ください。"
       },
-      "specSourceNote": "三菱電機公式仕様・価格.com 14畳用4位（JIS期間1,544kWh・APF4.9・達成率74%）"
+      "specSourceNote": "三菱電機公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間1,544kWh・APF4.9・達成率74%）"
     },
     {
       "id": "mitsubishi-msz-zw4026s-w",
@@ -910,7 +910,7 @@
         ],
         "checkBeforeBuy": "工事店を別途手配できるならMSZ-ZXV4026Sも比較してください。"
       },
-      "specSourceNote": "三菱電機公式仕様・価格.com 14畳用5位（量販店モデル・JIS期間1,146kWh）"
+      "specSourceNote": "三菱電機公式仕様・主要ECサイト実売参考価格（2026年12月調査）（量販店モデル・JIS期間1,146kWh）"
     },
     {
       "id": "daikin-s406atrp-w",
@@ -946,7 +946,7 @@
         ],
         "checkBeforeBuy": "壁穴径と加湿ホースの通し可否、追加工事費を必ず確認してください。"
       },
-      "specSourceNote": "ダイキン公式仕様・価格.com 14畳用6位（JIS期間1,036kWh・APF7.3・達成率110%）"
+      "specSourceNote": "ダイキン公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間1,036kWh・APF7.3・達成率110%）"
     },
     {
       "id": "daikin-s406atcp-w",
@@ -982,7 +982,7 @@
         ],
         "checkBeforeBuy": "運転時間が短い部屋なら自動お掃除付きとして好バランスです。"
       },
-      "specSourceNote": "ダイキン公式仕様・価格.com 14畳用7位（CXシリーズ・自動掃除付）"
+      "specSourceNote": "ダイキン公式仕様・主要ECサイト実売参考価格（2026年12月調査）（CXシリーズ・自動掃除付）"
     },
     {
       "id": "panasonic-cs-406dj2-w",
@@ -1018,7 +1018,7 @@
         ],
         "checkBeforeBuy": "使用時間が長い部屋では高APFモデルとの10年差もご確認ください。"
       },
-      "specSourceNote": "パナソニック公式仕様・価格.com 14畳用8位（ナノイーX・JIS期間1,544kWh）"
+      "specSourceNote": "パナソニック公式仕様・主要ECサイト実売参考価格（2026年12月調査）（ナノイーX・JIS期間1,544kWh）"
     },
     {
       "id": "panasonic-cs-ex406d2-w",
@@ -1054,7 +1054,7 @@
         ],
         "checkBeforeBuy": "設置奥行きが最優先でなければZXV4026Sとも比較してください。"
       },
-      "specSourceNote": "パナソニック公式仕様・価格.com 14畳用9位（JIS期間1,376kWh・APF5.5）"
+      "specSourceNote": "パナソニック公式仕様・主要ECサイト実売参考価格（2026年12月調査）（JIS期間1,376kWh・APF5.5）"
     },
     {
       "id": "general-as-c406t",
@@ -1090,7 +1090,7 @@
         ],
         "checkBeforeBuy": "100V 20Aアイエル型コンセントの対応可否を事前に確認してください。"
       },
-      "specSourceNote": "ゼネラル公式仕様・価格.com 14畳用10位（100V・幅728mm・JIS期間1,544kWh）"
+      "specSourceNote": "ゼネラル公式仕様・主要ECサイト実売参考価格（2026年12月調査）（100V・幅728mm・JIS期間1,544kWh）"
     }
   ]
 }

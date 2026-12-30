@@ -11,8 +11,16 @@ import {
 import { AirconCard } from "@/components/AirconCard";
 import { AirconForm } from "@/components/AirconForm";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { CategoryJsonLd } from "@/components/CategoryJsonLd";
+import {
+  CustomCompareInlineForm,
+  type CustomCompareValues,
+} from "@/components/CustomCompareInlineForm";
 import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
+import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
+import { QuickSummaryBox } from "@/components/QuickSummaryBox";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { CategoryFaqSection } from "@/components/CategoryFaqSection";
@@ -21,10 +29,15 @@ import { SiteFooter } from "@/components/SiteFooter";
 import type { AffiliateConfig } from "@/config/affiliate";
 import type { FirebasePublicConfig } from "@/config/runtime";
 import { buildProductAffiliateLinks } from "@/lib/affiliate";
-import { DEFAULT_AIRCON_FILTERS, rankAirconsByTco } from "@/lib/airconTco";
+import {
+  calculateAirconTco,
+  DEFAULT_AIRCON_FILTERS,
+  rankAirconsByTco,
+} from "@/lib/airconTco";
 import { trackShareXClick } from "@/lib/analytics";
 import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
 import { buildAirconXShareUrl } from "@/lib/share";
+import { buildAirconSharePageUrl } from "@/lib/shareQuery";
 import {
   buildAirconComparisonId,
   deleteComparisonItem,
@@ -34,6 +47,7 @@ import {
 import type {
   AirconCatalog,
   AirconFilters,
+  AirconProduct,
   AirconRoomSizeFilter,
   AirconSimulationParams,
   AirconTcoBreakdown,
@@ -76,6 +90,12 @@ export function AirconSimulatorApp({
     ...DEFAULT_AIRCON_FILTERS,
     ...(initialRoomSize !== undefined ? { roomSize: initialRoomSize } : {}),
   }));
+  const [customModel, setCustomModel] = useState<CustomCompareValues | null>(
+    null
+  );
+  const [hasInteracted, setHasInteracted] = useState(
+    Boolean(initialParams || initialRoomSize)
+  );
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -90,6 +110,16 @@ export function AirconSimulatorApp({
       setSharePageUrl(window.location.origin + window.location.pathname);
     }
   }, []);
+
+  useEffect(() => {
+    if (!hasInteracted || typeof window === "undefined") return;
+    const nextUrl = buildAirconSharePageUrl(
+      window.location.pathname,
+      params,
+      filters.roomSize
+    );
+    window.history.replaceState(null, "", nextUrl);
+  }, [params, filters.roomSize, hasInteracted]);
 
   useEffect(() => {
     const services = getFirebaseServices(firebaseConfig);
@@ -155,14 +185,37 @@ export function AirconSimulatorApp({
     showToast("ログアウトしました");
   };
 
-  const ranked = useMemo(
-    () => rankAirconsByTco(catalog.products, params, filters),
-    [catalog.products, params, filters]
-  );
+  const ranked = useMemo(() => {
+    const base = rankAirconsByTco(catalog.products, params, filters);
+    if (!customModel) return base;
+    const targetRoomSize = filters.roomSize === "all" ? 6 : filters.roomSize;
+    const synthetic: AirconProduct = {
+      id: "__custom__",
+      name: customModel.name,
+      brand: "カスタム",
+      roomSizeTatami: targetRoomSize,
+      rankInSize: 0,
+      modelYear: 2026,
+      voltage: targetRoomSize >= 14 ? "200V" : "100V",
+      plugType: "-",
+      upfrontPrice: customModel.upfrontPrice,
+      annualKwh: customModel.metric1,
+      apf: 5.8,
+      energyAchievementPct: 100,
+      hasAutoClean: false,
+      bestFor: ["ユーザーが検討中のカスタム比較モデル"],
+      cons: ["入力された本体価格・期間消費電力量(kWh/年)に基づく簡易試算です"],
+      specSourceNote: "ユーザー手入力値（ブラウザ内保持）",
+    };
+    return [...base, calculateAirconTco(synthetic, params)].sort(
+      (a, b) => a.totalCost - b.totalCost || a.upfrontCost - b.upfrontCost
+    );
+  }, [catalog.products, params, filters, customModel]);
 
   const bestTotalCost = ranked.length > 0 ? ranked[0].totalCost : 0;
   const maxTotalCost =
     ranked.length > 0 ? Math.max(...ranked.map((r) => r.totalCost)) : 0;
+  const mobileSummary = `条件：${filters.roomSize === "all" ? "全畳数" : `${filters.roomSize}畳`}・${params.years}年・${ranked.length}機種`;
 
   const xShareUrl = useMemo(() => {
     if (ranked.length === 0) return null;
@@ -252,6 +305,21 @@ export function AirconSimulatorApp({
 
   return (
     <div className="min-h-screen pb-12">
+      <CategoryJsonLd
+        siteUrl={siteUrl}
+        pagePath="/aircons"
+        appName="エアコン 実質総額・10年冷暖房電気代比較シミュレーター"
+        description="6畳・10畳・14畳の人気エアコン30機種の10年実質総額を本体＋工事費＋電気代で自動比較"
+        categoryLabel="エアコン"
+        dateModified={catalog.lastUpdated}
+        items={ranked
+          .filter((r) => r.product.id !== "__custom__")
+          .map((r) => ({
+            name: `${r.product.brand} ${r.product.name}`,
+            url: `/aircons/${r.product.id}`,
+          }))}
+      />
+
       <Header
         categoryName={catalog.category}
         lastUpdated={catalog.lastUpdated}
@@ -262,28 +330,56 @@ export function AirconSimulatorApp({
         onSignIn={handleSignIn}
         onSignOut={handleSignOut}
         activeCategory="aircons"
-        subtitle="6畳・10畳・14畳の価格.com人気各10機種（計30機種）を、本体価格＋標準工事費＋10年電気代で比較"
+        subtitle="6畳・10畳・14畳の人気定番各10機種（計30機種）を、本体価格＋標準工事費＋10年電気代で比較"
       />
 
       <main className="mx-auto max-w-4xl space-y-6 px-3 pt-4 sm:px-6 sm:pt-6 lg:max-w-6xl">
         <div className="space-y-5 lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
-          <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-0.5">
+          <MobileConditionDrawer summaryText={mobileSummary}>
             <AirconForm
               params={params}
               defaultParams={defaultParams}
               filters={filters}
-              onParamsChange={setParams}
-              onFiltersChange={setFilters}
+              onParamsChange={(next) => {
+                setHasInteracted(true);
+                setParams(next);
+              }}
+              onFiltersChange={(next) => {
+                setHasInteracted(true);
+                setFilters(next);
+              }}
               matchedCount={ranked.length}
               totalCount={catalog.products.length}
               isLoggedIn={Boolean(user)}
             />
-          </div>
+          </MobileConditionDrawer>
 
           <section
             aria-label="エアコン実質総額ランキング結果"
             className="space-y-3.5"
           >
+            {ranked.length > 0 && (
+              <QuickSummaryBox
+                years={params.years}
+                count={ranked.length}
+                topName={`${ranked[0].product.brand} ${ranked[0].product.name}`}
+                topTotalCost={bestTotalCost}
+                maxTotalCost={maxTotalCost}
+              />
+            )}
+
+            <CustomCompareInlineForm
+              metric1Label="JIS期間消費電力量（kWh/年・必須）"
+              metric1Placeholder="例：717"
+              metric1Step={1}
+              activeCustom={customModel}
+              onApply={(vals) => {
+                setCustomModel(vals);
+                showToast(`「${vals.name}」を比較ランキングへ追加しました`);
+              }}
+              onClear={() => setCustomModel(null)}
+            />
+
             <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
               <div>
                 <h2 className="text-base font-bold text-ink-primary sm:text-lg">
@@ -379,19 +475,24 @@ export function AirconSimulatorApp({
                     params.includeInstallFee
                   );
                   return (
-                    <AirconCard
-                      key={item.product.id}
-                      rank={idx + 1}
-                      breakdown={item}
-                      bestTotalCost={bestTotalCost}
-                      maxTotalCost={maxTotalCost}
-                      params={params}
-                      affiliateConfig={affiliateConfig}
-                      lastUpdated={catalog.lastUpdated}
-                      isSaved={savedIdSet.has(comparisonId)}
-                      isSaving={savingId === item.product.id}
-                      onSave={handleSave}
-                    />
+                    <div key={item.product.id} className="space-y-3.5">
+                      <AirconCard
+                        rank={idx + 1}
+                        breakdown={item}
+                        bestTotalCost={bestTotalCost}
+                        maxTotalCost={maxTotalCost}
+                        params={params}
+                        affiliateConfig={affiliateConfig}
+                        lastUpdated={catalog.lastUpdated}
+                        isSaved={savedIdSet.has(comparisonId)}
+                        isSaving={savingId === item.product.id}
+                        isCustom={item.product.id === "__custom__"}
+                        onSave={handleSave}
+                      />
+                      {idx === 4 && ranked.length > 5 && (
+                        <MidRankingCompareBanner category="aircons" />
+                      )}
+                    </div>
                   );
                 })}
               </div>

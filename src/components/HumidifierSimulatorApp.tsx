@@ -9,11 +9,19 @@ import {
   type User,
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { CategoryJsonLd } from "@/components/CategoryJsonLd";
+import {
+  CustomCompareInlineForm,
+  type CustomCompareValues,
+} from "@/components/CustomCompareInlineForm";
 import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { Header } from "@/components/Header";
 import { HumidifierCard } from "@/components/HumidifierCard";
 import { HumidifierForm } from "@/components/HumidifierForm";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
+import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
+import { QuickSummaryBox } from "@/components/QuickSummaryBox";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
@@ -26,12 +34,14 @@ import { buildProductAffiliateLinks } from "@/lib/affiliate";
 import { trackShareXClick } from "@/lib/analytics";
 import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
 import {
+  calculateHumidifierTco,
   DEFAULT_HUMIDIFIER_FILTERS,
   HUMIDIFIER_RUN_MODE_LABELS,
   INITIAL_HUMIDIFIER_FILTERS,
   rankHumidifiersByTco,
 } from "@/lib/humidifierTco";
 import { buildHumidifierXShareUrl } from "@/lib/share";
+import { buildHumidifierSharePageUrl } from "@/lib/shareQuery";
 import {
   buildHumidifierComparisonId,
   deleteComparisonItem,
@@ -41,6 +51,7 @@ import {
 import type {
   HumidifierCatalog,
   HumidifierFilters,
+  HumidifierProduct,
   HumidifierSimulationParams,
   HumidifierTcoBreakdown,
 } from "@/types/humidifier";
@@ -79,6 +90,10 @@ export function HumidifierSimulatorApp({
   const [filters, setFilters] = useState<HumidifierFilters>(
     INITIAL_HUMIDIFIER_FILTERS
   );
+  const [customModel, setCustomModel] = useState<CustomCompareValues | null>(
+    null
+  );
+  const [hasInteracted, setHasInteracted] = useState(Boolean(initialParams));
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -93,6 +108,15 @@ export function HumidifierSimulatorApp({
       setSharePageUrl(window.location.origin + window.location.pathname);
     }
   }, []);
+
+  useEffect(() => {
+    if (!hasInteracted || typeof window === "undefined") return;
+    const nextUrl = buildHumidifierSharePageUrl(
+      window.location.pathname,
+      params
+    );
+    window.history.replaceState(null, "", nextUrl);
+  }, [params, hasInteracted]);
 
   useEffect(() => {
     const services = getFirebaseServices(firebaseConfig);
@@ -158,14 +182,44 @@ export function HumidifierSimulatorApp({
     showToast("ログアウトしました");
   };
 
-  const ranked = useMemo(
-    () => rankHumidifiersByTco(catalog.products, params, filters),
-    [catalog.products, params, filters]
-  );
+  const ranked = useMemo(() => {
+    const base = rankHumidifiersByTco(catalog.products, params, filters);
+    if (!customModel) return base;
+    const synthetic: HumidifierProduct = {
+      id: "__custom__",
+      name: customModel.name,
+      brand: "カスタム",
+      humidifierType:
+        filters.humidifierType === "all" ? "hybrid" : filters.humidifierType,
+      humidificationMlPerHour: 500,
+      tankCapacityL: 4.0,
+      woodAreaTatami: 8,
+      prefabAreaTatami: 14,
+      upfrontPrice: customModel.upfrontPrice,
+      standardPowerWatts: customModel.metric1,
+      ecoPowerWatts: Math.max(1, Math.round(customModel.metric1 * 0.5)),
+      standbyPowerWatts: 0.5,
+      annualConsumableCost: customModel.metric2 ?? 0,
+      consumableNote: "ユーザー手入力値（ブラウザ内保持）",
+      filterFree: (customModel.metric2 ?? 0) === 0,
+      topFill: false,
+      minNoiseDb: 20,
+      dimensionsMm: "-",
+      weightKg: 3.0,
+      maintenanceNote: "ユーザー手入力値による簡易試算",
+      bestFor: ["ユーザーが検討中のカスタム比較モデル"],
+      cons: ["入力された本体価格・消費電力W・年間消耗品費に基づく簡易試算です"],
+      specSourceNote: "ユーザー手入力値（ブラウザ内保持）",
+    };
+    return [...base, calculateHumidifierTco(synthetic, params)].sort(
+      (a, b) => a.totalCost - b.totalCost || a.upfrontCost - b.upfrontCost
+    );
+  }, [catalog.products, params, filters, customModel]);
 
   const bestTotalCost = ranked.length > 0 ? ranked[0].totalCost : 0;
   const maxTotalCost =
     ranked.length > 0 ? Math.max(...ranked.map((r) => r.totalCost)) : 0;
+  const mobileSummary = `条件：${params.years}年・${HUMIDIFIER_RUN_MODE_LABELS[params.runMode]}・${ranked.length}機種`;
 
   const xShareUrl = useMemo(() => {
     if (ranked.length === 0) return null;
@@ -256,6 +310,21 @@ export function HumidifierSimulatorApp({
 
   return (
     <div className="min-h-screen pb-12">
+      <CategoryJsonLd
+        siteUrl={siteUrl}
+        pagePath="/humidifiers"
+        appName="加湿器 実質総額・電気代・フィルター代比較シミュレーター"
+        description="スチーム式・ハイブリッド式・気化式・超音波式の人気加湿器20機種の3年実質総額を自動比較"
+        categoryLabel="加湿器"
+        dateModified={catalog.lastUpdated}
+        items={ranked
+          .filter((r) => r.product.id !== "__custom__")
+          .map((r) => ({
+            name: `${r.product.brand} ${r.product.name}`,
+            url: `/humidifiers/${r.product.id}`,
+          }))}
+      />
+
       <Header
         categoryName={catalog.category}
         lastUpdated={catalog.lastUpdated}
@@ -271,21 +340,52 @@ export function HumidifierSimulatorApp({
 
       <main className="mx-auto max-w-4xl space-y-6 px-3 pt-4 sm:px-6 sm:pt-6 lg:max-w-6xl">
         <div className="space-y-5 lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
-          <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-0.5">
+          <MobileConditionDrawer summaryText={mobileSummary}>
             <HumidifierForm
               params={params}
               defaultParams={defaultParams}
               filters={filters}
-              onParamsChange={setParams}
-              onFiltersChange={setFilters}
+              onParamsChange={(next) => {
+                setHasInteracted(true);
+                setParams(next);
+              }}
+              onFiltersChange={(next) => {
+                setHasInteracted(true);
+                setFilters(next);
+              }}
               matchedCount={ranked.length}
               totalCount={catalog.products.length}
               isLoggedIn={Boolean(user)}
             />
-          </div>
+          </MobileConditionDrawer>
 
           {/* ランキング結果ヘッダー */}
           <section aria-label="加湿器実質総額ランキング結果" className="space-y-3.5">
+            {ranked.length > 0 && (
+              <QuickSummaryBox
+                years={params.years}
+                count={ranked.length}
+                topName={`${ranked[0].product.brand} ${ranked[0].product.name}`}
+                topTotalCost={bestTotalCost}
+                maxTotalCost={maxTotalCost}
+              />
+            )}
+
+            <CustomCompareInlineForm
+              metric1Label="標準運転の消費電力（W・必須）"
+              metric1Placeholder="例：160"
+              metric1Step={1}
+              metric2Label="年間フィルター・消耗品費目安（円・任意）"
+              metric2Placeholder="例：1800"
+              metric2Step={100}
+              activeCustom={customModel}
+              onApply={(vals) => {
+                setCustomModel(vals);
+                showToast(`「${vals.name}」を比較ランキングへ追加しました`);
+              }}
+              onClear={() => setCustomModel(null)}
+            />
+
           <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
             <div>
               <h2 className="text-base font-bold text-ink-primary sm:text-lg">
@@ -377,19 +477,24 @@ export function HumidifierSimulatorApp({
                   params.electricityRate
                 );
                 return (
-                  <HumidifierCard
-                    key={item.product.id}
-                    rank={idx + 1}
-                    breakdown={item}
-                    bestTotalCost={bestTotalCost}
-                    maxTotalCost={maxTotalCost}
-                    params={params}
-                    affiliateConfig={affiliateConfig}
-                    lastUpdated={catalog.lastUpdated}
-                    isSaved={savedIdSet.has(comparisonId)}
-                    isSaving={savingId === item.product.id}
-                    onSave={handleSave}
-                  />
+                  <div key={item.product.id} className="space-y-3.5">
+                    <HumidifierCard
+                      rank={idx + 1}
+                      breakdown={item}
+                      bestTotalCost={bestTotalCost}
+                      maxTotalCost={maxTotalCost}
+                      params={params}
+                      affiliateConfig={affiliateConfig}
+                      lastUpdated={catalog.lastUpdated}
+                      isSaved={savedIdSet.has(comparisonId)}
+                      isSaving={savingId === item.product.id}
+                      isCustom={item.product.id === "__custom__"}
+                      onSave={handleSave}
+                    />
+                    {idx === 4 && ranked.length > 5 && (
+                      <MidRankingCompareBanner category="humidifiers" />
+                    )}
+                  </div>
                 );
               })}
             </div>

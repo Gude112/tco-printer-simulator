@@ -9,9 +9,17 @@ import {
   type User,
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { CategoryJsonLd } from "@/components/CategoryJsonLd";
+import {
+  CustomCompareInlineForm,
+  type CustomCompareValues,
+} from "@/components/CustomCompareInlineForm";
 import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
+import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
+import { QuickSummaryBox } from "@/components/QuickSummaryBox";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
@@ -26,17 +34,23 @@ import { buildProductAffiliateLinks } from "@/lib/affiliate";
 import { trackShareXClick } from "@/lib/analytics";
 import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
 import { buildVacuumXShareUrl } from "@/lib/share";
+import { buildVacuumSharePageUrl } from "@/lib/shareQuery";
 import {
   buildVacuumComparisonId,
   deleteComparisonItem,
   loadSavedComparisons,
   saveComparisonItem,
 } from "@/lib/storage";
-import { DEFAULT_VACUUM_FILTERS, rankVacuumsByTco } from "@/lib/vacuumTco";
+import {
+  calculateVacuumTco,
+  DEFAULT_VACUUM_FILTERS,
+  rankVacuumsByTco,
+} from "@/lib/vacuumTco";
 import type { SavedComparison } from "@/types/product";
 import type {
   VacuumCatalog,
   VacuumFilters,
+  VacuumProduct,
   VacuumSimulationParams,
   VacuumTcoBreakdown,
 } from "@/types/vacuum";
@@ -71,6 +85,10 @@ export function VacuumSimulatorApp({
     () => initialParams ?? defaultParams
   );
   const [filters, setFilters] = useState<VacuumFilters>(DEFAULT_VACUUM_FILTERS);
+  const [customModel, setCustomModel] = useState<CustomCompareValues | null>(
+    null
+  );
+  const [hasInteracted, setHasInteracted] = useState(Boolean(initialParams));
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -85,6 +103,12 @@ export function VacuumSimulatorApp({
       setSharePageUrl(window.location.origin + window.location.pathname);
     }
   }, []);
+
+  useEffect(() => {
+    if (!hasInteracted || typeof window === "undefined") return;
+    const nextUrl = buildVacuumSharePageUrl(window.location.pathname, params);
+    window.history.replaceState(null, "", nextUrl);
+  }, [params, hasInteracted]);
 
   useEffect(() => {
     const services = getFirebaseServices(firebaseConfig);
@@ -150,14 +174,39 @@ export function VacuumSimulatorApp({
     showToast("ログアウトしました");
   };
 
-  const ranked = useMemo(
-    () => rankVacuumsByTco(catalog.products, params, filters),
-    [catalog.products, params, filters]
-  );
+  const ranked = useMemo(() => {
+    const base = rankVacuumsByTco(catalog.products, params, filters);
+    if (!customModel) return base;
+    const synthetic: VacuumProduct = {
+      id: "__custom__",
+      name: customModel.name,
+      brand: "カスタム",
+      priceTier: customModel.upfrontPrice >= 10000 ? "over10k" : "under10k",
+      rankInTier: 0,
+      collectionType:
+        filters.collectionType === "paper_pack" ? "paper_pack" : "cyclone",
+      upfrontPrice: customModel.upfrontPrice,
+      stickWeightKg: 1.5,
+      runtimeMinutes: 35,
+      chargeHours: 3.5,
+      kwhPerCharge: customModel.metric2 ?? 0.06,
+      annualConsumableCost: customModel.metric1,
+      consumableNote: "ユーザー手入力値（ブラウザ内保持）",
+      hasAutoEmptyDock: false,
+      hasLedLight: false,
+      bestFor: ["ユーザーが検討中のカスタム比較モデル"],
+      cons: ["入力された本体価格・年間消耗品費に基づく簡易試算です"],
+      specSourceNote: "ユーザー手入力値（ブラウザ内保持）",
+    };
+    return [...base, calculateVacuumTco(synthetic, params)].sort(
+      (a, b) => a.totalCost - b.totalCost || a.upfrontCost - b.upfrontCost
+    );
+  }, [catalog.products, params, filters, customModel]);
 
   const bestTotalCost = ranked.length > 0 ? ranked[0].totalCost : 0;
   const maxTotalCost =
     ranked.length > 0 ? Math.max(...ranked.map((r) => r.totalCost)) : 0;
+  const mobileSummary = `条件：${params.years}年・週${params.daysPerWeek}回・${ranked.length}機種`;
 
   const xShareUrl = useMemo(() => {
     if (ranked.length === 0) return null;
@@ -246,6 +295,21 @@ export function VacuumSimulatorApp({
 
   return (
     <div className="min-h-screen pb-12">
+      <CategoryJsonLd
+        siteUrl={siteUrl}
+        pagePath="/vacuums"
+        appName="コードレス掃除機 実質総額・バッテリー・紙パック代比較シミュレーター"
+        description="人気コードレス掃除機20機種の5年実質総額を本体＋消耗品＋充電電気代で自動比較"
+        categoryLabel="掃除機"
+        dateModified={catalog.lastUpdated}
+        items={ranked
+          .filter((r) => r.product.id !== "__custom__")
+          .map((r) => ({
+            name: `${r.product.brand} ${r.product.name}`,
+            url: `/vacuums/${r.product.id}`,
+          }))}
+      />
+
       <Header
         categoryName={catalog.category}
         lastUpdated={catalog.lastUpdated}
@@ -256,28 +320,59 @@ export function VacuumSimulatorApp({
         onSignIn={handleSignIn}
         onSignOut={handleSignOut}
         activeCategory="vacuums"
-        subtitle="1万円以上の価格.com上位15機種＋1万円未満の定番5機種を、本体価格＋消耗品費＋充電電気代で比較"
+        subtitle="1万円以上の人気定番15機種＋1万円未満の定番5機種を、本体価格＋消耗品費＋充電電気代で比較"
       />
 
       <main className="mx-auto max-w-4xl space-y-6 px-3 pt-4 sm:px-6 sm:pt-6 lg:max-w-6xl">
         <div className="space-y-5 lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
-          <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-0.5">
+          <MobileConditionDrawer summaryText={mobileSummary}>
             <VacuumForm
               params={params}
               defaultParams={defaultParams}
               filters={filters}
-              onParamsChange={setParams}
-              onFiltersChange={setFilters}
+              onParamsChange={(next) => {
+                setHasInteracted(true);
+                setParams(next);
+              }}
+              onFiltersChange={(next) => {
+                setHasInteracted(true);
+                setFilters(next);
+              }}
               matchedCount={ranked.length}
               totalCount={catalog.products.length}
               isLoggedIn={Boolean(user)}
             />
-          </div>
+          </MobileConditionDrawer>
 
           <section
             aria-label="コードレス掃除機実質総額ランキング結果"
             className="space-y-3.5"
           >
+            {ranked.length > 0 && (
+              <QuickSummaryBox
+                years={params.years}
+                count={ranked.length}
+                topName={`${ranked[0].product.brand} ${ranked[0].product.name}`}
+                topTotalCost={bestTotalCost}
+                maxTotalCost={maxTotalCost}
+              />
+            )}
+
+            <CustomCompareInlineForm
+              metric1Label="年間消耗品費（紙パック・電池交換按分 円/年・必須）"
+              metric1Placeholder="例：2500"
+              metric1Step={100}
+              metric2Label="1回充電の消費電力量（kWh・任意）"
+              metric2Placeholder="例：0.06"
+              metric2Step={0.01}
+              activeCustom={customModel}
+              onApply={(vals) => {
+                setCustomModel(vals);
+                showToast(`「${vals.name}」を比較ランキングへ追加しました`);
+              }}
+              onClear={() => setCustomModel(null)}
+            />
+
             <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
               <div>
                 <h2 className="text-base font-bold text-ink-primary sm:text-lg">
@@ -369,19 +464,24 @@ export function VacuumSimulatorApp({
                     params.electricityRate
                   );
                   return (
-                    <VacuumCard
-                      key={item.product.id}
-                      rank={idx + 1}
-                      breakdown={item}
-                      bestTotalCost={bestTotalCost}
-                      maxTotalCost={maxTotalCost}
-                      params={params}
-                      affiliateConfig={affiliateConfig}
-                      lastUpdated={catalog.lastUpdated}
-                      isSaved={savedIdSet.has(comparisonId)}
-                      isSaving={savingId === item.product.id}
-                      onSave={handleSave}
-                    />
+                    <div key={item.product.id} className="space-y-3.5">
+                      <VacuumCard
+                        rank={idx + 1}
+                        breakdown={item}
+                        bestTotalCost={bestTotalCost}
+                        maxTotalCost={maxTotalCost}
+                        params={params}
+                        affiliateConfig={affiliateConfig}
+                        lastUpdated={catalog.lastUpdated}
+                        isSaved={savedIdSet.has(comparisonId)}
+                        isSaving={savingId === item.product.id}
+                        isCustom={item.product.id === "__custom__"}
+                        onSave={handleSave}
+                      />
+                      {idx === 4 && ranked.length > 5 && (
+                        <MidRankingCompareBanner category="vacuums" />
+                      )}
+                    </div>
                   );
                 })}
               </div>

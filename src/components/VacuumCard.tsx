@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
   Bookmark,
@@ -33,6 +34,7 @@ interface VacuumCardProps {
   lastUpdated: string;
   isSaved: boolean;
   isSaving: boolean;
+  isCustom?: boolean;
   onSave: (breakdown: VacuumTcoBreakdown) => void;
 }
 
@@ -46,6 +48,7 @@ export function VacuumCard({
   lastUpdated,
   isSaved,
   isSaving,
+  isCustom = false,
   onSave,
 }: VacuumCardProps) {
   const [showBasis, setShowBasis] = useState(false);
@@ -87,7 +90,7 @@ export function VacuumCard({
               {rank}位{isTopRank ? "・条件内で最安" : ""}
             </span>
             <span className="rounded-md border border-accent-border/30 bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-text">
-              {VACUUM_PRICE_TIER_LABELS[product.priceTier]} #{product.rankInTier}
+              {VACUUM_PRICE_TIER_LABELS[product.priceTier]}
             </span>
             <span className="rounded-md border border-line-subtle bg-surface-elevated px-2 py-0.5 text-[11px] font-medium text-ink-secondary">
               {VACUUM_COLLECTION_LABELS[product.collectionType]}
@@ -97,9 +100,31 @@ export function VacuumCard({
             </span>
           </div>
 
-          <h3 className="mt-1.5 text-base font-bold text-ink-primary sm:text-lg">
-            {product.name}
+          <h3 className="mt-1.5 flex flex-wrap items-center gap-1.5 text-base font-bold text-ink-primary sm:text-lg">
+            {isCustom && (
+              <span className="rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
+                カスタム追加
+              </span>
+            )}
+            {isCustom ? (
+              <span>{product.name}</span>
+            ) : (
+              <Link
+                href={`/vacuums/${product.id}`}
+                className="transition hover:text-accent-text hover:underline"
+              >
+                {product.name}
+              </Link>
+            )}
           </h3>
+          {!isCustom && (
+            <Link
+              href={`/vacuums/${product.id}`}
+              className="mt-0.5 inline-block text-[11px] font-semibold text-accent-text transition hover:underline"
+            >
+              詳細・年数別試算とライバル比較を見る →
+            </Link>
+          )}
 
           {/* スペックバッジ */}
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] text-ink-muted">

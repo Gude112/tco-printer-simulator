@@ -16,9 +16,9 @@ export const dynamic = "force-dynamic";
 const catalog = earbudsCatalogJson as EarbudsCatalog;
 
 const pageTitle =
-  "ワイヤレスイヤホン実質コスト（TCO）比較｜バッテリー劣化・買い替え費も試算｜家電TCO検証ラボ";
+  "【2026年最新】ワイヤレスイヤホン20機種の4年実質総額・買い替え費込み比較（TCO試算）｜家電TCO検証ラボ";
 const pageDescription =
-  "人気ワイヤレスイヤホンを本体価格＋バッテリー寿命による買い替え想定費用で比較。1日の再生時間や使用予定年数から実質総額（TCO）を自動計算します。";
+  "1万円以上・1万円未満の人気ワイヤレスイヤホン20機種を、本体価格＋バッテリー劣化による買い替え費込みの4年実質総額（TCO）で自動比較。1日の再生時間からコスパ最強機がわかります。";
 
 function getDefaultParams(): EarbudsSimulationParams {
   return {

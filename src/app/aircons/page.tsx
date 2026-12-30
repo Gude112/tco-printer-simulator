@@ -16,9 +16,9 @@ export const dynamic = "force-dynamic";
 const catalog = airconsCatalogJson as AirconCatalog;
 
 const pageTitle =
-  "エアコン実質コスト（TCO）比較シミュレーター｜本体＋10年分の冷暖房電気代を試算｜家電TCO検証ラボ";
+  "【2026年最新】エアコン30機種の10年実質総額・冷暖房電気代比較（TCO試算）｜家電TCO検証ラボ";
 const pageDescription =
-  "省エネ上位機とスタンダード機のエアコンを、本体価格＋長期の冷暖房電気代を含めた実質総額（TCO）で比較。稼働時間や畳数に合わせて元が取れる1台を自動試算します。";
+  "6畳・10畳・14畳用の人気エアコン30機種を、本体価格＋標準取付工事費＋10年分の冷暖房電気代込み実質総額（TCO）で自動比較。省エネ上位機の元が取れるか一目でわかります。";
 
 function getDefaultParams(): AirconSimulationParams {
   return {

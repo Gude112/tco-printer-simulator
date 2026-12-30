@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   AlertTriangle,
   Bookmark,
@@ -26,6 +27,7 @@ interface ProductCardProps {
   lastUpdated: string;
   isSaved: boolean;
   isSaving: boolean;
+  isCustom?: boolean;
   onSave: (breakdown: TcoBreakdown) => void;
 }
 
@@ -39,6 +41,7 @@ export function ProductCard({
   lastUpdated,
   isSaved,
   isSaving,
+  isCustom = false,
   onSave,
 }: ProductCardProps) {
   const [showBasis, setShowBasis] = useState(false);
@@ -87,9 +90,31 @@ export function ProductCard({
             </span>
           </div>
 
-          <h3 className="mt-1.5 text-base font-bold text-ink-primary sm:text-lg">
-            {product.name}
+          <h3 className="mt-1.5 flex flex-wrap items-center gap-1.5 text-base font-bold text-ink-primary sm:text-lg">
+            {isCustom && (
+              <span className="rounded-md border border-accent-border bg-accent-soft px-2 py-0.5 text-[11px] font-bold text-accent-text">
+                カスタム追加
+              </span>
+            )}
+            {isCustom ? (
+              <span>{product.name}</span>
+            ) : (
+              <Link
+                href={`/printers/${product.id}`}
+                className="transition hover:text-accent-text hover:underline"
+              >
+                {product.name}
+              </Link>
+            )}
           </h3>
+          {!isCustom && (
+            <Link
+              href={`/printers/${product.id}`}
+              className="mt-0.5 inline-block text-[11px] font-semibold text-accent-text transition hover:underline"
+            >
+              詳細・年数別試算とライバル比較を見る →
+            </Link>
+          )}
 
           {/* スペックバッジ */}
           <div className="mt-1.5 flex flex-wrap gap-1.5 text-[11px] text-ink-muted">

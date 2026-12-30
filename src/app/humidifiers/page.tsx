@@ -22,9 +22,9 @@ export const dynamic = "force-dynamic";
 const catalog = humidifierCatalogJson as HumidifierCatalog;
 
 const pageTitle =
-  "加湿器の実質コスト（TCO）比較シミュレーター｜本体＋電気代・フィルター代を試算｜家電TCO検証ラボ";
+  "【2026年最新】加湿器20機種の3年実質総額・電気代・消耗品込み比較（TCO試算）｜家電TCO検証ラボ";
 const pageDescription =
-  "スチーム式・ハイブリッド式・気化式などの人気加湿器を、本体価格＋電気代＋消耗品費の実質総額（TCO）で比較。運転時間や使い方に合うコスパ最強機を自動試算します。";
+  "スチーム式・ハイブリッド式・気化式・超音波式の人気加湿器20機種を、本体価格＋電気代＋フィルター等消耗品込みの3年・5年実質総額（TCO）で比較。使い方に合う最安モデルを自動試算します。";
 
 function getDefaultParams(): HumidifierSimulationParams {
   return {

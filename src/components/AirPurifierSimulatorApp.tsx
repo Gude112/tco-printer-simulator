@@ -10,8 +10,16 @@ import {
 } from "firebase/auth";
 import { AirPurifierCard } from "@/components/AirPurifierCard";
 import { AirPurifierForm } from "@/components/AirPurifierForm";
+import { CategoryJsonLd } from "@/components/CategoryJsonLd";
+import {
+  CustomCompareInlineForm,
+  type CustomCompareValues,
+} from "@/components/CustomCompareInlineForm";
 import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
+import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
+import { QuickSummaryBox } from "@/components/QuickSummaryBox";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
 import { CategoryFaqSection } from "@/components/CategoryFaqSection";
@@ -23,12 +31,14 @@ import { buildProductAffiliateLinks } from "@/lib/affiliate";
 import {
   AIR_PURIFIER_MODE_LABELS,
   AIR_PURIFIER_ROOM_CLASS_LABELS,
+  calculateAirPurifierTco,
   DEFAULT_AIR_PURIFIER_FILTERS,
   rankAirPurifiersByTco,
 } from "@/lib/airPurifierTco";
 import { trackShareXClick } from "@/lib/analytics";
 import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
 import { buildAirPurifierXShareUrl } from "@/lib/share";
+import { buildAirPurifierSharePageUrl } from "@/lib/shareQuery";
 import {
   deleteComparisonItem,
   loadSavedComparisons,
@@ -37,6 +47,7 @@ import {
 import type {
   AirPurifierCatalog,
   AirPurifierFilters,
+  AirPurifierProduct,
   AirPurifierRoomClassFilter,
   AirPurifierSimulationParams,
   AirPurifierTcoBreakdown,
@@ -78,6 +89,12 @@ export function AirPurifierSimulatorApp({
     ...DEFAULT_AIR_PURIFIER_FILTERS,
     ...(initialRoomClass !== undefined ? { roomClass: initialRoomClass } : {}),
   }));
+  const [customModel, setCustomModel] = useState<CustomCompareValues | null>(
+    null
+  );
+  const [hasInteracted, setHasInteracted] = useState(
+    Boolean(initialParams || initialRoomClass)
+  );
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -92,6 +109,16 @@ export function AirPurifierSimulatorApp({
       setSharePageUrl(window.location.origin + window.location.pathname);
     }
   }, []);
+
+  useEffect(() => {
+    if (!hasInteracted || typeof window === "undefined") return;
+    const nextUrl = buildAirPurifierSharePageUrl(
+      window.location.pathname,
+      params,
+      filters.roomClass
+    );
+    window.history.replaceState(null, "", nextUrl);
+  }, [params, filters.roomClass, hasInteracted]);
 
   useEffect(() => {
     const services = getFirebaseServices(firebaseConfig);
@@ -157,16 +184,43 @@ export function AirPurifierSimulatorApp({
     showToast("ログアウトしました");
   };
 
-  const ranked = useMemo(
-    () => rankAirPurifiersByTco(catalog.products, params, filters),
-    [catalog.products, params, filters]
-  );
+  const ranked = useMemo(() => {
+    const base = rankAirPurifiersByTco(catalog.products, params, filters);
+    if (!customModel) return base;
+    const synthetic: AirPurifierProduct = {
+      id: "__custom__",
+      name: customModel.name,
+      brand: "カスタム",
+      roomClass: filters.roomClass === "compact" ? "compact" : "large",
+      rankInClass: 0,
+      maxAreaTatami: filters.roomClass === "compact" ? 16 : 25,
+      purifierType: "standard",
+      filterTypeLabel: "手入力設定",
+      filterLifeYears: null,
+      hasHumidifier: false,
+      tankCapacityL: null,
+      releaseYear: 2026,
+      upfrontPrice: customModel.upfrontPrice,
+      powerWattsSilent: Math.max(1, Math.round(customModel.metric1 * 0.4)),
+      powerWattsStandard: customModel.metric1,
+      powerWattsTurbo: Math.max(customModel.metric1, Math.round(customModel.metric1 * 2.5)),
+      annualConsumableCost: customModel.metric2 ?? 0,
+      consumableNote: "ユーザー手入力値（ブラウザ内保持）",
+      bestFor: ["ユーザーが検討中のカスタム比較モデル"],
+      cons: ["入力された本体価格・W数・年間消耗品費に基づく簡易試算です"],
+      specSourceNote: "ユーザー手入力値（ブラウザ内保持）",
+    };
+    return [...base, calculateAirPurifierTco(synthetic, params)].sort(
+      (a, b) => a.totalCost - b.totalCost || a.upfrontCost - b.upfrontCost
+    );
+  }, [catalog.products, params, filters, customModel]);
 
   const bestTotalCost = ranked.length > 0 ? ranked[0].totalCost : 0;
   const maxTotalCost =
     ranked.length > 0 ? Math.max(...ranked.map((r) => r.totalCost)) : 0;
 
   const conditionSummary = `${AIR_PURIFIER_ROOM_CLASS_LABELS[filters.roomClass]} / ${params.years}年 / 1日${params.dailyHours}h / ${AIR_PURIFIER_MODE_LABELS[params.mode]} / 電気代${params.electricityRate}円/kWh`;
+  const mobileSummary = `条件：${params.years}年・${AIR_PURIFIER_MODE_LABELS[params.mode]}・${ranked.length}機種`;
 
   const xShareUrl = useMemo(() => {
     if (ranked.length === 0) return null;
@@ -240,6 +294,21 @@ export function AirPurifierSimulatorApp({
 
   return (
     <div className="min-h-screen pb-12">
+      <CategoryJsonLd
+        siteUrl={siteUrl}
+        pagePath="/air-purifiers"
+        appName="空気清浄機実質総額・電気代・フィルター代シミュレーター"
+        description="〜20畳・21畳〜の人気空気清浄機20機種の5年実質総額を自動比較"
+        categoryLabel="空気清浄機"
+        dateModified={catalog.lastUpdated}
+        items={ranked
+          .filter((r) => r.product.id !== "__custom__")
+          .map((r) => ({
+            name: `${r.product.brand} ${r.product.name}`,
+            url: `/air-purifiers/${r.product.id}`,
+          }))}
+      />
+
       <Header
         categoryName="空気清浄機"
         lastUpdated={catalog.lastUpdated}
@@ -254,21 +323,53 @@ export function AirPurifierSimulatorApp({
       />
 
       <main className="mx-auto max-w-4xl space-y-6 px-3 pt-5 sm:px-6 lg:max-w-6xl">
-        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[340px_1fr] lg:items-start">
-          <div className="lg:sticky lg:top-4">
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start">
+          <MobileConditionDrawer summaryText={mobileSummary}>
             <AirPurifierForm
               params={params}
-              onChangeParams={setParams}
+              onChangeParams={(next) => {
+                setHasInteracted(true);
+                setParams(next);
+              }}
               filters={filters}
-              onChangeFilters={setFilters}
+              onChangeFilters={(next) => {
+                setHasInteracted(true);
+                setFilters(next);
+              }}
               onReset={() => {
                 setParams(defaultParams);
                 setFilters(DEFAULT_AIR_PURIFIER_FILTERS);
               }}
+              isSignedIn={Boolean(user)}
             />
-          </div>
+          </MobileConditionDrawer>
 
           <section aria-label="空気清浄機の実質総額ランキング" className="space-y-3.5">
+            {ranked.length > 0 && (
+              <QuickSummaryBox
+                years={params.years}
+                count={ranked.length}
+                topName={`${ranked[0].product.brand} ${ranked[0].product.name}`}
+                topTotalCost={bestTotalCost}
+                maxTotalCost={maxTotalCost}
+              />
+            )}
+
+            <CustomCompareInlineForm
+              metric1Label="標準運転の消費電力（W・必須）"
+              metric1Placeholder="例：16"
+              metric1Step={1}
+              metric2Label="年間フィルター消耗品費目安（円・任意）"
+              metric2Placeholder="例：1500"
+              metric2Step={100}
+              activeCustom={customModel}
+              onApply={(vals) => {
+                setCustomModel(vals);
+                showToast(`「${vals.name}」を比較ランキングへ追加しました`);
+              }}
+              onClear={() => setCustomModel(null)}
+            />
+
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-line-subtle bg-surface px-3.5 py-2.5 shadow-card">
               <div>
                 <p className="text-xs font-bold text-ink-primary sm:text-sm">
@@ -323,18 +424,23 @@ export function AirPurifierSimulatorApp({
                 {ranked.map((item, idx) => {
                   const id = buildSaveId(item.product.id);
                   return (
-                    <AirPurifierCard
-                      key={item.product.id}
-                      breakdown={item}
-                      rank={idx + 1}
-                      years={params.years}
-                      bestTotalCost={bestTotalCost}
-                      maxTotalCost={maxTotalCost}
-                      affiliateConfig={affiliateConfig}
-                      isSaved={savedIdSet.has(id)}
-                      isSaving={savingId === id}
-                      onSave={handleSave}
-                    />
+                    <div key={item.product.id} className="space-y-3">
+                      <AirPurifierCard
+                        breakdown={item}
+                        rank={idx + 1}
+                        years={params.years}
+                        bestTotalCost={bestTotalCost}
+                        maxTotalCost={maxTotalCost}
+                        affiliateConfig={affiliateConfig}
+                        isSaved={savedIdSet.has(id)}
+                        isSaving={savingId === id}
+                        isCustom={item.product.id === "__custom__"}
+                        onSave={handleSave}
+                      />
+                      {idx === 4 && ranked.length > 5 && (
+                        <MidRankingCompareBanner category="air-purifiers" />
+                      )}
+                    </div>
                   );
                 })}
               </div>

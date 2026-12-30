@@ -8,6 +8,7 @@ import printerCatalogJson from "@/data/printers.json";
 import vacuumCatalogJson from "@/data/vacuums.json";
 import { getRuntimeSiteUrl } from "@/config/runtime";
 import { getCompareCatalogLastUpdated, getComparePages } from "@/lib/compare";
+import { getAllModelSitemapEntries } from "@/lib/productDetail";
 import type { AirconCatalog } from "@/types/aircon";
 import type { AirPurifierCatalog } from "@/types/airPurifier";
 import type { EarbudsCatalog } from "@/types/earbuds";
@@ -117,5 +118,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...categoryEntries, ...compareEntries];
+  const modelEntries: MetadataRoute.Sitemap = getAllModelSitemapEntries().map(
+    (entry) => ({
+      url: `${siteUrl}${entry.path}`,
+      lastModified: parseLastModified(entry.lastUpdated),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    })
+  );
+
+  return [...categoryEntries, ...compareEntries, ...modelEntries];
 }

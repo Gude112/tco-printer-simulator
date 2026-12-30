@@ -15,9 +15,9 @@ export const dynamic = "force-dynamic";
 const catalog = catalogJson as PrinterCatalog;
 
 const defaultTitle =
-  "プリンター実質コスト（TCO）比較シミュレーター｜本体＋インク代・電気代を試算｜家電TCO検証ラボ";
+  "【2026年最新】プリンター20機種の3年実質総額・インク代・電気代比較（TCO試算）｜家電TCO検証ラボ";
 const defaultDescription =
-  "家庭用・SOHO向けプリンター複合機を、本体価格だけでなくインク代・電気代まで含めた実質総額（TCO）で自動比較。印刷枚数や使用年数に合わせて本当に安い1台がわかります。";
+  "家庭用・SOHO向けプリンター複合機20機種を、本体価格だけでなく純正インク代・電気代込みの3年・5年実質総額（TCO）で自動比較。印刷枚数に合う最安機種がすぐわかります。";
 
 function getDefaultPrinterParams(): SimulationParams {
   return {

@@ -9,11 +9,19 @@ import {
   type User,
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { CategoryJsonLd } from "@/components/CategoryJsonLd";
+import {
+  CustomCompareInlineForm,
+  type CustomCompareValues,
+} from "@/components/CustomCompareInlineForm";
 import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { Header } from "@/components/Header";
 import { MicrowaveCard } from "@/components/MicrowaveCard";
 import { MicrowaveForm } from "@/components/MicrowaveForm";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
+import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
+import { QuickSummaryBox } from "@/components/QuickSummaryBox";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
@@ -26,10 +34,12 @@ import { buildProductAffiliateLinks } from "@/lib/affiliate";
 import { trackShareXClick } from "@/lib/analytics";
 import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
 import {
+  calculateMicrowaveTco,
   DEFAULT_MICROWAVE_FILTERS,
   rankMicrowavesByTco,
 } from "@/lib/microwaveTco";
 import { buildMicrowaveXShareUrl } from "@/lib/share";
+import { buildMicrowaveSharePageUrl } from "@/lib/shareQuery";
 import {
   buildMicrowaveComparisonId,
   deleteComparisonItem,
@@ -39,6 +49,7 @@ import {
 import type {
   MicrowaveCatalog,
   MicrowaveFilters,
+  MicrowaveProduct,
   MicrowaveSimulationParams,
   MicrowaveTcoBreakdown,
 } from "@/types/microwave";
@@ -75,6 +86,10 @@ export function MicrowaveSimulatorApp({
   const [filters, setFilters] = useState<MicrowaveFilters>(
     DEFAULT_MICROWAVE_FILTERS
   );
+  const [customModel, setCustomModel] = useState<CustomCompareValues | null>(
+    null
+  );
+  const [hasInteracted, setHasInteracted] = useState(Boolean(initialParams));
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -89,6 +104,15 @@ export function MicrowaveSimulatorApp({
       setSharePageUrl(window.location.origin + window.location.pathname);
     }
   }, []);
+
+  useEffect(() => {
+    if (!hasInteracted || typeof window === "undefined") return;
+    const nextUrl = buildMicrowaveSharePageUrl(
+      window.location.pathname,
+      params
+    );
+    window.history.replaceState(null, "", nextUrl);
+  }, [params, hasInteracted]);
 
   useEffect(() => {
     const services = getFirebaseServices(firebaseConfig);
@@ -154,14 +178,39 @@ export function MicrowaveSimulatorApp({
     showToast("ログアウトしました");
   };
 
-  const ranked = useMemo(
-    () => rankMicrowavesByTco(catalog.products, params, filters),
-    [catalog.products, params, filters]
-  );
+  const ranked = useMemo(() => {
+    const base = rankMicrowavesByTco(catalog.products, params, filters);
+    if (!customModel) return base;
+    const synthetic: MicrowaveProduct = {
+      id: "__custom__",
+      name: customModel.name,
+      brand: "カスタム",
+      microwaveType:
+        filters.microwaveType === "all" ? "single" : filters.microwaveType,
+      capacityL: 20,
+      isTwoTier: false,
+      upfrontPrice: customModel.upfrontPrice,
+      annualKwh: customModel.metric1,
+      rangePowerWatts: 1000,
+      ovenPowerWatts: null,
+      maxOvenTempC: null,
+      dimensionsMm: "-",
+      weightKg: 12,
+      sensorType: "手入力設定",
+      maintenanceNote: "ユーザー手入力値による簡易試算",
+      bestFor: ["ユーザーが検討中のカスタム比較モデル"],
+      cons: ["入力された本体価格・年間消費電力量(kWh)に基づく簡易試算です"],
+      specSourceNote: "ユーザー手入力値（ブラウザ内保持）",
+    };
+    return [...base, calculateMicrowaveTco(synthetic, params)].sort(
+      (a, b) => a.totalCost - b.totalCost || a.upfrontCost - b.upfrontCost
+    );
+  }, [catalog.products, params, filters, customModel]);
 
   const bestTotalCost = ranked.length > 0 ? ranked[0].totalCost : 0;
   const maxTotalCost =
     ranked.length > 0 ? Math.max(...ranked.map((r) => r.totalCost)) : 0;
+  const mobileSummary = `条件：${params.years}年・頻度${params.usageFactor.toFixed(1)}倍・${ranked.length}機種`;
 
   const xShareUrl = useMemo(() => {
     if (ranked.length === 0) return null;
@@ -249,6 +298,21 @@ export function MicrowaveSimulatorApp({
 
   return (
     <div className="min-h-screen pb-12">
+      <CategoryJsonLd
+        siteUrl={siteUrl}
+        pagePath="/microwaves"
+        appName="電子レンジ・オーブンレンジ 実質総額・電気代比較シミュレーター"
+        description="単機能レンジ・オーブンレンジ・スチームレンジの人気15機種の7年実質総額を自動比較"
+        categoryLabel="電子レンジ"
+        dateModified={catalog.lastUpdated}
+        items={ranked
+          .filter((r) => r.product.id !== "__custom__")
+          .map((r) => ({
+            name: `${r.product.brand} ${r.product.name}`,
+            url: `/microwaves/${r.product.id}`,
+          }))}
+      />
+
       <Header
         categoryName={catalog.category}
         lastUpdated={catalog.lastUpdated}
@@ -264,23 +328,51 @@ export function MicrowaveSimulatorApp({
 
       <main className="mx-auto max-w-4xl space-y-6 px-3 pt-4 sm:px-6 sm:pt-6 lg:max-w-6xl">
         <div className="space-y-5 lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
-          <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-0.5">
+          <MobileConditionDrawer summaryText={mobileSummary}>
             <MicrowaveForm
               params={params}
               defaultParams={defaultParams}
               filters={filters}
-              onParamsChange={setParams}
-              onFiltersChange={setFilters}
+              onParamsChange={(next) => {
+                setHasInteracted(true);
+                setParams(next);
+              }}
+              onFiltersChange={(next) => {
+                setHasInteracted(true);
+                setFilters(next);
+              }}
               matchedCount={ranked.length}
               totalCount={catalog.products.length}
               isLoggedIn={Boolean(user)}
             />
-          </div>
+          </MobileConditionDrawer>
 
           <section
             aria-label="電子レンジ実質総額ランキング結果"
             className="space-y-3.5"
           >
+            {ranked.length > 0 && (
+              <QuickSummaryBox
+                years={params.years}
+                count={ranked.length}
+                topName={`${ranked[0].product.brand} ${ranked[0].product.name}`}
+                topTotalCost={bestTotalCost}
+                maxTotalCost={maxTotalCost}
+              />
+            )}
+
+            <CustomCompareInlineForm
+              metric1Label="年間消費電力量（kWh/年・必須）"
+              metric1Placeholder="例：60"
+              metric1Step={1}
+              activeCustom={customModel}
+              onApply={(vals) => {
+                setCustomModel(vals);
+                showToast(`「${vals.name}」を比較ランキングへ追加しました`);
+              }}
+              onClear={() => setCustomModel(null)}
+            />
+
             <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
               <div>
                 <h2 className="text-base font-bold text-ink-primary sm:text-lg">
@@ -366,19 +458,24 @@ export function MicrowaveSimulatorApp({
                     params.electricityRate
                   );
                   return (
-                    <MicrowaveCard
-                      key={item.product.id}
-                      rank={idx + 1}
-                      breakdown={item}
-                      bestTotalCost={bestTotalCost}
-                      maxTotalCost={maxTotalCost}
-                      params={params}
-                      affiliateConfig={affiliateConfig}
-                      lastUpdated={catalog.lastUpdated}
-                      isSaved={savedIdSet.has(comparisonId)}
-                      isSaving={savingId === item.product.id}
-                      onSave={handleSave}
-                    />
+                    <div key={item.product.id} className="space-y-3.5">
+                      <MicrowaveCard
+                        rank={idx + 1}
+                        breakdown={item}
+                        bestTotalCost={bestTotalCost}
+                        maxTotalCost={maxTotalCost}
+                        params={params}
+                        affiliateConfig={affiliateConfig}
+                        lastUpdated={catalog.lastUpdated}
+                        isSaved={savedIdSet.has(comparisonId)}
+                        isSaving={savingId === item.product.id}
+                        isCustom={item.product.id === "__custom__"}
+                        onSave={handleSave}
+                      />
+                      {idx === 4 && ranked.length > 5 && (
+                        <MidRankingCompareBanner category="microwaves" />
+                      )}
+                    </div>
                   );
                 })}
               </div>

@@ -9,11 +9,19 @@ import {
   type User,
 } from "firebase/auth";
 import { CategoryGuideSection } from "@/components/CategoryGuideSection";
+import { CategoryJsonLd } from "@/components/CategoryJsonLd";
+import {
+  CustomCompareInlineForm,
+  type CustomCompareValues,
+} from "@/components/CustomCompareInlineForm";
 import { DiagnosisPromoBanner } from "@/components/DiagnosisPromoBanner";
 import { EarbudsCard } from "@/components/EarbudsCard";
 import { EarbudsForm } from "@/components/EarbudsForm";
 import { Header } from "@/components/Header";
 import { MethodologyPolicySection } from "@/components/MethodologyPolicySection";
+import { MidRankingCompareBanner } from "@/components/MidRankingCompareBanner";
+import { MobileConditionDrawer } from "@/components/MobileConditionDrawer";
+import { QuickSummaryBox } from "@/components/QuickSummaryBox";
 import { RelatedCompareLinks } from "@/components/RelatedCompareLinks";
 import { ResultExportBar } from "@/components/ResultExportBar";
 import { SavedComparisonsModal } from "@/components/SavedComparisonsModal";
@@ -24,9 +32,14 @@ import type { AffiliateConfig } from "@/config/affiliate";
 import type { FirebasePublicConfig } from "@/config/runtime";
 import { buildProductAffiliateLinks } from "@/lib/affiliate";
 import { trackShareXClick } from "@/lib/analytics";
-import { DEFAULT_EARBUDS_FILTERS, rankEarbudsByTco } from "@/lib/earbudsTco";
+import {
+  calculateEarbudsTco,
+  DEFAULT_EARBUDS_FILTERS,
+  rankEarbudsByTco,
+} from "@/lib/earbudsTco";
 import { getFirebaseServices, isFirebaseConfigValid } from "@/lib/firebase";
 import { buildEarbudsXShareUrl } from "@/lib/share";
+import { buildEarbudsSharePageUrl } from "@/lib/shareQuery";
 import {
   buildEarbudsComparisonId,
   deleteComparisonItem,
@@ -36,6 +49,7 @@ import {
 import type {
   EarbudsCatalog,
   EarbudsFilters,
+  EarbudsProduct,
   EarbudsSimulationParams,
   EarbudsTcoBreakdown,
 } from "@/types/earbuds";
@@ -72,6 +86,10 @@ export function EarbudsSimulatorApp({
   const [filters, setFilters] = useState<EarbudsFilters>(
     DEFAULT_EARBUDS_FILTERS
   );
+  const [customModel, setCustomModel] = useState<CustomCompareValues | null>(
+    null
+  );
+  const [hasInteracted, setHasInteracted] = useState(Boolean(initialParams));
   const [savedItems, setSavedItems] = useState<SavedComparison[]>([]);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
@@ -86,6 +104,12 @@ export function EarbudsSimulatorApp({
       setSharePageUrl(window.location.origin + window.location.pathname);
     }
   }, []);
+
+  useEffect(() => {
+    if (!hasInteracted || typeof window === "undefined") return;
+    const nextUrl = buildEarbudsSharePageUrl(window.location.pathname, params);
+    window.history.replaceState(null, "", nextUrl);
+  }, [params, hasInteracted]);
 
   useEffect(() => {
     const services = getFirebaseServices(firebaseConfig);
@@ -151,14 +175,40 @@ export function EarbudsSimulatorApp({
     showToast("ログアウトしました");
   };
 
-  const ranked = useMemo(
-    () => rankEarbudsByTco(catalog.products, params, filters),
-    [catalog.products, params, filters]
-  );
+  const ranked = useMemo(() => {
+    const base = rankEarbudsByTco(catalog.products, params, filters);
+    if (!customModel) return base;
+    const synthetic: EarbudsProduct = {
+      id: "__custom__",
+      name: customModel.name,
+      brand: "カスタム",
+      priceTier: customModel.upfrontPrice >= 10000 ? "over10k" : "under10k",
+      rankInTier: 0,
+      formFactor: "canal",
+      upfrontPrice: customModel.upfrontPrice,
+      singleBatteryHours: Math.max(1, customModel.metric1),
+      caseBatteryHours: Math.max(4, Math.round(customModel.metric1 * 3)),
+      hasAnc: false,
+      supportsLdac: false,
+      ipRating: "-",
+      ipLevel: 4,
+      supportsMultipoint: false,
+      supportsWirelessCharging: false,
+      codecs: "手入力設定",
+      earbudWeightG: 5,
+      bestFor: ["ユーザーが検討中のカスタム比較モデル"],
+      cons: ["入力された本体価格・単体再生時間に基づく簡易試算です"],
+      specSourceNote: "ユーザー手入力値（ブラウザ内保持）",
+    };
+    return [...base, calculateEarbudsTco(synthetic, params)].sort(
+      (a, b) => a.totalCost - b.totalCost || a.upfrontCost - b.upfrontCost
+    );
+  }, [catalog.products, params, filters, customModel]);
 
   const bestTotalCost = ranked.length > 0 ? ranked[0].totalCost : 0;
   const maxTotalCost =
     ranked.length > 0 ? Math.max(...ranked.map((r) => r.totalCost)) : 0;
+  const mobileSummary = `条件：${params.years}年・1日${params.dailyHours.toFixed(1)}h・${ranked.length}機種`;
 
   const xShareUrl = useMemo(() => {
     if (ranked.length === 0) return null;
@@ -246,6 +296,21 @@ export function EarbudsSimulatorApp({
 
   return (
     <div className="min-h-screen pb-12">
+      <CategoryJsonLd
+        siteUrl={siteUrl}
+        pagePath="/earbuds"
+        appName="ワイヤレスイヤホン 実質総額・買い替え費比較シミュレーター"
+        description="1万円以上・1万円未満の人気ワイヤレスイヤホン20機種の4年実質総額を自動比較"
+        categoryLabel="ワイヤレスイヤホン"
+        dateModified={catalog.lastUpdated}
+        items={ranked
+          .filter((r) => r.product.id !== "__custom__")
+          .map((r) => ({
+            name: `${r.product.brand} ${r.product.name}`,
+            url: `/earbuds/${r.product.id}`,
+          }))}
+      />
+
       <Header
         categoryName={catalog.category}
         lastUpdated={catalog.lastUpdated}
@@ -261,23 +326,51 @@ export function EarbudsSimulatorApp({
 
       <main className="mx-auto max-w-4xl space-y-6 px-3 pt-4 sm:px-6 sm:pt-6 lg:max-w-6xl">
         <div className="space-y-5 lg:grid lg:grid-cols-[360px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:space-y-0">
-          <div className="lg:sticky lg:top-4 lg:max-h-[calc(100vh-2rem)] lg:overflow-y-auto lg:pr-0.5">
+          <MobileConditionDrawer summaryText={mobileSummary}>
             <EarbudsForm
               params={params}
               defaultParams={defaultParams}
               filters={filters}
-              onParamsChange={setParams}
-              onFiltersChange={setFilters}
+              onParamsChange={(next) => {
+                setHasInteracted(true);
+                setParams(next);
+              }}
+              onFiltersChange={(next) => {
+                setHasInteracted(true);
+                setFilters(next);
+              }}
               matchedCount={ranked.length}
               totalCount={catalog.products.length}
               isLoggedIn={Boolean(user)}
             />
-          </div>
+          </MobileConditionDrawer>
 
           <section
             aria-label="ワイヤレスイヤホン実質総額ランキング結果"
             className="space-y-3.5"
           >
+            {ranked.length > 0 && (
+              <QuickSummaryBox
+                years={params.years}
+                count={ranked.length}
+                topName={`${ranked[0].product.brand} ${ranked[0].product.name}`}
+                topTotalCost={bestTotalCost}
+                maxTotalCost={maxTotalCost}
+              />
+            )}
+
+            <CustomCompareInlineForm
+              metric1Label="イヤホン単体の連続再生時間（時間・必須）"
+              metric1Placeholder="例：8"
+              metric1Step={0.5}
+              activeCustom={customModel}
+              onApply={(vals) => {
+                setCustomModel(vals);
+                showToast(`「${vals.name}」を比較ランキングへ追加しました`);
+              }}
+              onClear={() => setCustomModel(null)}
+            />
+
             <div className="flex flex-wrap items-end justify-between gap-2 px-0.5">
               <div>
                 <h2 className="text-base font-bold text-ink-primary sm:text-lg">
@@ -363,19 +456,24 @@ export function EarbudsSimulatorApp({
                     params.cycleLife
                   );
                   return (
-                    <EarbudsCard
-                      key={item.product.id}
-                      rank={idx + 1}
-                      breakdown={item}
-                      bestTotalCost={bestTotalCost}
-                      maxTotalCost={maxTotalCost}
-                      params={params}
-                      affiliateConfig={affiliateConfig}
-                      lastUpdated={catalog.lastUpdated}
-                      isSaved={savedIdSet.has(comparisonId)}
-                      isSaving={savingId === item.product.id}
-                      onSave={handleSave}
-                    />
+                    <div key={item.product.id} className="space-y-3.5">
+                      <EarbudsCard
+                        rank={idx + 1}
+                        breakdown={item}
+                        bestTotalCost={bestTotalCost}
+                        maxTotalCost={maxTotalCost}
+                        params={params}
+                        affiliateConfig={affiliateConfig}
+                        lastUpdated={catalog.lastUpdated}
+                        isSaved={savedIdSet.has(comparisonId)}
+                        isSaving={savingId === item.product.id}
+                        isCustom={item.product.id === "__custom__"}
+                        onSave={handleSave}
+                      />
+                      {idx === 4 && ranked.length > 5 && (
+                        <MidRankingCompareBanner category="earbuds" />
+                      )}
+                    </div>
                   );
                 })}
               </div>
